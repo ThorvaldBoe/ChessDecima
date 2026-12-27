@@ -19,7 +19,7 @@ export function CatalogueIndex() {
   return <section className="catalogue-page" aria-labelledby="catalogue-title">
     <p className="eyebrow">THE SPECIAL PIECE CATALOGUE</p>
     <h1 id="catalogue-title">Seven ways to change the board.</h1>
-    <p className="catalogue-lead">These are the proposed catalogue v1 movement rules. Candidate generation is implemented for study and testing; king safety and complete gameplay are not yet implemented.</p>
+    <p className="catalogue-lead">These are the catalogue v1 movement rules. The engine filters legal moves for king safety; interactive browser games are the next milestone.</p>
     <div className="catalogue-grid">
       {SPECIAL_CATALOGUE.map((piece) => <a className="catalogue-card" key={piece.id} href={`#/pieces/${piece.id}`}>
         <PieceMark id={piece.id} label={piece.label} /><span><strong>{piece.name}</strong><small>{piece.movementDescription}</small></span><span className="card-arrow" aria-hidden="true">↗</span>
@@ -36,7 +36,7 @@ export function PieceDetail({ id }: { readonly id: SpecialPieceId }) {
     <a className="back-link" href="#/pieces">← All special pieces</a>
     <div className="detail-hero"><PieceMark id={piece.id} label={piece.label} /><div><p className="eyebrow">CATALOGUE V1 · SPECIAL PIECE</p><h1 id="piece-title">{piece.name}</h1></div></div>
     <article className="detail-rule"><p className="eyebrow">PROPOSED MOVEMENT</p><p>{piece.movementDescription}</p></article>
-    <p className="detail-note">The engine can generate pseudo-move candidates for this piece. These candidates do not check whether a move leaves a king safe. Turns, attacks, check, checkmate and full game play are not implemented yet.</p>
+    <p className="detail-note">The engine generates pseudo-move candidates and filters them for king safety. Turns, attacks, check, checkmate and draw outcomes are implemented in the pure engine. The browser is still a read-only setup preview; interactive play comes in a later milestone.</p>
     <a className="back-link" href="#/">← Return to setup preview</a>
   </section>;
 }

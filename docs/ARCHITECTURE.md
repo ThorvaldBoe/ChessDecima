@@ -2,7 +2,7 @@
 
 ## Decisions
 
-Confirmed: static browser app, local bot with variable strength, no backend, deploy to GitHub Pages, OpenSpec changes. Selected: TypeScript + React + Vite; Node 24, strict TS, Vitest. The implemented setup preview is a pure engine module with no legal movement. The owner has strong .NET experience; Blazor WASM was considered, but TS naturally supports workers and lightweight static hosting. Revisit if the owner prefers sharing a .NET engine.
+Confirmed: static browser app, local bot with variable strength, no backend, deploy to GitHub Pages, OpenSpec changes. Selected: TypeScript + React + Vite; Node 24, strict TS, Vitest. Setup, pseudo-move and versioned legal-play modules are pure engine code. The browser remains a read-only setup preview until the board-interaction milestone. The owner has strong .NET experience; Blazor WASM was considered, but TS naturally supports workers and lightweight static hosting. Revisit if the owner prefers sharing a .NET engine.
 
 ## Modules
 
@@ -22,7 +22,7 @@ Start simple, one package with clear modules. No runtime dependency on React or 
 
 Proposed types: Color, Square (file/rank or index with explicit conversion), PieceTypeId, Piece (color, type, identity where needed), Board, Ruleset, SetupDescriptor, Position, Move (from/to, optional promotion, special metadata), GameState (position, history/outcome). Coordinates a–j / 1–10 at IO boundary; a 100-element array is sufficient initially. No bitboards or engine-specific 64-square assumptions. Document serialization version and canonical orientation. Include castling/en-passant, side to move, pawn eligibility and draw state when rules arrive.
 
-Recommended engine API responsibilities (names flexible): createSetup(seed, ruleset, catalogue), pseudoLegalMoves(position), isSquareAttacked(position, square, attacker), legalMoves(position), applyLegalMove(position, move), outcome(state). Separate quiet destinations from capture/attack semantics; an attack on a king square must work for special capture types, including Cannon. Never rely just on legal moves of the opposing side to determine attacks. Use apply/unapply with tests or immutable updates initially; avoid expensive copies only when profiling warrants. Never change input objects unintentionally.
+Implemented engine responsibilities: deterministic setup creation, data-driven non-pawn pseudo-moves, versioned `decima-v0` game creation, legal move filtering, capture-pattern attack detection, checked immutable application, undoable position snapshots, and outcome adjudication. Attacks count pinned pieces and use pawn diagonals plus each special piece's capture rules. Cannon and other future catalogue types are not implemented. Avoid expensive copies only when profiling warrants; engine operations do not mutate input states.
 
 Seeded setup: specify a fixed PRNG algorithm, input normalization, deterministic stable catalogue ordering, unbiased selection where practical, and known-answer test vectors. Store both active type IDs and positions plus version IDs even if seed available. A URL query (e.g. ?seed=48291&v=1) is configuration data, not a guarantee of repeated play. Validate untrusted inputs; don't silently remap old versions to new pieces.
 
