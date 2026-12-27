@@ -37,4 +37,3 @@ The simulation command SHALL emit JSON or CSV with individual game outcomes and 
 - **GIVEN** the same config and software version
 - **WHEN** the experiment is executed repeatedly
 - **THEN** ordered game and aggregate results are identical.
-
