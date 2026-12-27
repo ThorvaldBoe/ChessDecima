@@ -3,30 +3,27 @@ import { describe, expect, it } from "vitest";
 import { CatalogueIndex, PieceDetail, resolveCatalogueRoute } from "./Catalogue";
 
 describe("special piece catalogue", () => {
-  it("shows each catalogue entry with named artwork and a detail link", () => {
+  it("shows each catalogue entry with standalone art and engaging copy", () => {
     const html = renderToStaticMarkup(<CatalogueIndex />);
     expect((html.match(/class="catalogue-card"/g) ?? [])).toHaveLength(8);
-    expect((html.match(/move-example move-example--compact/g) ?? [])).toHaveLength(8);
-    expect((html.match(/class="example-ranks" aria-hidden="true"/g) ?? [])).toHaveLength(8);
-    expect((html.match(/class="example-files" aria-hidden="true"/g) ?? [])).toHaveLength(8);
-    expect((html.match(/data-capture-square=/g) ?? [])).toHaveLength(8);
-    expect(html).toContain("Quiet move");
-    expect(html).toContain("Capture</p>");
-    expect(html).toContain('class="destination-label">QUIET</span>');
-    expect(html).toContain('class="destination-label">CAPTURE</span>');
-    expect(html).toContain('class="destination-square destination-square--capture">h5</span>');
-    expect(html).toContain("catalogue-card-destinations");
-    for (const square of ["h5", "g6", "f7", "i6", "g5", "h5", "f8", "i5"]) expect(html).toContain(`data-capture-square="${square}"`);
+    expect((html.match(/class="catalogue-card-art"/g) ?? [])).toHaveLength(8);
+    expect((html.match(/class="piece-illustration piece-illustration--white "/g) ?? [])).toHaveLength(8);
+    expect((html.match(/class="catalogue-card-story"/g) ?? [])).toHaveLength(8);
     for (const id of ["archer", "jester", "lancer", "rider", "scout", "sentinel", "spearman", "acrobat"]) {
       expect(html).toContain(`href="#/pieces/${id}"`);
     }
-    expect(html).toContain("Catalogue v2 adds the Acrobat");
     for (const name of ["Archer", "Jester", "Lancer", "Rider", "Scout", "Sentinel", "Spearman", "Acrobat"]) expect(html).toContain(`<strong>${name}</strong>`);
+    for (const story of ["patient marksman", "playful trickster", "daring skirmisher", "fearless flanker", "nimble pathfinder", "watchful guardian", "steady defender", "bold leaper"]) expect(html).toContain(story);
+    expect(html).not.toContain("Catalogue v");
+    expect(html).not.toContain("move-example");
+    expect(html).not.toContain("From f5");
   });
 
   it("renders a direct rule explanation and engine-generated legal move example", () => {
     const html = renderToStaticMarkup(<PieceDetail id="sentinel" />);
     expect(html).toContain("Sentinel");
+    expect(html).toContain('class="eyebrow">SPECIAL PIECE</p>');
+    expect(html).not.toContain("CATALOGUE V");
     expect(html).toContain("Leaps exactly two squares in any straight or diagonal direction");
     expect(html).toContain("TRY A MOVE");
     expect(html).toContain("Choose a highlighted square to move the Sentinel.");
