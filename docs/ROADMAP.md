@@ -9,7 +9,7 @@ One change at a time. Each item below is a candidate change, not a promise or an
 | implement-legal-play | Complete: pure versioned legal engine with alternating turns, capture-based attacks, king-safety filtering, pawns, extended en passant, promotion, long castling, undoable history, repetition and draw outcomes. |
 | playable-browser-board | Complete (PR #6): accessible responsive interactive board, engine-legal hints, orientation, promotion, outcome, move history, restart and turn-level undo. Includes a deterministic local worker baseline so MVP remains single-player. |
 | local-bot-opponent | Complete (PR #7): Beginner deterministic baseline, Casual one-ply evaluation, Challenging bounded two-ply alpha-beta search; legal fallback, stale-response handling and complete games remain worker-local. Preset values are provisional and not Elo-rated. |
-| share-and-save | In progress: versioned single-slot local recovery, legal replay validation and a `#/play?seed=` URL. Shared links reproduce setup only; daily challenges remain a separate future proposal. |
+| share-and-save | Complete (PR #8): versioned single-slot local recovery with legal replay validation and a `#/play?seed=` URL. Shared links reproduce setup only; daily challenges remain a separate future proposal. |
 | deploy-pages | Complete: Pages publishes the production Vite build on main. Verify the worker and app under the project subpath in each relevant feature. |
 | expand-catalogue | Implement additional candidates with new primitives and test-gated eligibility, optional custom/draft and placement modes as separate changes. |
 | simulation-lab | Node self-play, seed/color-paired metrics and experimental variant comparison. No UI/backend required. |
