@@ -1,0 +1,25 @@
+{
+  "seeds": [42],
+  "maxPlies": 120,
+  "participants": {
+    "A": "beginner",
+    "B": "casual"
+  },
+  "variants": [
+    {
+      "id": "catalogue-v1",
+      "catalogueVersion": "catalogue-v1"
+    },
+    {
+      "id": "catalogue-v2",
+      "catalogueVersion": "catalogue-v2"
+    },
+    {
+      "id": "catalogue-v2-no-castling",
+      "catalogueVersion": "catalogue-v2",
+      "rulesetOptions": {
+        "longCastling": false
+      }
+    }
+  ]
+}

@@ -21,6 +21,17 @@ npm ci
 npm run dev
 ```
 
+## Offline simulation lab
+
+Run paired local bot games from an experiment config. Each seed and variant is played twice with the two participants swapping colors. A game stopped at `maxPlies` is reported as capped and does not count as a draw. Results describe the configured bots and rules; they are not Elo ratings.
+
+```sh
+npm run simulate -- --config examples/simulations/catalogue-comparison.json
+npm run simulate -- --config examples/simulations/catalogue-comparison.json --format csv
+```
+
+The JSON config supports catalogue v1/v2 and the existing `decima-v0` ruleset options. JSON output includes individual games and summaries; CSV emits one summary row per participant and variant. The runner uses the same legal engine and bot presets as browser play.
+
 ## Verify and build
 
 ```sh
@@ -33,9 +44,9 @@ The production app is written to `dist/` with the `/ChessDecima/` base path. Git
 
 ## Project direction
 
-- Browser-only, single-player against a local adjustable computer opponent when gameplay is implemented.
+- Browser game is single-player against an adjustable local computer opponent; the Node simulation command is development tooling.
 - No backend, accounts, human multiplayer, rankings or remote inference.
-- A pure TypeScript engine shared by the browser app, future bot and simulations.
+- A pure TypeScript engine shared by the browser app, local bot and offline simulations.
 - Every feature follows the proposal, implementation, verification, pull request, merge and archive process in [AGENTS.md](AGENTS.md).
 - Licensed under the MIT License.
 

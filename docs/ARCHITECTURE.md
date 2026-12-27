@@ -49,9 +49,15 @@ Target typical URL https://<owner>.github.io/ChessDecima/ and optional future cu
 
 The repository uses the MIT License. A GitHub Actions workflow builds and publishes the production Vite `dist/` artifact at https://thorvaldboe.github.io/ChessDecima/. Vite uses `/ChessDecima/` in production and `/` in development. Keep the deployment environment and least-privilege Pages/id-token permissions. Verify current official workflow versions and Pages requirements when changing the workflow. Repository visibility is public and should not be changed without explicit direction; free Pages for a public repo is the default assumption, plan limits may apply.
 
+## Offline simulation lab
+
+`src/simulation-lab.ts` validates explicit JSON experiment data, executes deterministic sequential self-play and aggregates variant/participant results. `scripts/simulate.mjs` runs it under Node 24 with the installed Vite SSR loader; no browser worker, backend or added runtime package is involved. Paired games use the same seed and variant with participant colors swapped. Every turn calls the existing bot search and legal game transition APIs. Ply-capped games remain a separate result category.
+
+The example config compares catalogue v1, v2 and v2 without long castling using the same seed and bot settings. Results report wins, draws, losses, points, color-split outcomes, mean plies and cap count. They are descriptive measurements and do not establish Elo or balance.
+
 ## Verification and simulations
 
 - Unit: boundary/coordinates, deterministic setup, piece primitives, blocking, attacks, king safety, state updates, special moves, draws. Include classical 8×8 fixtures where possible as regression (not a promised game mode).
 - Property tests: legal move never leaves own king in check; setup mirrored; no duplicate occupancy; serialize/deserialize equivalent; replay/undo exact; no randomized behavior after setup. Use perft-like fixture counts for known positions, not invented targets.
 - Integration: controller and worker lifecycle, async staleness, saved games, promotion, undo, win/draw, play both colors. Browser smoke at root and repo base. No external server dependencies.
-- Research after MVP: Node batch self-play with paired colors, seeds, versions, matched bot settings; track win/draw/length, piece value/use, first-player advantage, mobility and search cost. Compare variants statistically and supplement with human playtests. No automatic rules mutation in production.
+- Research beyond the current lab: mobility, special-piece use and search-cost analysis; statistical methods and human playtests. No automatic rules mutation in production.
