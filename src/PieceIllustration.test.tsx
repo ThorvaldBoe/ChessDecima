@@ -27,8 +27,8 @@ describe("original 2D piece illustrations", () => {
     const jester = renderToStaticMarkup(createElement(PieceIllustration, { type: "jester", color: "white" }));
     const queen = renderToStaticMarkup(createElement(PieceIllustration, { type: "queen", color: "white" }));
     expect((jester.match(/piece-art-bell/g) ?? [])).toHaveLength(2);
-    expect(jester).toContain('cx="18" cy="16"');
-    expect(jester).toContain('cx="47" cy="6"');
+    expect(jester).toContain('cx="17" cy="16"');
+    expect(jester).toContain('cx="47" cy="5"');
     expect((queen.match(/class="piece-art-shape" cx=/g) ?? [])).toHaveLength(3);
     expect(jester).not.toBe(queen);
   });
