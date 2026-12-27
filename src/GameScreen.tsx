@@ -5,6 +5,7 @@ import { applyLegalMove, createGame, currentPosition, getGameOutcome, legalMoves
 import type { GameMove, GameState } from "./engine/game-model";
 import { BOARD_FILES, createSetup, squareName, type Color, type PiecePlacement, type PieceType, type Square } from "./engine/setup";
 import { formatMove, isCurrentBotReply, undoHumanDecision } from "./game-flow";
+import type { BotStrength } from "./bot-search";
 
 const START_SEED = 42;
 const LABEL: Partial<Record<PieceType, string>> = { pawn: "P", rook: "R", knight: "N", bishop: "B", queen: "Q", king: "K" };
@@ -12,6 +13,7 @@ const LABEL: Partial<Record<PieceType, string>> = { pawn: "P", rook: "R", knight
 export function GameScreen() {
   const [seed, setSeed] = useState(START_SEED);
   const [human, setHuman] = useState<Color>("white");
+  const [strength, setStrength] = useState<BotStrength>("casual");
   const [started, setStarted] = useState(false);
   const [game, setGame] = useState<GameState>(() => createGame(createSetup(START_SEED)));
   const [selected, setSelected] = useState<Square | undefined>();
@@ -46,16 +48,26 @@ export function GameScreen() {
     setStarted(true);
     const initial = createGame(createSetup(nextSeed));
     setGame(initial);
-    if (color === "black") requestReply(initial);
+    if (color === "black") requestReply(initial, strength);
   }
 
-  function requestReply(state: GameState) {
+  function changeSettings() {
+    workerRef.current?.terminate();
+    workerRef.current = null;
+    requestRef.current += 1;
+    revisionRef.current += 1;
+    setThinking(false);
+    setStarted(false);
+    setSelected(undefined);
+  }
+
+  function requestReply(state: GameState, botStrength = strength) {
     const worker = workerRef.current;
     if (!worker) return;
     const id = ++requestRef.current;
     const revision = ++revisionRef.current;
     setThinking(true);
-    worker.onmessage = (event: MessageEvent<{ id: number; revision: number; move?: GameMove }>) => {
+    worker.onmessage = (event: MessageEvent<{ id: number; revision: number; move?: GameMove; nodes: number; depth: number }>) => {
       if (!isCurrentBotReply(event.data, { id: requestRef.current, revision: revisionRef.current }) || event.data.revision !== revision) return;
       setThinking(false);
       if (!event.data.move) return;
@@ -63,7 +75,7 @@ export function GameScreen() {
       catch { setWorkerError("The opponent returned a move that is no longer legal. Restart the game to continue."); }
     };
     worker.onerror = () => { setThinking(false); setWorkerError("The local opponent stopped unexpectedly. Restart the game to continue."); };
-    worker.postMessage({ id, revision, game: state });
+    worker.postMessage({ id, revision, game: state, strength: botStrength });
   }
 
   function commit(move: GameMove) {
@@ -71,7 +83,7 @@ export function GameScreen() {
     setGame(next);
     setSelected(undefined);
     setPromotion(undefined);
-    if (getGameOutcome(next).kind === "ongoing") requestReply(next);
+    if (getGameOutcome(next).kind === "ongoing") requestReply(next, strength);
   }
 
   function activate(square: Square) {
@@ -115,7 +127,7 @@ export function GameScreen() {
 
   return <main className="page-shell game-shell">
     <header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/pieces">PIECE CATALOGUE</a></header>
-    <section className="game-intro"><p className="eyebrow">TEN FILES. TEN RANKS.</p><h1>Play Chess Decima</h1><p className="intro-copy">A local game against a baseline computer opponent. Both sides share the same randomly selected special pieces.</p></section>
+    <section className="game-intro"><p className="eyebrow">TEN FILES. TEN RANKS.</p><h1>Play Chess Decima</h1><p className="intro-copy">A local computer opponent with three levels. Both sides share the same randomly selected special pieces.</p></section>
     <div className="game-layout">
       <section className="board-panel game-board-panel" aria-labelledby="game-board-title">
         <div className="panel-heading"><div><p className="eyebrow">SEED {seed}</p><h2 id="game-board-title">Game board</h2></div><span className="turn-pill" aria-live="polite">{status}</span></div>
@@ -141,12 +153,14 @@ export function GameScreen() {
       <aside className="game-controls">
         <section className="control-card"><p className="eyebrow">NEW GAME</p><h2>Choose your side</h2>
           <div className="color-choice"><button type="button" disabled={started} aria-pressed={human === "white"} onClick={() => setHuman("white")}>White</button><button type="button" disabled={started} aria-pressed={human === "black"} onClick={() => setHuman("black")}>Black</button></div>
+          <label htmlFor="bot-strength">Opponent strength</label><select id="bot-strength" disabled={started} value={strength} onChange={(event) => setStrength(event.currentTarget.value as BotStrength)}><option value="beginner">Beginner · deterministic legal moves</option><option value="casual">Casual · one-ply evaluation</option><option value="challenging">Challenging · two-ply search</option></select>
           <label htmlFor="game-seed">Setup seed</label><input id="game-seed" inputMode="numeric" value={seed} onChange={(e) => { const n = Number(e.currentTarget.value); if (Number.isInteger(n) && n >= 0 && n <= 0xffff_ffff) setSeed(n); }} />
           <button className="primary-action" type="button" onClick={() => startGame(human, seed)}>Start / restart game</button>
+          {started && <button className="settings-action" type="button" onClick={changeSettings}>Change game settings</button>}
           <div className="game-actions"><button type="button" disabled={!started || thinking || game.history.length <= 1} onClick={() => { setGame(undoHumanDecision(game, human)); setSelected(undefined); }}>Undo turn</button><button type="button" onClick={() => setSeed((value) => (value + 1) >>> 0)}>Next seed</button></div>
         </section>
         <section className="control-card"><p className="eyebrow">MOVE HISTORY</p><h2>Moves</h2><ol className="move-list" aria-label="Move history">{history.map((move, index) => <li key={`${index}-${formatMove(move)}`}><span>{Math.floor(index / 2) + 1}{index % 2 ? "…" : "."}</span>{formatMove(move)}</li>)}</ol>{workerError && <p role="alert" className="form-error">{workerError}</p>}</section>
-        <p className="rules-note">The computer plays a deterministic baseline move. Adjustable strength and deeper search are planned next.</p>
+        <p className="rules-note">Preset: {strength}. Search uses bounded engine-legal moves; difficulty labels are provisional and are not Elo ratings.</p>
       </aside>
     </div>
     {promotion && <div className="dialog-backdrop"><section role="dialog" aria-modal="true" aria-labelledby="promotion-title" className="promotion-dialog"><h2 id="promotion-title">Promote pawn</h2><p>Choose the piece for your promotion.</p><div className="promotion-choices">{promotion.map((move) => <button key={move.promotion} type="button" onClick={() => commit(move)}>{move.promotion && pieceLabel(move.promotion)}</button>)}</div><button type="button" onClick={() => setPromotion(undefined)}>Cancel</button></section></div>}
