@@ -7,7 +7,7 @@ type OrthodoxPieceType = "pawn" | "rook" | "knight" | "bishop" | "queen" | "king
 const ORTHODOX_ART: Record<OrthodoxPieceType, ReactNode> = {
   pawn: <><circle className="piece-art-shape" cx="32" cy="16" r="6.5" /><path className="piece-art-shape" d="M28 24h8l2 4v5l7 14c1 2 0 4-3 4H22c-3 0-4-2-3-4l7-14v-5l2-4Z" /><path className="piece-art-detail" d="M26 29h12M24 39h16M22 46h20" /></>,
   rook: <><path className="piece-art-shape" d="M15 11h10v8h5v-8h7v8h5v-8h10v16l-5 4v20H20V31l-5-4V11Z" /><path className="piece-art-detail" d="M20 31h24M23 37h18M23 45h18" /></>,
-  knight: <><path className="piece-art-shape" d="M17 52c2-8 7-12 14-16l2-9-7-7 4-10 8 6 4-8 6 7 7 1 6 7 1 7-5 4-9 2-3 16H17Z" /><path className="piece-art-detail" d="m33 20 7 2m-9 10c4-3 8-4 13-4m-4 5 10 1M21 45h23" /><circle className="piece-art-eye" cx="49" cy="23" r="1.8" /><circle className="piece-art-eye" cx="56" cy="30" r="1.3" /></>,
+  knight: <><path className="piece-art-shape" d="M14 52l4-9c2-5 6-8 12-11l5-3-1-5-6-4 1-6 5 1 4-8 5 7 4-3 4 7 6 2 5 6 1 6-4 4-7 1-5-1-3 4-2 14H14Z" /><path className="piece-art-detail" d="m31 19-3 5 5 3-4 4 6 3-6 4m-4 1c4 1 9-1 13-4m-2-5c4 3 8 3 14 1M22 45h18" /><path className="piece-art-nostril" d="M57 31h1" /><circle className="piece-art-eye" cx="49" cy="27" r="1.8" /></>,
   bishop: <><path className="piece-art-shape" d="M32 9c-8 7-12 14-10 22l4 5-5 16h22l-5-16 4-5c2-8-2-15-10-22Z" /><path className="piece-art-detail" d="m36 15-9 12M25 34h14M23 44h18" /></>,
   queen: <><path className="piece-art-shape" d="m17 22 8 7 7-13 7 13 8-7-4 30H21l-4-30Z" /><circle className="piece-art-shape" cx="17" cy="18" r="3.5" /><circle className="piece-art-shape" cx="32" cy="12" r="3.5" /><circle className="piece-art-shape" cx="47" cy="18" r="3.5" /><path className="piece-art-detail" d="M22 41h20M25 48h14" /></>,
   king: <><path className="piece-art-shape" d="m19 29 7 5 6-10 6 10 7-5-3 23H22l-3-23Z" /><path className="piece-art-shape" d="M29 11h6v7h7v6h-7v6h-6v-6h-7v-6h7v-7Z" /><path className="piece-art-detail" d="M24 43h16" /></>,
@@ -30,7 +30,7 @@ function isOrthodox(type: PieceType): type is OrthodoxPieceType {
 
 export function PieceIllustration({ type, color, className = "" }: { readonly type: PieceType; readonly color: Color; readonly className?: string }) {
   const art = isOrthodox(type) ? ORTHODOX_ART[type] : SPECIAL_ART[type];
-  return <svg className={`piece-illustration piece-illustration--${color} ${className}`} viewBox="0 0 64 72" focusable="false" aria-hidden="true">
+  return <svg className={`piece-illustration piece-illustration--${color} ${color}-piece ${className}`} viewBox="0 0 64 72" focusable="false" aria-hidden="true">
     <g className="piece-art">{art}</g>
     <path className="piece-art-shape piece-art-base" d="M12 64h40l-3-6H15zM18 56h28l-3-6H21z" />
     <path className="piece-art-detail" d="M16 61h32M23 53h18" />

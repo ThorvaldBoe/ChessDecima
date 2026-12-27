@@ -19,8 +19,8 @@ describe("original 2D piece illustrations", () => {
   });
 
   it("uses contrasting light and dark piece palettes", () => {
-    expect(renderToStaticMarkup(createElement(PieceIllustration, { type: "king", color: "white" }))).toContain("piece-illustration--white");
-    expect(renderToStaticMarkup(createElement(PieceIllustration, { type: "king", color: "black" }))).toContain("piece-illustration--black");
+    expect(renderToStaticMarkup(createElement(PieceIllustration, { type: "king", color: "white" }))).toContain("piece-illustration piece-illustration--white white-piece");
+    expect(renderToStaticMarkup(createElement(PieceIllustration, { type: "king", color: "black" }))).toContain("piece-illustration piece-illustration--black black-piece");
   });
 
   it("distinguishes the Jester's two-bell fool's cap from the Queen's crown", () => {
@@ -40,8 +40,10 @@ describe("original 2D piece illustrations", () => {
     expect(pawn).toContain('cx="32" cy="16" r="6.5"');
     expect(pawn).toContain("M28 24h8l2 4v5l7 14");
     expect(rook).toContain("M15 11h10v8h5v-8h7v8h5v-8h10v16");
-    expect(knight).toContain("M17 52c2-8 7-12 14-16l2-9-7-7");
-    expect(knight).toContain('class="piece-art-eye" cx="49" cy="23"');
+    expect(knight).toContain("M14 52l4-9c2-5 6-8 12-11");
+    expect(knight).toContain('class="piece-art-nostril" d="M57 31h1"');
+    expect((knight.match(/piece-art-eye/g) ?? [])).toHaveLength(1);
+    expect(knight).toContain('class="piece-art-eye" cx="49" cy="27"');
   });
 
   it("keeps every special in the same base, palette and outline system", () => {
