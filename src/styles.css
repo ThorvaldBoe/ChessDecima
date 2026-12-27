@@ -132,6 +132,7 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .seed-controls input { min-width: 0; height: 39px; border: 1px solid #cbd3cb; border-radius: 3px; padding: 0 10px; color: var(--ink); background: white; font: 13px var(--mono); }
 .apply-button { height: 39px; padding: 0 12px; border: 0; border-radius: 3px; color: white; background: var(--green); font-size: 12px; font-weight: 600; cursor: pointer; }
 .apply-button:hover { background: #1e3e2e; }
+.apply-button:disabled { color: #6c776e; background: #dce2db; cursor: not-allowed; }
 .field-help, .form-error { margin: 5px 0 0; font-size: 11px; }
 .field-help { color: #78837c; }
 .form-error { color: #a13f32; }
