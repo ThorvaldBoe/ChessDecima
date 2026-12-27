@@ -57,4 +57,9 @@ describe("offline simulation lab", () => {
     expect(() => validateSimulationConfig({ ...config, surprise: true })).toThrow(/unsupported field/);
     expect(() => validateSimulationConfig({ ...config, variants: [{ id: "broken", rulesetOptions: { longCastling: "false" } }] })).toThrow(/invalid/);
   });
+
+  it("accepts Expert as a simulation participant", () => {
+    const parsed = validateSimulationConfig({ ...config, maxPlies: 1, participants: { A: "expert", B: "beginner" } });
+    expect(parsed.participants).toEqual({ A: "expert", B: "beginner" });
+  });
 });

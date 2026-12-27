@@ -1,20 +1,13 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { CatalogueIndex, PieceDetail, PieceMark, resolveCatalogueRoute } from "./Catalogue";
-import { findSpecialPiece } from "./engine/catalogue";
+import { findSpecialPiece, type SpecialPieceDefinition } from "./engine/catalogue";
 import { GameScreen } from "./GameScreen";
 import { parseSharedSeed } from "./game-links";
 import { BOARD_FILES, createSetup, squareName, type OrthodoxPieceType, type PiecePlacement, type PieceType, type Square } from "./engine/setup";
+import { PieceIllustration } from "./PieceIllustration";
 import "./styles.css";
 
 const DEFAULT_SEED = 42;
-const ORTHODOX_LABELS: Record<OrthodoxPieceType, string> = {
-  pawn: "P",
-  rook: "R",
-  knight: "N",
-  bishop: "B",
-  queen: "Q",
-  king: "K",
-};
 
 function squareKey(square: Square): string {
   return squareName(square);
@@ -32,11 +25,6 @@ function isOrthodoxPiece(type: PieceType): type is OrthodoxPieceType {
     default:
       return false;
   }
-}
-
-function pieceName(piece: PiecePlacement): string {
-  if (isOrthodoxPiece(piece.type)) return ORTHODOX_LABELS[piece.type];
-  return findSpecialPiece(piece.type).label;
 }
 
 function describePiece(piece: PiecePlacement): string {
@@ -95,117 +83,108 @@ export function App() {
     showSeed(parsed);
   }
 
+  const playHref = `#/play?seed=${seed}&catalogue=${setup.catalogueVersion}`;
   return (
-    <main className="page-shell">
+    <main className="page-shell landing-page">
       <header className="masthead">
-        <a className="wordmark" href="https://github.com/ThorvaldBoe/ChessDecima" aria-label="Chess Decima project on GitHub">
-          CHESS <span>DECIMA</span>
-        </a>
-        <span className="masthead-note">AN EXPANDED CHESS VARIANT</span>
+        <a className="wordmark" href="#/" aria-label="Chess Decima home">CHESS <span>DECIMA</span></a>
+        <nav className="site-nav" aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a>
+          <a href="#/pieces">The pieces</a>
+          <a className="nav-play" href={playHref}>Play now <span aria-hidden="true">↗</span></a>
+        </nav>
       </header>
 
-      <section className="intro" aria-labelledby="page-title">
-        <p className="eyebrow">A new board. A different opening.</p>
-        <h1 id="page-title">Every game begins differently.</h1>
-        <p className="intro-copy">Ten files. Ten ranks. The familiar army, joined by the same two unfamiliar pieces on both sides.</p>
-        <p className="prototype-note">Setup preview · <a href={`#/play?seed=${seed}&catalogue=${setup.catalogueVersion}`}>Play this setup</a></p>
+      <section className="landing-hero" aria-labelledby="page-title">
+        <div className="hero-copy">
+          <p className="eyebrow">A chess variant for the curious</p>
+          <h1 id="page-title">Classic chess.<br />A bigger board.</h1>
+          <p className="hero-lede">Ten files, ten ranks, and two new pieces shared by both sides. The goal is still checkmate. The opening is never quite the same.</p>
+          <a className="hero-cta" href={playHref}>Play now <span aria-hidden="true">→</span></a>
+          <p className="hero-note">Play against a local computer opponent. No account needed.</p>
+          <div className="hero-facts" aria-label="Chess Decima at a glance">
+            <span><strong>10 × 10</strong><small>board</small></span>
+            <span><strong>2 shared</strong><small>special pieces</small></span>
+            <span><strong>Checkmate</strong><small>still the goal</small></span>
+          </div>
+        </div>
+        <section className="board-panel landing-board-panel" aria-labelledby="board-title">
+          <div className="panel-heading"><div><p className="eyebrow">SEED {seed}</p><h2 id="board-title">A shared starting setup</h2></div><span className="turn-pill">White moves first</span></div>
+          <SetupBoard seed={seed} piecesBySquare={piecesBySquare} />
+          <p className="board-caption">Both sides get the same pair · <a href="#/pieces">Explore the pieces</a></p>
+        </section>
       </section>
 
-      <div className="workspace">
-        <section className="board-panel" aria-labelledby="board-title">
-          <div className="panel-heading">
-            <div>
-              <p className="eyebrow">THE STARTING POSITION</p>
-              <h2 id="board-title">Shared setup</h2>
-            </div>
-            <span className="turn-pill">White moves first</span>
-          </div>
-          <div className="board-frame">
-            <table className="board" aria-label={`Chess Decima setup for seed ${seed}`}>
-              <thead>
-                <tr>
-                  <th className="coordinate-corner" aria-hidden="true"></th>
-                  {BOARD_FILES.map((file) => <th key={file} scope="col" className="file-coordinate">{file}</th>)}
-                </tr>
-              </thead>
-              <tbody>
-                {Array.from({ length: 10 }, (_, row) => {
-                  const rank = 10 - row;
-                  return (
-                    <tr key={rank}>
-                      <th scope="row" className="rank-coordinate">{rank}</th>
-                      {BOARD_FILES.map((file, fileIndex) => {
-                        const square = { file, rank } as Square;
-                        const piece = piecesBySquare.get(squareKey(square));
-                        const dark = (fileIndex + rank - 1) % 2 === 0;
-                        return (
-                          <td
-                            key={file}
-                            className={`square ${dark ? "square-dark" : "square-light"}${piece ? ` ${piece.color}-piece` : ""}`}
-                            aria-label={`${squareName(square)}${piece ? `, ${describePiece(piece)}` : ", empty"}`}
-                            title={piece ? describePiece(piece) : squareName(square)}
-                          >
-                            {piece ? (isOrthodoxPiece(piece.type)
-                              ? <span className={`piece-token ${piece.type === "pawn" ? "pawn-token" : ""}`} aria-hidden="true">{pieceName(piece)}</span>
-                              : <a className="piece-token special-token" href={`#/pieces/${piece.type}`} aria-label={`Read about ${findSpecialPiece(piece.type).name}, ${describePiece(piece)}`}><PieceMark id={piece.type} label={findSpecialPiece(piece.type).label} /></a>) : null}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="board-caption">White at the bottom · Special pieces share the d and g files</p>
-        </section>
+      <section className="landing-how" id="how-it-works" aria-labelledby="how-title">
+        <div className="section-heading"><p className="eyebrow">EASY TO LEARN, FULL OF SURPRISES</p><h2 id="how-title">The chess you know,<br />with room to explore.</h2></div>
+        <div className="how-grid">
+          <article><span className="how-number">01</span><h3>One bigger board</h3><p>Ten files and ten ranks give the familiar pieces more space to move and meet.</p></article>
+          <article><span className="how-number">02</span><h3>Two shared specials</h3><p>Each side gets the same two new piece types in mirrored positions.</p></article>
+          <article><span className="how-number">03</span><h3>Checkmate wins</h3><p>Learn each piece, make a plan, and put the opposing king in checkmate.</p></article>
+        </div>
+      </section>
 
-        <aside className="setup-panel" aria-labelledby="setup-title">
-          <p className="eyebrow">YOUR CONFIGURATION</p>
-          <h2 id="setup-title">Starting pair</h2>
-          <p className="setup-summary">Both sides receive these two pieces in matching positions.</p>
-
-          <div className="special-list">
-            {activeSpecials.map((piece, index) => (
-              <article className="special-card" key={piece.id}>
-                <span className="special-file">{index === 0 ? "d" : "g"}</span>
-                <a className="special-label-link" href={`#/pieces/${piece.id}`} aria-label={`Read about ${piece.name}`}><PieceMark id={piece.id} label={piece.label} /></a>
-                <div className="special-copy">
-                  <h3><a href={`#/pieces/${piece.id}`}>{piece.name}</a></h3>
-                  <p>{piece.movementDescription}</p>
-                </div>
-              </article>
+      <section className="landing-specials" aria-labelledby="specials-title">
+        <div className="section-heading specials-heading"><div><p className="eyebrow">YOUR CURRENT OPENING</p><h2 id="specials-title">Meet the special pieces.</h2></div><a className="text-link" href="#/pieces">Browse all eight <span aria-hidden="true">↗</span></a></div>
+        <div className="specials-layout">
+          <div className="landing-special-list">
+            {activeSpecials.map((piece: SpecialPieceDefinition, index: number) => (
+              <a className="landing-special-card" key={piece.id} href={`#/pieces/${piece.id}`}>
+                <span className="special-file">{index === 0 ? "D" : "G"}</span>
+                <PieceMark id={piece.id} label={piece.label} />
+                <span className="special-copy"><strong>{piece.name}</strong><small>{piece.movementDescription}</small></span>
+                <span className="card-arrow" aria-hidden="true">↗</span>
+              </a>
             ))}
           </div>
-          <p className="rules-note">The engine checks legal moves and king safety. <a href="#/play">Play a game</a> · <a href="#/pieces">Browse all eight pieces →</a></p>
-
-          <form className="seed-form" onSubmit={submitSeed} noValidate>
-            <label htmlFor="seed-input">Setup seed</label>
+          <form className="seed-form landing-seed-form" onSubmit={submitSeed} noValidate>
+            <p className="eyebrow">MAKE A DIFFERENT OPENING</p>
+            <label htmlFor="seed-input">Setup number</label>
+            <p className="seed-form-copy">Enter a number or generate one to see another shared pair.</p>
             <div className="seed-controls">
-              <input
-                id="seed-input"
-                name="seed"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                value={seedInput}
-                aria-invalid={Boolean(error)}
-                aria-describedby={error ? "seed-error" : "seed-help"}
-                onChange={(event) => setSeedInput(event.currentTarget.value)}
-              />
-              <button className="apply-button" type="submit">Show seed</button>
+              <input id="seed-input" name="seed" inputMode="numeric" pattern="[0-9]*" value={seedInput} aria-invalid={Boolean(error)} aria-describedby={error ? "seed-error" : "seed-help"} onChange={(event) => setSeedInput(event.currentTarget.value)} />
+              <button className="apply-button" type="submit">Show</button>
             </div>
-            {error ? <p className="form-error" id="seed-error" role="alert">{error}</p> : <p className="field-help" id="seed-help">A number from 0 to 4294967295</p>}
-            <button className="new-setup-button" type="button" onClick={() => showSeed(randomSeed())}>
-              <span aria-hidden="true">↻</span> Generate another setup
-            </button>
+            {error ? <p className="form-error" id="seed-error" role="alert">{error}</p> : <p className="field-help" id="seed-help">0 to 4294967295</p>}
+            <button className="new-setup-button" type="button" onClick={() => showSeed(randomSeed())}><span aria-hidden="true">↻</span> Generate another</button>
           </form>
-        </aside>
-      </div>
+        </div>
+      </section>
+
+      <section className="landing-final-cta" aria-labelledby="final-cta-title">
+        <div><p className="eyebrow">YOUR NEXT GAME IS READY</p><h2 id="final-cta-title">See where the new pieces take you.</h2></div>
+        <a className="hero-cta" href={playHref}>Play now <span aria-hidden="true">→</span></a>
+      </section>
 
       <footer className="page-footer">
-        <span>Seed {seed} · Setup v1 · {setup.catalogueVersion}</span>
-        <span><a href="#/pieces">Special piece catalogue</a> · Designed for the browser.</span>
+        <span>Chess Decima · Setup {setup.catalogueVersion} · Seed {seed}</span>
+        <span><a href="#/pieces">Piece catalogue</a> · <a href="https://github.com/ThorvaldBoe/ChessDecima">GitHub project</a></span>
       </footer>
     </main>
   );
+}
+
+function SetupBoard({ seed, piecesBySquare }: { readonly seed: number; readonly piecesBySquare: ReadonlyMap<string, PiecePlacement> }) {
+  return <div className="preview-board" aria-label={`Chess Decima setup preview for seed ${seed}`}>
+    <div className="preview-files" aria-hidden="true">{BOARD_FILES.map((file) => <span key={file}>{file}</span>)}</div>
+    <div className="preview-board-body">
+      <div className="preview-ranks" aria-hidden="true">{Array.from({ length: 10 }, (_, row) => <span key={row}>{10 - row}</span>)}</div>
+      <div className="setup-grid" role="grid" aria-label={`Starting position for seed ${seed}`} aria-rowcount={10} aria-colcount={10}>
+        {Array.from({ length: 10 }, (_, row) => {
+          const rank = 10 - row;
+          return <div className="setup-grid-row" role="row" key={rank}>
+            {BOARD_FILES.map((file, fileIndex) => {
+              const square = { file, rank } as Square;
+              const piece = piecesBySquare.get(squareName(square));
+              const dark = (fileIndex + rank - 1) % 2 === 0;
+              const content = piece && <PieceIllustration type={piece.type} color={piece.color} />;
+              return <div key={file} role="gridcell" aria-label={`${squareName(square)}${piece ? `, ${describePiece(piece)}` : ", empty"}`} title={piece ? describePiece(piece) : squareName(square)} className={`preview-square ${dark ? "square-dark" : "square-light"}${piece ? ` ${piece.color}-piece` : ""}`}>
+                {piece && !isOrthodoxPiece(piece.type) ? <a className="preview-special-link" href={`#/pieces/${piece.type}`} aria-label={`Read about ${findSpecialPiece(piece.type).name}, ${describePiece(piece)}`}>{content}</a> : content}
+              </div>;
+            })}
+          </div>;
+        })}
+      </div>
+    </div>
+  </div>;
 }

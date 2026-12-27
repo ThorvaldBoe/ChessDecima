@@ -36,7 +36,7 @@ All moves below are symmetric in every indicated direction unless specified. Dia
 
 The Sentinel leaps exactly two squares in any of the eight directions, following the explicit catalogue table. An earlier color-bound sentence conflicted with that table and is superseded by this v1 interpretation. Verify mobility and game balance. Cannon and Ghost introduce occupancy-dependent movement/attacks; add targeted tests including checks and discovered attacks before allowing selection. Tower was an earlier name for Cannon; use one ID rather than duplicate entries.
 
-All eight v2 pieces have original inline vector marks, catalogue overview and detail pages, and tested pseudo-move rules. Their shared primitives feed the pure legal-play engine, which filters king-unsafe moves. Each side receives the same selected pair.
+All eight v2 specials have original illustrations and catalogue overview/detail pages. Orthodox and special pieces share an original SVG illustration system on the preview board, live board and catalogue. Their shared movement primitives feed the pure legal-play engine, which filters king-unsafe moves. Each side receives the same selected pair.
 
 ## Data-driven model guidance
 

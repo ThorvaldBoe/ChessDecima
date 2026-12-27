@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { PieceMark } from "./Catalogue";
+import { PieceIllustration } from "./PieceIllustration";
 import { SPECIAL_CATALOGUE } from "./engine/catalogue";
 import { applyLegalMove, createGame, currentPosition, getGameOutcome, legalMoves, moveHistory } from "./engine/game";
 import type { GameMove, GameState } from "./engine/game-model";
@@ -182,7 +182,7 @@ export function GameScreen(props: GameScreenProps = {}) {
 
   return <main className="page-shell game-shell">
     <header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/pieces">PIECE CATALOGUE</a></header>
-    <section className="game-intro"><p className="eyebrow">TEN FILES. TEN RANKS.</p><h1>Play Chess Decima</h1><p className="intro-copy">A local computer opponent with three levels. Both sides share the same randomly selected special pieces.</p>{startup.notice && <p className="field-help" role="status">{startup.notice}</p>}</section>
+    <section className="game-intro"><p className="eyebrow">TEN FILES. TEN RANKS.</p><h1>Play Chess Decima</h1><p className="intro-copy">A local computer opponent with four difficulty levels. Both sides share the same randomly selected special pieces.</p>{startup.notice && <p className="field-help" role="status">{startup.notice}</p>}</section>
     <div className="game-layout">
       <section className="board-panel game-board-panel" aria-labelledby="game-board-title">
         <div className="panel-heading"><div><p className="eyebrow">SEED {seed}</p><h2 id="game-board-title">Game board</h2></div><span className="turn-pill" aria-live="polite">{status}</span></div>
@@ -208,7 +208,7 @@ export function GameScreen(props: GameScreenProps = {}) {
       <aside className="game-controls">
         <section className="control-card"><p className="eyebrow">NEW GAME</p><h2>Choose your side</h2>
           <div className="color-choice"><button type="button" disabled={started} aria-pressed={human === "white"} onClick={() => setHuman("white")}>White</button><button type="button" disabled={started} aria-pressed={human === "black"} onClick={() => setHuman("black")}>Black</button></div>
-          <label htmlFor="bot-strength">Opponent strength</label><select id="bot-strength" disabled={started} value={strength} onChange={(event) => setStrength(event.currentTarget.value as BotStrength)}><option value="beginner">Beginner · deterministic legal moves</option><option value="casual">Casual · one-ply evaluation</option><option value="challenging">Challenging · two-ply search</option></select>
+          <label htmlFor="bot-strength">Difficulty</label><select id="bot-strength" disabled={started} value={strength} onChange={(event) => setStrength(event.currentTarget.value as BotStrength)}><option value="beginner">Beginner</option><option value="casual">Casual</option><option value="challenging">Challenging</option><option value="expert">Expert</option></select>
           <label htmlFor="catalogue-version">Piece catalogue</label><select id="catalogue-version" disabled={started} value={catalogueVersion} onChange={(event) => setCatalogueVersion(event.currentTarget.value as SupportedCatalogueVersion)}><option value="catalogue-v2">Latest · v2 (eight specials)</option><option value="catalogue-v1">Original · v1 (seven specials)</option></select>
           <label htmlFor="game-seed">Setup seed</label><input id="game-seed" inputMode="numeric" value={seed} onChange={(e) => { const n = Number(e.currentTarget.value); if (Number.isInteger(n) && n >= 0 && n <= 0xffff_ffff) setSeed(n); }} />
           <button className="primary-action" type="button" onClick={() => startGame(human, seed)}>Start / restart game</button>
@@ -233,6 +233,5 @@ function cap(value: string): string { return value.charAt(0).toUpperCase() + val
 function specialName(type: PieceType): string { return SPECIAL_CATALOGUE.find((definition) => definition.id === type)?.name ?? type; }
 function pieceLabel(type: PieceType): string { return LABEL[type] ?? specialName(type); }
 function Piece({ piece }: { piece: PiecePlacement }) {
-  const special = SPECIAL_CATALOGUE.find((definition) => definition.id === piece.type);
-  return <span className={`piece-token ${piece.type === "pawn" ? "pawn-token" : ""}`} aria-hidden="true">{LABEL[piece.type] ?? (special ? <PieceMark id={special.id} label={special.label} /> : piece.type)}</span>;
+  return <span className="piece-token" aria-hidden="true"><PieceIllustration type={piece.type} color={piece.color} /></span>;
 }
