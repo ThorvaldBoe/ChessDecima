@@ -2,7 +2,7 @@
 
 ## Decisions
 
-Confirmed: static browser app, local bot with variable strength, no backend, deploy to GitHub Pages, OpenSpec changes. Selected: TypeScript + React + Vite; Node 24, strict TS, Vitest. Setup, pseudo-move and versioned legal-play modules are pure engine code. The browser has a responsive 100-square game board, three worker search presets and versioned local game recovery. The owner has strong .NET experience; Blazor WASM was considered, but TS naturally supports workers and lightweight static hosting. Revisit if the owner prefers sharing a .NET engine.
+Confirmed: static browser app, local bot with variable strength, no backend, deploy to GitHub Pages, OpenSpec changes. Selected: TypeScript + React + Vite; Node 24, strict TS, Vitest. Setup, pseudo-move and versioned legal-play modules are pure engine code. The browser has a responsive 100-square game board, four worker search presets, a scrollable product landing page and versioned local game recovery. The owner has strong .NET experience; Blazor WASM was considered, but TS naturally supports workers and lightweight static hosting. Revisit if the owner prefers sharing a .NET engine.
 
 ## Modules
 
@@ -29,7 +29,7 @@ Seeded setup: use the fixed PRNG and stable order recorded by each catalogue ver
 
 ## Bot (current baseline and next milestone)
 
-The worker offers Beginner (deterministic seed/ply-derived legal choice), Casual (one-ply material/position evaluation), and Challenging (two-ply alpha-beta with a 360-node ceiling). Search calls the engine legal generator and unchecked immutable position transition; the UI revalidates every returned move. It does not call `Math.random` or mutate live game state. The shared provisional value for specials is 350 centipawns; centrality, pawn advancement and check add small bonuses. These are playtest heuristics, not calibrated strength or Elo. No ML, external LLM or server. Deeper iterative search, mobility evaluation, transposition tables and repetition-aware search remain future work.
+The worker offers Beginner (deterministic seed/ply-derived legal choice), Casual (one-ply material/position evaluation), Challenging (two-ply alpha-beta, 360-node ceiling), and Expert (three-ply alpha-beta, 1,200-node ceiling). Search calls the engine legal generator and unchecked immutable position transition; the UI revalidates every returned move. It does not call `Math.random` or mutate live game state. The shared provisional value for specials is 350 centipawns; centrality, pawn advancement and check add small bonuses. These are playtest heuristics, not calibrated strength or Elo. No ML, external LLM or server. Deeper iterative search, mobility evaluation, transposition tables and repetition-aware search remain future work.
 
 Current budgets bound expanded work by node count and depth, not time. Hardware changes latency. Calibrate strength and latency using paired self-play and actual devices before changing labels or claiming Elo.
 
@@ -37,7 +37,7 @@ Run all expensive search in a dedicated Web Worker. Version worker message input
 
 ## Browser experience (implemented MVP foundations)
 
-- Implemented: chosen color and seed, random pair, legal moves and guides, accessible 100-square controls, promotion dialog, move history, check/outcome, restart and turn-level undo. Three worker presets provide deterministic legal replies and bounded search.
+- Implemented: chosen color and seed, random pair, legal moves and guides, accessible 100-square controls, promotion dialog, move history, check/outcome, restart and turn-level undo. Four worker presets provide deterministic legal replies and bounded search.
 - Original board visual style, responsive touch and keyboard; accessible square coordinates, legal destinations, selected square, last move, check indicator; side-to-move and terminal result. Different visual identities for special pieces of each color and an always-available movement/capture guide.
 - Click/tap source then destination (drag optional), promotion choice dialog, move list, undo to the human's previous decision, restart. Black opening move and bot-pending input lock are implemented. Games are not persisted yet.
 - The active game and selected side/preset auto-save in one versioned local-storage slot. Restore validates setup and rules, then replays every move through the legal engine; invalid data or unavailable storage leaves the app usable with a status message. Seed links use `#/play?seed=...&catalogue=...` and start a fresh game. No account or server. Daily UTC challenge remains optional future work.

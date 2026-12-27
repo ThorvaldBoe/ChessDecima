@@ -49,6 +49,14 @@ describe("versioned saved games", () => {
     expect(restored.game.setup.activeSpecialTypes).toEqual(["jester", "lancer"]);
   });
 
+  it("saves and restores the Expert opponent preset", () => {
+    const game = createGame(createSetup(91));
+    const restored = parseSavedSession(serializeSavedSession(game, "black", "expert"));
+    expect(restored.botStrength).toBe("expert");
+    expect(restored.humanColor).toBe("black");
+    expect(restored.game.setup.seed).toBe(91);
+  });
+
   it("rejects unsupported versions, invalid setup and illegal moves", () => {
     const saved = JSON.parse(serializeSavedSession(createGame(createSetup(42)), "white", "casual")) as Record<string, unknown>;
     expect(() => parseSavedSession("not json")).toThrow("valid JSON");

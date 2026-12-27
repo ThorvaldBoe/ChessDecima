@@ -244,6 +244,15 @@ export function getLegalMoves(position: GamePosition, activeSpecialTypes: readon
   return legal;
 }
 
+export function hasLegalMove(position: GamePosition, activeSpecialTypes: readonly string[], ruleset: Ruleset): boolean {
+  const mover = position.sideToMove;
+  for (const move of generatePseudoLegalMoves(position, activeSpecialTypes, ruleset)) {
+    const next = applyMoveUnchecked(position, move, ruleset);
+    if (!isKingInCheck(next, mover)) return true;
+  }
+  return false;
+}
+
 export function legalEnPassantTargets(position: GamePosition, activeSpecialTypes: readonly string[], ruleset: Ruleset): readonly Square[] {
   if (!ruleset.extendedEnPassant || !position.enPassant) return [];
   const candidates = position.pieces

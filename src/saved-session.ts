@@ -65,7 +65,7 @@ export function parseSavedSession(serialized: string): SavedSession {
   catch { throw new SavedSessionError("The saved game is not valid JSON."); }
   if (!isRecord(value) || value.schemaVersion !== SAVE_SCHEMA_VERSION) throw new SavedSessionError("The saved game uses an unsupported format version.");
   if (value.humanColor !== "white" && value.humanColor !== "black") throw new SavedSessionError("The saved game has an invalid player color.");
-  if (value.botStrength !== "beginner" && value.botStrength !== "casual" && value.botStrength !== "challenging") throw new SavedSessionError("The saved game has an invalid opponent preset.");
+  if (value.botStrength !== "beginner" && value.botStrength !== "casual" && value.botStrength !== "challenging" && value.botStrength !== "expert") throw new SavedSessionError("The saved game has an invalid opponent preset.");
   if (!Array.isArray(value.moves) || value.moves.length > MAX_SAVED_PLIES || !value.moves.every(isMove)) throw new SavedSessionError("The saved game contains an invalid move list.");
   if (!isRecord(value.ruleset)) throw new SavedSessionError("The saved game has an invalid ruleset.");
 

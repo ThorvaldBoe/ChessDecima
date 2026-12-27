@@ -17,7 +17,7 @@ One change at a time. Each item below is a candidate change, not a promise or an
 
 ## Playable MVP definition
 
-The owner can open a single URL in a modern browser, start a 10×10 game with the same two randomly drawn special types on both sides, choose white or black and a useful bot strength, consult accurate movement rules, complete checkmate or draw, restart/undo and share a setup. The board, three local bot presets, local recovery and seed sharing are implemented. The engine prevents illegal moves and game-state corruption. All compute is local, UI remains responsive, and the game works under a GitHub Pages subpath. No backend, human multiplayer, accounts, rankings, dedicated database, native apps, monetization or engine rating service.
+The owner can open a single URL in a modern browser, understand the 10×10 variant from the landing page, start a game with the same two randomly drawn special types on both sides, choose white or black and a bot difficulty, consult accurate movement rules, complete checkmate or draw, restart/undo and share a setup. The board, four local bot presets, local recovery and seed sharing are implemented. The engine prevents illegal moves and game-state corruption. All compute is local, UI remains responsive, and the game works under a GitHub Pages subpath. No backend, human multiplayer, accounts, rankings, dedicated database, native apps, monetization or engine rating service.
 
 ## Release gate
 

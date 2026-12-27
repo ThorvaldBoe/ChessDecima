@@ -18,12 +18,13 @@ const kings: readonly PiecePlacement[] = [
 describe("local opponent search", () => {
   it("returns deterministic legal moves for every preset", () => {
     const game = createGame(createSetup(42));
-    for (const strength of ["beginner", "casual", "challenging"] as const) {
+    for (const strength of ["beginner", "casual", "challenging", "expert"] as const) {
       const first = chooseBotMove(game, strength);
       expect(first).toEqual(chooseBotMove(game, strength));
       expect(legalMoves(game)).toContainEqual(first.move);
       expect(first.nodes).toBeLessThanOrEqual(BOT_PRESETS[strength].nodeBudget);
     }
+    expect(BOT_PRESETS.expert).toEqual({ depth: 3, nodeBudget: 1_200 });
   });
 
   it("takes an immediate free queen when evaluating root choices", () => {
@@ -48,6 +49,8 @@ describe("local opponent search", () => {
   it("exposes strength selection in the game setup", () => {
     const markup = renderToStaticMarkup(createElement(GameScreen));
     expect(markup).toContain("id=\"bot-strength\"");
-    expect(markup).toContain("Challenging · two-ply search");
+    expect(markup).toContain("for=\"bot-strength\">Difficulty</label>");
+    for (const label of ["Beginner", "Casual", "Challenging", "Expert"]) expect(markup).toContain(`>${label}</option>`);
+    expect(markup).not.toContain("two-ply search");
   });
 });

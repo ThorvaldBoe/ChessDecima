@@ -73,7 +73,7 @@ export class SimulationConfigError extends Error {
   }
 }
 
-const STRENGTHS: readonly BotStrength[] = ["beginner", "casual", "challenging"];
+const STRENGTHS: readonly BotStrength[] = ["beginner", "casual", "challenging", "expert"];
 const CATALOGUES: readonly SupportedCatalogueVersion[] = ["catalogue-v1", CATALOGUE_VERSION];
 const record = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === "object" && !Array.isArray(value);
 
@@ -98,7 +98,7 @@ export function validateSimulationConfig(value: unknown): SimulationConfig {
   if (!record(value.participants)) throw new SimulationConfigError("participants must define A and B bot strengths.");
   assertKeys(value.participants, ["A", "B"], "participants");
   if (!STRENGTHS.includes(value.participants.A as BotStrength) || !STRENGTHS.includes(value.participants.B as BotStrength)) {
-    throw new SimulationConfigError("participants.A and participants.B must each be beginner, casual or challenging.");
+    throw new SimulationConfigError("participants.A and participants.B must each be beginner, casual, challenging or expert.");
   }
 
   if (!Array.isArray(value.variants) || value.variants.length === 0) throw new SimulationConfigError("variants must be a non-empty array.");

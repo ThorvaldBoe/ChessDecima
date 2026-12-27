@@ -6,7 +6,7 @@ interface Response { readonly id: number; readonly revision: number; readonly mo
 
 self.addEventListener("message", (event: MessageEvent<Request>) => {
   const { id, revision, game } = event.data;
-  const strength = event.data.strength === "casual" || event.data.strength === "challenging" ? event.data.strength : "beginner";
+  const strength: BotStrength = event.data.strength === "casual" || event.data.strength === "challenging" || event.data.strength === "expert" ? event.data.strength : "beginner";
   const result = chooseBotMove(game, strength);
   const response: Response = { id, revision, move: result.move, nodes: result.nodes, depth: result.depth };
   self.postMessage(response);

@@ -1,10 +1,10 @@
 import { currentPosition, legalMoves } from "./engine/game";
 import type { GameMove, GamePosition, GameState } from "./engine/game-model";
-import { applyMoveUnchecked, getLegalMoves, isKingInCheck } from "./engine/legal";
+import { applyMoveUnchecked, getLegalMoves, hasLegalMove, isKingInCheck } from "./engine/legal";
 import type { Color, PiecePlacement, PieceType } from "./engine/setup";
 import { BOARD_FILES } from "./engine/setup";
 
-export type BotStrength = "beginner" | "casual" | "challenging";
+export type BotStrength = "beginner" | "casual" | "challenging" | "expert";
 export interface BotSearchResult {
   readonly move?: GameMove;
   readonly nodes: number;
@@ -16,6 +16,7 @@ export const BOT_PRESETS: Readonly<Record<BotStrength, Preset>> = {
   beginner: { depth: 0, nodeBudget: 1 },
   casual: { depth: 1, nodeBudget: 120 },
   challenging: { depth: 2, nodeBudget: 360 },
+  expert: { depth: 3, nodeBudget: 1_200 },
 };
 
 const MATE_SCORE = 100_000;
@@ -66,10 +67,15 @@ interface SearchContext {
 }
 
 function search(position: GamePosition, depth: number, alphaStart: number, beta: number, ply: number, context: SearchContext): number {
+  if (depth <= 0 || context.nodes >= context.nodeBudget) {
+    const checked = isKingInCheck(position, position.sideToMove);
+    if (position.halfmoveClock >= context.ruleset.halfmoveLimit || isBareKings(position)) return 0;
+    if (!hasLegalMove(position, context.activeSpecialTypes, context.ruleset)) return checked ? -MATE_SCORE + ply : 0;
+    return evaluate(position);
+  }
   const moves = getLegalMoves(position, context.activeSpecialTypes, context.ruleset);
   if (moves.length === 0) return isKingInCheck(position, position.sideToMove) ? -MATE_SCORE + ply : 0;
   if (position.halfmoveClock >= context.ruleset.halfmoveLimit || isBareKings(position)) return 0;
-  if (depth <= 0 || context.nodes >= context.nodeBudget) return evaluate(position);
 
   context.nodes += 1;
   let alpha = alphaStart;
