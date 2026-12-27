@@ -10,7 +10,7 @@ One change at a time. Each item below is a candidate change, not a promise or an
 | playable-browser-board | Interactive board, legal move hints, selection, orientation, piece guide, outcome, move history, restart/undo and promotion; controller integration and mobile/keyboard tests. No human-human mode required. Use local development harness for tests. |
 | local-bot-opponent | Local worker, beginner random and search, strength presets, side selection, safe fallback, cancellation and stale responses. Play complete games against bot with no external calls. |
 | share-and-save | Versioned local persistence/recovery and seed-share URL, optional UTC deterministic daily setup if approved. Round-trip tests. |
-| deploy-pages | GitHub Actions CI and Pages deployment, subpath and worker smoke, production accessibility/responsive checks. Live deployment requires explicit authorization. Deployment scaffolding may be brought forward to bootstrap if desired. |
+| deploy-pages | Upgrade the Pages holding-page workflow to deploy the production Vite build; verify subpath and worker smoke plus production accessibility/responsive behavior. |
 | expand-catalogue | Implement additional candidates with new primitives and test-gated eligibility, optional custom/draft and placement modes as separate changes. |
 | simulation-lab | Node self-play, seed/color-paired metrics and experimental variant comparison. No UI/backend required. |
 

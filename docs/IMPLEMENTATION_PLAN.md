@@ -15,6 +15,7 @@ Status: planning draft based on the handoff (27 December 2026). Nothing in this 
 2. Inspect the installed Node/OpenSpec versions and CLI help. If initialization is needed, initialize for Codex without overwriting the supplied change; validate the draft with the actual CLI.
 3. Resolve bootstrap choices from the handoff: proposed stack, ten pawns, seven-piece eligible catalogue, fixed d/g slots, ordered distinct selection, seed domain/algorithm, and preview presentation. Record the selected assumptions in the design and keep gameplay rule questions for later changes.
 4. Amend and validate the proposal, design, specs and tasks, then commit the proposal stage. Continue into implementation without waiting for routine owner approval.
+5. Establish the MIT license and verify the Pages holding page at `https://thorvaldboe.github.io/ChessDecima/` before starting the game application.
 
 ## Stage 1 — `bootstrap-decima`
 
@@ -44,9 +45,9 @@ Add board interaction, legal move hints, selection/orientation, movement guide, 
 
 Add a versioned Web Worker protocol, random beginner and bounded search tiers, safe legal fallback, cancellation and stale-result handling. Calibrate strength and responsiveness locally; make no Elo claims without measurement.
 
-## Stage 6 — save/share and release
+## Stage 6 — save/share and production Pages release
 
-Add versioned local save/recovery and seed links if approved. Add CI and GitHub Pages deployment scaffolding; verify root/subpath assets, worker loading, no runtime service dependency and accessibility. Publish only after the owner approves the destination and visibility.
+Add versioned local save/recovery and seed links as scoped OpenSpec changes. Upgrade the Pages workflow from the holding page to the built Vite `dist/` artifact; verify root/subpath assets, worker loading, no runtime service dependency and accessibility. The hosting destination and MIT license are established.
 
 ## Later experiments
 
@@ -57,4 +58,4 @@ Treat randomized piece slots, additional catalogue entries, draft/custom modes, 
 - Before bootstrap implementation: document the provisional catalogue, placement, seed and stack choices in OpenSpec.
 - Before legal play: document selected gameplay defaults listed in `docs/GAME_RULES.md` and keep experimental rules configurable where practical.
 - Before archiving an OpenSpec change: implementation and verification match its requirements, and its PR has merged.
-- Before publishing: confirm repository visibility/license choices and the Pages destination through explicit authorization.
+- Before publishing later product changes: verify the existing Pages destination and public visibility; do not alter repository visibility or license without explicit direction.
