@@ -1,11 +1,13 @@
-import { chooseBaselineMove } from "./game-flow";
+import { chooseBotMove, type BotStrength } from "./bot-search";
 import type { GameState } from "./engine/game-model";
 
-interface Request { readonly id: number; readonly revision: number; readonly game: GameState }
-interface Response { readonly id: number; readonly revision: number; readonly move?: ReturnType<typeof chooseBaselineMove> }
+interface Request { readonly id: number; readonly revision: number; readonly game: GameState; readonly strength?: BotStrength }
+interface Response { readonly id: number; readonly revision: number; readonly move?: ReturnType<typeof chooseBotMove>["move"]; readonly nodes: number; readonly depth: number }
 
 self.addEventListener("message", (event: MessageEvent<Request>) => {
   const { id, revision, game } = event.data;
-  const response: Response = { id, revision, move: chooseBaselineMove(game) };
+  const strength = event.data.strength === "casual" || event.data.strength === "challenging" ? event.data.strength : "beginner";
+  const result = chooseBotMove(game, strength);
+  const response: Response = { id, revision, move: result.move, nodes: result.nodes, depth: result.depth };
   self.postMessage(response);
 });

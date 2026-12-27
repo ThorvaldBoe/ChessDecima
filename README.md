@@ -6,11 +6,11 @@ Chess Decima is an original chess variant on a 10 × 10 board. Both sides have t
 
 ## Current build
 
-The app provides a deterministic starting army, a setup preview and playable browser games against a local baseline opponent. The pure TypeScript engine handles legal play for pawns, all initial special pieces, orthodox pieces, check, castling, promotion, extended en passant, repetition and draw outcomes. The current opponent chooses a reproducible legal move in a module worker; adjustable strength and deeper search are planned next.
+The app provides a deterministic starting army, a setup preview and playable browser games against a local opponent with three strength presets. The pure TypeScript engine handles legal play for pawns, all initial special pieces, orthodox pieces, check, castling, promotion, extended en passant, repetition and draw outcomes. The opponent runs in a module worker, returns only legal moves, and uses deterministic search with a finite node budget.
 
 The setup contract uses a uint32 seed, stable catalogue v1 order, and versioned `xorshift32-rejection-v1` selection. White starts at the bottom, special pieces occupy d/g, and White moves first. The preview and engine use seven catalogue entries: Archer, Jester, Lancer, Rider, Scout, Sentinel and Spearman. Visit the in-app catalogue for their movement rules. Engine game creation uses the configurable `decima-v0` defaults documented in the game rules.
 
-Select **Play a game** from the setup preview to choose a side, enter a seed, make legal moves, inspect move guides and history, undo a turn or restart. Games currently live in memory and are lost on reload. The computer makes a deterministic baseline move; it does not yet offer strength settings.
+Select **Play a game** from the setup preview to choose a side, opponent strength and seed, make legal moves, inspect move guides and history, undo a turn or restart. Games currently live in memory and are lost on reload. Strength labels are provisional and do not represent Elo ratings.
 
 ## Run locally
 

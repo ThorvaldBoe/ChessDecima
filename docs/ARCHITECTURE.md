@@ -28,15 +28,9 @@ Seeded setup: specify a fixed PRNG algorithm, input normalization, deterministic
 
 ## Bot (current baseline and next milestone)
 
-The current worker uses the shared legal move engine and a deterministic seed/ply-derived legal-move selection. It does not call `Math.random` and cannot mutate game state. The next bot milestone adds adjustable strength/search. No ML, external LLM or server. Planned search: negamax/minimax with alpha-beta pruning; use iterative deepening, move ordering and evaluation with material, mobility, king safety, pawn structure and phase. Add a transposition table only after correctness and profiling; include relevant rule state in keys and handle repetition/history-dependent outcomes. Optional quiescence/noisy move search later. Evaluate special pieces from definitions and versioned weights, not orthodox tables alone.
+The worker offers Beginner (deterministic seed/ply-derived legal choice), Casual (one-ply material/position evaluation), and Challenging (two-ply alpha-beta with a 360-node ceiling). Search calls the engine legal generator and unchecked immutable position transition; the UI revalidates every returned move. It does not call `Math.random` or mutate live game state. The shared provisional value for specials is 350 centipawns; centrality, pawn advancement and check add small bonuses. These are playtest heuristics, not calibrated strength or Elo. No ML, external LLM or server. Deeper iterative search, mobility evaluation, transposition tables and repetition-aware search remain future work.
 
-Proposed strength ladder (time caps are illustrative, not Elo):
-- Beginner: uniform random legal move.
-- Casual: shallow search/limited top moves with deliberate errors; about 100 ms.
-- Intermediate: tactical search/basic positional evaluation; about 500 ms.
-- Advanced: ordering/deeper search; about 2 s.
-- Expert: iterative deepening and larger budget; about 5 s.
-Use device-adaptive bounded budgets, finite nodes/depth and a legal fallback. Time budget varies by hardware, so seed alone does not guarantee exact bot play; use fixed nodes/depth and explicit seed for reproducible analysis. Calibrate strength and latency using self-play and actual devices. Never advertise Elo without measurement.
+Current budgets bound expanded work by node count and depth, not time. Hardware changes latency. Calibrate strength and latency using paired self-play and actual devices before changing labels or claiming Elo.
 
 Run all expensive search in a dedicated Web Worker. Version worker message inputs and include request ID, serialized state, settings and state revision; return best legal move and diagnostic stats (optional). Cancel obsolete searches on new game, undo, settings changes, terminal states or disposal. Because long synchronous workers cannot react to new messages until yielding, use termination/restart or cooperative iteration, not only a cancel message. Ignore stale responses and validate every returned move against current position. Respect deadline and always return best from last completed search, or legal fallback. Test worker failure/timeout, rapid resets, castling/promotion, no-legal-move position, bot playing white and orientation.
 
