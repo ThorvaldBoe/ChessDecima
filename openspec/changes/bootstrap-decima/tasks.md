@@ -1,8 +1,9 @@
 ## 1. Review and scaffold
 
-- [ ] 1.1 Resolve stack, v1 setup defaults and catalogue from project context; amend artifacts to document the selected assumptions.
-- [ ] 1.2 Validate the change with installed OpenSpec CLI and resolve validation errors.
-- [ ] 1.3 Scaffold React / Vite / strict TypeScript and Vitest; commit lockfile and scripts for dev, test, typecheck and build.
+- [x] 1.1 Resolve stack, v1 setup defaults and catalogue from project context; amend artifacts to document the selected assumptions.
+- [x] 1.2 Validate the change with installed OpenSpec CLI and resolve validation errors.
+- [ ] 1.3 Commit proposal artifacts separately before product implementation.
+- [ ] 1.4 Scaffold React / Vite / strict TypeScript and Vitest; commit lockfile and scripts for dev, test, typecheck and build.
 
 ## 2. Pure setup engine
 
@@ -20,4 +21,5 @@
 
 - [ ] 4.1 Configure static output and verify it under a /ChessDecima/ subpath plus normal dev view.
 - [ ] 4.2 Run tests, typecheck, build and production browser smoke; document commands and results.
-- [ ] 4.3 Validate OpenSpec again and reconcile implementation with scenarios; present verification, rule decisions and remaining gaps. Merge the pull request, then archive the completed change.
+- [ ] 4.3 Validate OpenSpec again and reconcile implementation with scenarios; present verification, rule decisions and remaining gaps.
+- [ ] 4.4 Self-review the diff, open and merge the pull request after required checks pass, then archive the completed change on main.
