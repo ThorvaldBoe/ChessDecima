@@ -10,9 +10,11 @@ describe("game screen setup and turn cues", () => {
     expect(html.indexOf("game-board-panel")).toBeLessThan(html.indexOf("game-controls"));
     expect(html).toContain("Choose your side and settings, then start the game.");
     expect(html).toContain("Start the game to see your moves here.");
-    expect(html).toContain("<summary>Piece catalogue and seed</summary>");
+    expect(html).toContain("<summary>Setup seed</summary>");
     expect(html).toContain('id="bot-strength"');
-    expect(html).toContain('id="catalogue-version"');
+    expect(html).toContain('id="game-seed"');
+    expect(html).not.toContain("Piece catalogue</label>");
+    expect(html).not.toContain('id="catalogue-version"');
     expect(html).not.toContain('class="turn-pill"');
     expect((html.match(/class="turn-guidance"/g) ?? [])).toHaveLength(1);
     expect(html).toContain('class="control-card move-history-card"');
