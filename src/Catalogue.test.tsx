@@ -7,7 +7,7 @@ describe("special piece catalogue", () => {
     const html = renderToStaticMarkup(<CatalogueIndex />);
     expect((html.match(/class="catalogue-card"/g) ?? [])).toHaveLength(8);
     expect((html.match(/class="catalogue-card-art"/g) ?? [])).toHaveLength(8);
-    expect((html.match(/class="piece-illustration piece-illustration--white "/g) ?? [])).toHaveLength(8);
+    expect((html.match(/class="piece-illustration piece-illustration--white white-piece "/g) ?? [])).toHaveLength(8);
     expect((html.match(/class="catalogue-card-story"/g) ?? [])).toHaveLength(8);
     for (const id of ["archer", "jester", "lancer", "rider", "scout", "sentinel", "spearman", "acrobat"]) {
       expect(html).toContain(`href="#/pieces/${id}"`);
