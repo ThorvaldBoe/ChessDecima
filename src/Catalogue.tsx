@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SPECIAL_CATALOGUE, SPECIAL_CATALOGUE_V1, type SpecialPieceId } from "./engine/catalogue";
+import { SPECIAL_CATALOGUE, type SpecialPieceId } from "./engine/catalogue";
 import { applyLegalMove, createGame, currentPosition, legalMoves } from "./engine/game";
 import { BOARD_FILES, createSetup, squareName, type PiecePlacement, type Square } from "./engine/setup";
 import { PieceIllustration } from "./PieceIllustration";
@@ -9,28 +9,19 @@ export function PieceMark({ id, label }: { readonly id: SpecialPieceId; readonly
 }
 
 export function CatalogueIndex() {
-  const markerKey = <p className="move-guide-key"><span className="move-key-dot" aria-hidden="true" /> Quiet move <span className="move-key-ring" aria-hidden="true" /> Capture</p>;
   return <section className="catalogue-page" aria-labelledby="catalogue-title">
     <p className="eyebrow">THE SPECIAL PIECE CATALOGUE</p>
-    <h1 id="catalogue-title">Eight ways to change the board.</h1>
-    <p className="catalogue-lead">Catalogue v2 adds the Acrobat to the original seven. The engine filters legal moves for king safety, and you can try each piece in a local game.</p>
-    {markerKey}
+    <h1 id="catalogue-title">Meet the pieces that change the game.</h1>
+    <p className="catalogue-lead">Eight unusual allies bring fresh character to every setup. Meet each one, then try its moves in a hands-on guide.</p>
     <div className="catalogue-grid">
-      {SPECIAL_CATALOGUE.map((piece) => {
-        const destinations = guideDestinations(piece.id);
-        return <a className="catalogue-card" key={piece.id} href={`#/pieces/${piece.id}`}>
-          <MoveExample id={piece.id} compact />
+      {SPECIAL_CATALOGUE.map((piece) => <a className="catalogue-card" key={piece.id} href={`#/pieces/${piece.id}`}>
+          <span className="catalogue-card-art" aria-hidden="true"><PieceIllustration type={piece.id} color="white" /></span>
           <span className="catalogue-card-copy">
             <strong>{piece.name}</strong>
-            <small className="catalogue-card-rule">{piece.movementDescription}</small>
-            <span className="catalogue-card-destinations">
-              <span className="destination-group"><span className="destination-label">QUIET</span><span className="destination-values">{destinations.quiet.map((square) => <span className="destination-square" key={square}>{square}</span>)}</span></span>
-              <span className="destination-group"><span className="destination-label">CAPTURE</span><span className="destination-values">{destinations.captures.map((square) => <span className="destination-square destination-square--capture" key={square}>{square}</span>)}</span></span>
-            </span>
+            <small className="catalogue-card-story">{PIECE_STORIES[piece.id]}</small>
           </span>
           <span className="card-arrow" aria-hidden="true">↗</span>
-        </a>;
-      })}
+        </a>)}
     </div>
     <a className="back-link" href="#/">← Back to setup preview</a>
   </section>;
@@ -39,10 +30,9 @@ export function CatalogueIndex() {
 export function PieceDetail({ id }: { readonly id: SpecialPieceId }) {
   const piece = SPECIAL_CATALOGUE.find((entry) => entry.id === id);
   if (!piece) return <CatalogueIndex />;
-  const versionNote = SPECIAL_CATALOGUE_V1.some((entry) => entry.id === piece.id) ? "CATALOGUE V1 + V2" : "CATALOGUE V2";
   return <section className="piece-detail" aria-labelledby="piece-title">
     <a className="back-link" href="#/pieces">← All special pieces</a>
-    <div className="detail-hero"><PieceMark id={piece.id} label={piece.label} /><div><p className="eyebrow">SPECIAL PIECE · {versionNote}</p><h1 id="piece-title">{piece.name}</h1></div></div>
+    <div className="detail-hero"><PieceMark id={piece.id} label={piece.label} /><div><p className="eyebrow">SPECIAL PIECE</p><h1 id="piece-title">{piece.name}</h1></div></div>
     <article className="detail-rule"><p className="eyebrow">HOW IT MOVES</p><p>{piece.movementDescription}</p></article>
     <aside className="tactical-tip"><p className="eyebrow">TACTICAL TIP</p><p>{TACTICAL_TIPS[piece.id]}</p></aside>
     <p className="move-guide-key"><span className="move-key-dot" aria-hidden="true" /> Quiet move <span className="move-key-ring" aria-hidden="true" /> Capture</p>
@@ -51,6 +41,17 @@ export function PieceDetail({ id }: { readonly id: SpecialPieceId }) {
     <a className="back-link" href="#/">← Return to setup preview</a>
   </section>;
 }
+
+const PIECE_STORIES: Readonly<Record<SpecialPieceId, string>> = {
+  archer: "A patient marksman who turns open lanes into threats.",
+  jester: "A playful trickster who finds a way through crowded defenses.",
+  lancer: "A daring skirmisher, slipping around the flank before striking.",
+  rider: "A fearless flanker who arrives from an unexpected angle.",
+  scout: "A nimble pathfinder, always probing for the next opening.",
+  sentinel: "A watchful guardian, ready to clear the front line in a bound.",
+  spearman: "A steady defender who keeps nearby lanes under control.",
+  acrobat: "A bold leaper who lands where the battle least expects.",
+};
 
 const CAPTURE_EXAMPLES: Readonly<Record<SpecialPieceId, Square>> = {
   archer: { file: "h", rank: 5 },
@@ -86,46 +87,8 @@ function createGuideGame(id: SpecialPieceId) {
   return createGame({ ...base, activeSpecialTypes: [id, partner.id], sideToMove: "white", pieces });
 }
 
-function guideDestinations(id: SpecialPieceId): { readonly quiet: readonly string[]; readonly captures: readonly string[] } {
-  const game = createGuideGame(id);
-  const moves = legalMoves(game).filter((move) => squareName(move.from) === "f5");
-  return {
-    quiet: moves.filter((move) => move.kind === "quiet").map((move) => squareName(move.to)),
-    captures: moves.filter((move) => move.kind === "capture").map((move) => squareName(move.to)),
-  };
-}
-
-export function MoveExample({ id, compact = false }: { readonly id: SpecialPieceId; readonly compact?: boolean }) {
-  if (compact) return <StaticMoveExample id={id} />;
+export function MoveExample({ id }: { readonly id: SpecialPieceId }) {
   return <InteractiveMoveExample key={id} id={id} />;
-}
-
-function StaticMoveExample({ id }: { readonly id: SpecialPieceId }) {
-  const guideMoves = guideDestinations(id);
-  const destinations = new Map([...guideMoves.quiet.map((square) => [square, "quiet"] as const), ...guideMoves.captures.map((square) => [square, "capture"] as const)]);
-  const source = "f5";
-  const name = SPECIAL_CATALOGUE.find((piece) => piece.id === id)!.name;
-  return <figure className="move-example move-example--compact">
-    <div className="example-board-frame" role="img" aria-label={`10 by 10 board for ${name} from f5. Files a through j run left to right; ranks 10 through 1 run top to bottom. Dots show quiet moves and rings show captures.`}>
-      <div className="example-ranks" aria-hidden="true">{Array.from({ length: 10 }, (_, index) => <span key={index}>{10 - index}</span>)}</div>
-      <div className="example-board">
-      {Array.from({ length: 10 }, (_, row) => Array.from({ length: 10 }, (_, column) => {
-        const square = { file: BOARD_FILES[column]!, rank: 10 - row } as Square;
-        const name = squareName(square);
-        const dark = (column + square.rank - 1) % 2 === 0;
-        const isSource = name === source;
-        const moveKind = destinations.get(name);
-        return <span key={name} data-square={name} data-capture-square={moveKind === "capture" ? name : undefined} className={`example-square ${dark ? "square-dark" : "square-light"}${isSource ? " is-example-source" : ""}${moveKind === "quiet" ? " is-example-target" : ""}${moveKind === "capture" ? " is-example-capture" : ""}`}>
-          {isSource && <PieceMark id={id} label={SPECIAL_CATALOGUE.find((piece) => piece.id === id)!.label} />}
-          {moveKind === "capture" && <PieceIllustration type="pawn" color="black" />}
-          {moveKind === "quiet" && <i className="move-target-dot" aria-hidden="true" />}
-          {moveKind === "capture" && <i aria-hidden="true" />}
-        </span>;
-      }))}
-      </div>
-      <div className="example-files" aria-hidden="true">{BOARD_FILES.map((file) => <span key={file}>{file}</span>)}</div>
-    </div>
-  </figure>;
 }
 
 function InteractiveMoveExample({ id }: { readonly id: SpecialPieceId }) {
