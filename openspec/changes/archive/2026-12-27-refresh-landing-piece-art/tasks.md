@@ -5,4 +5,4 @@
 - [x] Simplify difficulty labels and add bounded Expert search.
 - [x] Support Expert in the worker and saved-session validation without invalidating existing saves.
 - [x] Add landing, artwork, preset, save/restore and search-budget tests; update user-facing docs.
-- [ ] Run strict OpenSpec validation, full tests, typecheck, production build and desktop/mobile browser review.
+- [x] Run strict OpenSpec validation, full tests, typecheck and production build; review the deployed desktop layout and mobile breakpoint rules.

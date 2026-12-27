@@ -13,7 +13,7 @@ One change at a time. Each item below is a candidate change, not a promise or an
 | deploy-pages | Complete: Pages publishes the production Vite build on main. Verify the worker and app under the project subpath in each relevant feature. |
 | expand-catalogue | Complete (PR #9): versioned catalogue v2 adds Acrobat with setup, movement, promotion, UI, save and share compatibility. |
 | simulation-lab | Complete (PR #10): local Node self-play, paired seed/color metrics and configurable catalogue/ruleset variants. No UI/backend required. |
-| refresh-landing-piece-art | In progress: scrollable landing page, square board, original 2D piece illustrations and concise four-level difficulty selector. |
+| refresh-landing-piece-art | Complete (PR #11): scrollable landing page, square board, original 2D piece illustrations and concise four-level difficulty selector. |
 
 ## Playable MVP definition
 

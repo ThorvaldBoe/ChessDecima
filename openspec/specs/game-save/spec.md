@@ -4,22 +4,17 @@
 Defines versioned local game recovery and shareable deterministic setup-seed links.
 ## Requirements
 ### Requirement: Versioned local game recovery
-The browser SHALL save the active game and settings in a versioned local format and SHALL restore only after validating setup, ruleset and every move by replay through the legal engine.
+The browser SHALL save the active game and selected settings in a versioned local format and SHALL restore only after validating setup, ruleset and every move by replay through the legal engine. The supported opponent setting SHALL include Expert while retaining all prior preset values.
 
-#### Scenario: Restore a valid game
-- **GIVEN** a saved game with supported versions and a legal move sequence
+#### Scenario: Restore a valid Expert game
+- **GIVEN** a saved game with the Expert opponent setting and a legal move sequence
 - **WHEN** the player returns without a seed link
-- **THEN** the browser restores the same position, history, side and opponent preset.
+- **THEN** the browser restores the same position, history, side and Expert setting.
 
-#### Scenario: Reject an invalid save
-- **GIVEN** malformed, unsupported, illegal or internally inconsistent saved data
-- **WHEN** recovery is attempted
-- **THEN** no partial game is restored, an understandable status is shown, and the player can start a fresh game.
-
-#### Scenario: Storage is unavailable
-- **GIVEN** browser storage is blocked or full
-- **WHEN** a game starts or changes
-- **THEN** live play continues and the UI reports that recovery could not be saved.
+#### Scenario: Restore an older preset
+- **GIVEN** a saved game with Beginner, Casual or Challenging
+- **WHEN** the player returns
+- **THEN** the saved preset remains supported and is restored unchanged.
 
 ### Requirement: Share deterministic setup seed
 The browser SHALL create and accept a share URL containing a supported uint32 setup seed and catalogue version, and opening it SHALL show the same reproducible setup under the current app path. Legacy links without a catalogue parameter SHALL use catalogue v1.

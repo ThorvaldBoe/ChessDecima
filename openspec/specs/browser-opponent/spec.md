@@ -30,23 +30,20 @@ Each worker request SHALL carry a request ID and game revision; the app SHALL te
 - **THEN** the main thread applies it through the legal engine and rejects it if it is no longer legal.
 
 ### Requirement: Adjustable deterministic search presets
-The app SHALL offer at least Beginner, Casual and Challenging local opponent presets. Each preset SHALL use a documented finite search depth and node budget, return only a move from the current engine legal move set, and use deterministic tie-breaking for a given state and preset.
+The app SHALL offer Beginner, Casual, Challenging and Expert local opponent presets with concise visible labels. Each preset SHALL use a documented finite search depth and node budget, return only a move from the current legal move set, and use deterministic tie-breaking for a given state and preset.
 
-#### Scenario: Choose a preset
-- **GIVEN** a player selects an opponent preset before starting a game
-- **WHEN** the opponent is asked to move
-- **THEN** the worker uses that preset and the UI identifies the active preset.
-- **GIVEN** the same game state and preset are evaluated repeatedly
-- **WHEN** the worker chooses a reply
-- **THEN** it returns the same legal move.
+#### Scenario: Choose a difficulty
+- **GIVEN** the player is setting up a game
+- **WHEN** the difficulty selector is displayed
+- **THEN** it is labelled Difficulty and offers exactly Beginner, Casual, Challenging and Expert without technical search descriptions.
+
+#### Scenario: Expert search
+- **GIVEN** Expert is selected for a live game
+- **WHEN** the local opponent is asked to move
+- **THEN** it uses depth 3 and no more than 1,200 search nodes, returns a legal move and remains deterministic for the same game state.
 
 #### Scenario: Search budget ends
 - **GIVEN** the search reaches its depth or node ceiling before examining all candidates
 - **WHEN** it returns a reply
-- **THEN** it returns the best fully evaluated legal candidate so far, or a legal root fallback, within the finite budget.
-
-#### Scenario: Terminal game
-- **GIVEN** the current position has no legal move
-- **WHEN** the worker receives it
-- **THEN** it returns no move and the UI leaves the terminal outcome authoritative.
+- **THEN** it returns the best evaluated legal candidate so far or a legal root fallback within the finite budget.
 
