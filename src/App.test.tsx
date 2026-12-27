@@ -16,6 +16,12 @@ describe("Chess Decima landing page", () => {
     expect(html).toContain('class="landing-hero"');
   });
 
+  it("renders the black setup army with the dark piece palette", () => {
+    const html = renderToStaticMarkup(createElement(App));
+    const blackPieces = html.match(/class="piece-illustration piece-illustration--black black-piece " style="--piece-fill:#26392e;/g) ?? [];
+    expect(blackPieces.length).toBeGreaterThanOrEqual(20);
+  });
+
   it("explains the shared special pieces and checkmate goal below the hero", () => {
     const html = renderToStaticMarkup(createElement(App));
     expect(html).toContain("id=\"how-it-works\"");

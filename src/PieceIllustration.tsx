@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { SpecialPieceId } from "./engine/catalogue";
 import type { Color, PieceType } from "./engine/setup";
 
@@ -30,7 +30,10 @@ function isOrthodox(type: PieceType): type is OrthodoxPieceType {
 
 export function PieceIllustration({ type, color, className = "" }: { readonly type: PieceType; readonly color: Color; readonly className?: string }) {
   const art = isOrthodox(type) ? ORTHODOX_ART[type] : SPECIAL_ART[type];
-  return <svg className={`piece-illustration piece-illustration--${color} ${color}-piece ${className}`} viewBox="0 0 64 72" focusable="false" aria-hidden="true">
+  const palette: CSSProperties = color === "black"
+    ? { "--piece-fill": "#26392e", "--piece-edge": "#f3efdc", "--piece-detail": "#ddcfaa", "--piece-eye": "#f3efdc" } as CSSProperties
+    : { "--piece-fill": "#f5f0de", "--piece-edge": "#293c31", "--piece-detail": "#53685a", "--piece-eye": "#293c31" } as CSSProperties;
+  return <svg className={`piece-illustration piece-illustration--${color} ${color}-piece ${className}`} style={palette} viewBox="0 0 64 72" focusable="false" aria-hidden="true">
     <g className="piece-art">{art}</g>
     <path className="piece-art-shape piece-art-base" d="M12 64h40l-3-6H15zM18 56h28l-3-6H21z" />
     <path className="piece-art-detail" d="M16 61h32M23 53h18" />
