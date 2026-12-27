@@ -7,11 +7,14 @@ describe("special piece catalogue", () => {
     const html = renderToStaticMarkup(<CatalogueIndex />);
     expect((html.match(/class="catalogue-card"/g) ?? [])).toHaveLength(8);
     expect((html.match(/move-example move-example--compact/g) ?? [])).toHaveLength(8);
+    expect((html.match(/class="example-ranks" aria-hidden="true"/g) ?? [])).toHaveLength(8);
+    expect((html.match(/class="example-files" aria-hidden="true"/g) ?? [])).toHaveLength(8);
     expect((html.match(/data-capture-square=/g) ?? [])).toHaveLength(8);
     expect(html).toContain("Quiet move");
     expect(html).toContain("Capture</p>");
-    expect(html).toContain("From f5 · Quiet:");
-    expect(html).toContain("Capture: h5");
+    expect(html).toContain('class="destination-label">QUIET</span>');
+    expect(html).toContain('class="destination-label">CAPTURE</span>');
+    expect(html).toContain('class="destination-square destination-square--capture">h5</span>');
     expect(html).toContain("catalogue-card-destinations");
     for (const square of ["h5", "g6", "f7", "i6", "g5", "h5", "f8", "i5"]) expect(html).toContain(`data-capture-square="${square}"`);
     for (const id of ["archer", "jester", "lancer", "rider", "scout", "sentinel", "spearman", "acrobat"]) {
