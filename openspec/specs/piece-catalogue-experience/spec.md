@@ -4,19 +4,19 @@
 Defines original special-piece visuals and accessible static catalogue information.
 ## Requirements
 ### Requirement: Complete special-piece catalogue
-The app SHALL provide an overview and detail view for every current special piece, with accurate, direct movement explanations and distinct original 2D artwork that remains recognizable at catalogue and board sizes. Each detail view SHALL include a visual move example generated from legal engine moves. Orthodox and special pieces SHALL use one visually consistent illustration system. V1 entries SHALL remain accessible and Acrobat SHALL appear in v2.
+The app SHALL provide an overview and detail view for every current special piece, with accurate, direct movement explanations and distinct original 2D artwork that remains recognizable at catalogue and board sizes. The overview and each detail view SHALL include a visual move guide generated from legal engine moves, distinguish quiet destinations from captures, and provide a text legend. Orthodox and special pieces SHALL use one visually consistent illustration system. V1 entries SHALL remain accessible and Acrobat SHALL appear in v2.
 
-#### Scenario: Browse current catalogue
+#### Scenario: Compare the current catalogue
 - **GIVEN** the user opens the catalogue overview
-- **WHEN** the page renders
-- **THEN** all eight v2 entries show their names, original illustrations, direct movement descriptions and detail links without calling implemented behavior “intended”.
+- **WHEN** all eight v2 entries render
+- **THEN** each entry includes a compact 10×10 guide with a piece location, legal quiet destinations and a legal capture destination, plus a text key explaining the markers.
 
-#### Scenario: Read special movement and see an example
+#### Scenario: Read a special-piece move guide
 - **GIVEN** the user opens a special-piece detail view
 - **WHEN** its movement information is displayed
-- **THEN** concise text matches the engine's implemented rule and a 10×10 example highlights legal destinations computed by the engine for that piece.
-- **WHEN** an example position has no enemy piece on a capture destination
-- **THEN** the caption explains that occupancy can change available captures.
+- **THEN** concise text matches the engine's implemented rule and its 10×10 guide highlights destinations and capture targets returned by the legal engine for that piece.
+- **WHEN** a guide is viewed outside an active game
+- **THEN** its accessible description identifies the special piece and explains that occupancy and king safety can change legal moves in play.
 
 ### Requirement: Accessible responsive navigation and artwork
 Catalogue links and piece marks SHALL remain identifiable and operable with keyboard, touch and narrow viewports, and special-piece identity SHALL not depend on color alone.
