@@ -64,6 +64,15 @@ describe("generatePseudoMoves", () => {
     expect(generatePseudoMoves(rider, [rider, friendLanding]).some((move) => move.to.file === "f" && move.to.rank === 8)).toBe(false);
   });
 
+  it("lets Sentinel jump over an occupied intermediate square", () => {
+    const sentinel = piece("sentinel", "sentinel", "e", 5);
+    const screen = piece("screen", "pawn", "e", 6);
+    const enemy = piece("enemy", "pawn", "e", 7, "black");
+    const sentinelMoves = generatePseudoMoves(sentinel, [sentinel, screen, enemy]);
+    expect(sentinelMoves.some((move) => move.to.file === "e" && move.to.rank === 7 && move.kind === "capture")).toBe(true);
+    expect(sentinelMoves.some((move) => move.to.file === "e" && move.to.rank === 6)).toBe(false);
+  });
+
   it("implements orthodox non-pawn movement and rejects pawn requests", () => {
     const knight = piece("knight", "knight", "e", 5);
     expect(generatePseudoMoves(knight, [knight])).toHaveLength(8);

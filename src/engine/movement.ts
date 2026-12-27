@@ -30,6 +30,10 @@ const RIDER: readonly Offset[] = [
   { file: 1, rank: 3 }, { file: 3, rank: 1 }, { file: 3, rank: -1 }, { file: 1, rank: -3 },
   { file: -1, rank: -3 }, { file: -3, rank: -1 }, { file: -3, rank: 1 }, { file: -1, rank: 3 },
 ];
+const SENTINEL: readonly Offset[] = [
+  { file: 0, rank: 2 }, { file: 2, rank: 0 }, { file: 0, rank: -2 }, { file: -2, rank: 0 },
+  { file: 2, rank: 2 }, { file: 2, rank: -2 }, { file: -2, rank: -2 }, { file: -2, rank: 2 },
+];
 const ray = (directions: readonly Offset[], maxDistance: number, quietDistances: readonly number[], captureDistances = quietDistances): MovementRule => ({
   kind: "rays", rules: [{ directions, maxDistance, quietDistances, captureDistances }],
 });
@@ -49,7 +53,7 @@ const MOVEMENT_RULES: Readonly<Record<Exclude<PieceType, "pawn">, MovementRule>>
   ] },
   rider: { kind: "leaps", rules: [{ offsets: RIDER }] },
   scout: ray(EIGHT, 2, [1, 2]),
-  sentinel: ray(EIGHT, 2, [2]),
+  sentinel: { kind: "leaps", rules: [{ offsets: SENTINEL }] },
   spearman: ray(ORTHOGONAL, 3, [1, 2, 3]),
 };
 
