@@ -37,7 +37,6 @@ export function PieceDetail({ id }: { readonly id: SpecialPieceId }) {
     <aside className="tactical-tip"><p className="eyebrow">TACTICAL TIP</p><p>{TACTICAL_TIPS[piece.id]}</p></aside>
     <p className="move-guide-key"><span className="move-key-dot" aria-hidden="true" /> Quiet move <span className="move-key-ring" aria-hidden="true" /> Capture</p>
     <MoveExample id={piece.id} />
-    <p className="detail-note">The pure engine generates legal moves and enforces king safety. Chess Decima is playable in the browser against a local computer opponent.</p>
     <a className="back-link" href="#/">← Return to setup preview</a>
   </section>;
 }
