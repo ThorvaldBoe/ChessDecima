@@ -39,7 +39,7 @@ function restoreStartup(props: GameScreenProps): { readonly session?: SavedSessi
 export function GameScreen(props: GameScreenProps = {}) {
   const [startup] = useState(() => restoreStartup(props));
   const [seed, setSeed] = useState(startup.session?.game.setup.seed ?? startup.seed);
-  const [catalogueVersion, setCatalogueVersion] = useState<SupportedCatalogueVersion>(startup.catalogueVersion);
+  const catalogueVersion = startup.catalogueVersion;
   const [human, setHuman] = useState<Color>(startup.session?.humanColor ?? "white");
   const [strength, setStrength] = useState<BotStrength>(startup.session?.botStrength ?? "casual");
   const [started, setStarted] = useState(Boolean(startup.session));
@@ -198,8 +198,7 @@ export function GameScreen(props: GameScreenProps = {}) {
         <button className="primary-action" type="button" onClick={() => startGame(human, seed)}>{started ? "Restart game" : "Start game"}</button>
         {started && <button className="settings-action" type="button" onClick={changeSettings}>Change game settings</button>}
         {started && <div className="game-actions"><button type="button" disabled={thinking || game.history.length <= 1} onClick={() => { setGame(undoHumanDecision(game, human)); setSelected(undefined); }}>Undo turn</button></div>}
-        <details className="setup-options"><summary>Piece catalogue and seed</summary><div className="setup-options-fields">
-          <label htmlFor="catalogue-version">Piece catalogue</label><select id="catalogue-version" disabled={started} value={catalogueVersion} onChange={(event) => setCatalogueVersion(event.currentTarget.value as SupportedCatalogueVersion)}><option value="catalogue-v2">Latest · v2 (eight specials)</option><option value="catalogue-v1">Original · v1 (seven specials)</option></select>
+        <details className="setup-options"><summary>Setup seed</summary><div className="setup-options-fields">
           <label htmlFor="game-seed">Setup seed</label><input id="game-seed" inputMode="numeric" value={seed} onChange={(e) => { const n = Number(e.currentTarget.value); if (Number.isInteger(n) && n >= 0 && n <= 0xffff_ffff) setSeed(n); }} />
           <button className="next-seed-button" type="button" onClick={() => setSeed((value) => (value + 1) >>> 0)}>Next seed</button>
         </div></details>
