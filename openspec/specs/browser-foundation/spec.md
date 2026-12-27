@@ -42,3 +42,12 @@ The application SHALL build into static files with no required backend, accounts
 #### Scenario: Automated verification
 - **WHEN** the documented typecheck, unit test and production build commands run on the locked dependency set
 - **THEN** they succeed without needing a database or backend.
+
+### Requirement: First-game visual primer
+The landing page SHALL explain the basic turn flow with concise instructions and a visual example of a legal move, while keeping a prominent path into play.
+
+#### Scenario: Learn the first turn
+- **GIVEN** a visitor scrolls to the landing page guidance
+- **WHEN** they read the primer
+- **THEN** it explains selecting a piece, following legal move guides and checkmate, and shows an illustrative board move with an accessible explanation.
+

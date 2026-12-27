@@ -15,5 +15,6 @@
 
 - [x] Validate OpenSpec after implementation.
 - [x] Run tests, typecheck and production build; review generated changes.
-- [ ] Commit implementation separately, push, review and merge the pull request.
-- [ ] Archive the OpenSpec change on main and commit the archive.
+- [x] Commit implementation separately, push, review and merge the pull request.
+- [x] Archive the OpenSpec change on main and commit the archive.
+
