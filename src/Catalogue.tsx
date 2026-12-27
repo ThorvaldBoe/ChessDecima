@@ -16,9 +16,21 @@ export function CatalogueIndex() {
     <p className="catalogue-lead">Catalogue v2 adds the Acrobat to the original seven. The engine filters legal moves for king safety, and you can try each piece in a local game.</p>
     {markerKey}
     <div className="catalogue-grid">
-      {SPECIAL_CATALOGUE.map((piece) => <a className="catalogue-card" key={piece.id} href={`#/pieces/${piece.id}`}>
-        <MoveExample id={piece.id} compact /><span className="catalogue-card-copy"><strong>{piece.name}</strong><small>{piece.movementDescription}</small><small className="catalogue-card-destinations">{formatDestinations(piece.id)}</small></span><span className="card-arrow" aria-hidden="true">↗</span>
-      </a>)}
+      {SPECIAL_CATALOGUE.map((piece) => {
+        const destinations = guideDestinations(piece.id);
+        return <a className="catalogue-card" key={piece.id} href={`#/pieces/${piece.id}`}>
+          <MoveExample id={piece.id} compact />
+          <span className="catalogue-card-copy">
+            <strong>{piece.name}</strong>
+            <small className="catalogue-card-rule">{piece.movementDescription}</small>
+            <span className="catalogue-card-destinations">
+              <span className="destination-group"><span className="destination-label">QUIET</span><span className="destination-values">{destinations.quiet.map((square) => <span className="destination-square" key={square}>{square}</span>)}</span></span>
+              <span className="destination-group"><span className="destination-label">CAPTURE</span><span className="destination-values">{destinations.captures.map((square) => <span className="destination-square destination-square--capture" key={square}>{square}</span>)}</span></span>
+            </span>
+          </span>
+          <span className="card-arrow" aria-hidden="true">↗</span>
+        </a>;
+      })}
     </div>
     <a className="back-link" href="#/">← Back to setup preview</a>
   </section>;
@@ -81,11 +93,6 @@ function guideDestinations(id: SpecialPieceId): { readonly quiet: readonly strin
     quiet: moves.filter((move) => move.kind === "quiet").map((move) => squareName(move.to)),
     captures: moves.filter((move) => move.kind === "capture").map((move) => squareName(move.to)),
   };
-}
-
-function formatDestinations(id: SpecialPieceId): string {
-  const moves = guideDestinations(id);
-  return `From f5 · Quiet: ${moves.quiet.join(", ") || "none"} · Capture: ${moves.captures.join(", ") || "none"}`;
 }
 
 export function MoveExample({ id, compact = false }: { readonly id: SpecialPieceId; readonly compact?: boolean }) {

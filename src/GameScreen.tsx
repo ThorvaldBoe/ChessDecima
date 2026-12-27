@@ -195,15 +195,18 @@ export function GameScreen(props: GameScreenProps = {}) {
         <div className="color-choice"><button type="button" disabled={started} aria-pressed={human === "white"} onClick={() => setHuman("white")}>White</button><button type="button" disabled={started} aria-pressed={human === "black"} onClick={() => setHuman("black")}>Black</button></div>
         <label htmlFor="bot-strength">Difficulty</label><select id="bot-strength" disabled={started} value={strength} onChange={(event) => setStrength(event.currentTarget.value as BotStrength)}><option value="beginner">Beginner</option><option value="casual">Casual</option><option value="challenging">Challenging</option><option value="expert">Expert</option></select>
         <p className="difficulty-hint" aria-live="polite">{STRENGTH_HINT[strength]}</p>
-        <label htmlFor="catalogue-version">Piece catalogue</label><select id="catalogue-version" disabled={started} value={catalogueVersion} onChange={(event) => setCatalogueVersion(event.currentTarget.value as SupportedCatalogueVersion)}><option value="catalogue-v2">Latest · v2 (eight specials)</option><option value="catalogue-v1">Original · v1 (seven specials)</option></select>
-        <label htmlFor="game-seed">Setup seed</label><input id="game-seed" inputMode="numeric" value={seed} onChange={(e) => { const n = Number(e.currentTarget.value); if (Number.isInteger(n) && n >= 0 && n <= 0xffff_ffff) setSeed(n); }} />
         <button className="primary-action" type="button" onClick={() => startGame(human, seed)}>{started ? "Restart game" : "Start game"}</button>
         {started && <button className="settings-action" type="button" onClick={changeSettings}>Change game settings</button>}
-        <div className="game-actions"><button type="button" disabled={!started || thinking || game.history.length <= 1} onClick={() => { setGame(undoHumanDecision(game, human)); setSelected(undefined); }}>Undo turn</button><button type="button" onClick={() => setSeed((value) => (value + 1) >>> 0)}>Next seed</button></div>
+        {started && <div className="game-actions"><button type="button" disabled={thinking || game.history.length <= 1} onClick={() => { setGame(undoHumanDecision(game, human)); setSelected(undefined); }}>Undo turn</button></div>}
+        <details className="setup-options"><summary>Piece catalogue and seed</summary><div className="setup-options-fields">
+          <label htmlFor="catalogue-version">Piece catalogue</label><select id="catalogue-version" disabled={started} value={catalogueVersion} onChange={(event) => setCatalogueVersion(event.currentTarget.value as SupportedCatalogueVersion)}><option value="catalogue-v2">Latest · v2 (eight specials)</option><option value="catalogue-v1">Original · v1 (seven specials)</option></select>
+          <label htmlFor="game-seed">Setup seed</label><input id="game-seed" inputMode="numeric" value={seed} onChange={(e) => { const n = Number(e.currentTarget.value); if (Number.isInteger(n) && n >= 0 && n <= 0xffff_ffff) setSeed(n); }} />
+          <button className="next-seed-button" type="button" onClick={() => setSeed((value) => (value + 1) >>> 0)}>Next seed</button>
+        </div></details>
         <p className="turn-guidance" aria-live="polite"><strong>{status}</strong><span>{!started ? "Choose your side and settings, then start the game." : outcome.kind !== "ongoing" ? "Start a new game or review the moves." : thinking ? "Wait for the opponent's reply." : position.sideToMove === human ? "Select one of your pieces to see its legal moves." : "The opponent is to move."}</span></p>
       </section>
       <section className="board-panel game-board-panel" aria-labelledby="game-board-title">
-        <div className="panel-heading"><div><p className="eyebrow">SEED {seed}</p><h2 id="game-board-title">Game board</h2></div><span className="turn-pill">{status}</span></div>
+        <div className="panel-heading game-board-heading"><div><p className="eyebrow">SEED {seed}</p><h2 id="game-board-title">Game board</h2></div></div>
         <div className={`board-frame game-board-frame${largeBoard ? " is-expanded" : ""}`}><div className="play-board" role="grid" aria-label="Chess Decima game board" aria-rowcount={10} aria-colcount={10}>
           {orderedSquares.map((square, index) => {
             const name = squareName(square), piece = bySquare.get(name), isSelected = selected && squareName(selected) === name;
