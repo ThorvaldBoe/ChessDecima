@@ -15,7 +15,7 @@ const ORTHODOX_ART: Record<OrthodoxPieceType, ReactNode> = {
 
 const SPECIAL_ART: Record<SpecialPieceId, ReactNode> = {
   archer: <><path className="piece-art-shape" d="M17 14c25 4 25 34 0 39M17 14v39" /><path className="piece-art-detail" d="m23 34 25-9m-7-5 7 5-5 7M29 31l-3 6m11-9 2 6" /></>,
-  jester: <><path className="piece-art-shape" d="M19 42c-4-7-5-15-2-24l12 10 3-18 7 18 10-10c4 12 0 21-5 27H22" /><circle className="piece-art-shape" cx="17" cy="14" r="3.5" /><circle className="piece-art-shape" cx="32" cy="8" r="3.5" /><circle className="piece-art-shape" cx="50" cy="14" r="3.5" /><path className="piece-art-detail" d="M24 36h17" /></>,
+  jester: <><path className="piece-art-shape" d="M19 43c-4-8-3-16 0-23l13 10c-1-11 4-18 14-24 2 10 1 18-3 25 7-2 13 0 18 5-2 8-7 14-15 17H25c-2-3-4-6-6-10Z" /><circle className="piece-art-shape piece-art-bell" cx="18" cy="16" r="3.5" /><circle className="piece-art-shape piece-art-bell" cx="47" cy="6" r="3.5" /><path className="piece-art-detail" d="m23 31 6 4m7-6 4 3m7-7 4 3M25 43h17" /></>,
   lancer: <><path className="piece-art-shape" d="m32 8 8 13-8-3-8 3 8-13ZM29 19h6v33h-6z" /><path className="piece-art-detail" d="M22 34h20M24 43h16" /></>,
   rider: <><path className="piece-art-shape" d="M18 50c2-8 6-13 10-17l-4-9 6 2c-1-8 3-13 10-16l-1 9 8-5c-1 8-4 13-10 17l7 8 2 11H18Z" /><path className="piece-art-detail" d="M29 33c5 0 9 2 12 6M25 44h20" /><circle className="piece-art-eye" cx="36" cy="23" r="1.5" /></>,
   scout: <><path className="piece-art-shape" d="M19 47V29c0-9 6-15 13-15s13 6 13 15v18l-6 5H25l-6-5Z" /><path className="piece-art-detail" d="M27 31a5 5 0 1 0 10 0 5 5 0 1 0-10 0Zm5-12v5m0 14v5m-12-12h5m14 0h5" /></>,
