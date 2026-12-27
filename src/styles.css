@@ -74,7 +74,7 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .piece-mark > span { position: absolute; right: -3px; bottom: -3px; min-width: 16px; padding: 2px 3px; border: 1px solid #486052; border-radius: 8px; color: #18241e; background: #f8f7ef; font: 700 7px/1 var(--mono); text-align: center; }
 .board-caption { margin: 12px 0 0; text-align: center; color: #748078; font-size: 11px; }
 .board-caption a { color: var(--green); font-weight: 600; text-underline-offset: 3px; }
-.landing-how { padding: 65px 0 75px; border-top: 1px solid #d9ded7; }
+.landing-how { padding: 45px 0 50px; border-top: 1px solid #d9ded7; }
 .section-heading { margin-bottom: 30px; }
 .section-heading .eyebrow { margin-bottom: 10px; }
 .section-heading h2 { font-size: clamp(30px, 4vw, 45px); }
@@ -88,6 +88,7 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .move-example figcaption .eyebrow { margin: 0; }
 .move-example figcaption strong { font: 500 17px/1.45 "Playfair Display", Georgia, serif; }
 .move-example figcaption > span { color: #68756f; font-size: 12px; line-height: 1.55; }
+.move-example .move-example-coordinates { color: #405a49; font: 10px/1.6 var(--mono); overflow-wrap: anywhere; }
 .example-board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); aspect-ratio: 1; border: 1px solid #33443a; }
 .example-square { display: grid; place-items: center; position: relative; min-width: 0; }
 .example-square .piece-mark { width: 82%; height: 82%; z-index: 1; }
@@ -98,10 +99,10 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .move-guide-key { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; color: #59665f; font-size: 12px; }
 .move-key-dot { width: 10px; height: 10px; border-radius: 50%; background: #284f3d99; }
 .move-key-ring { width: 16px; height: 16px; margin-left: 7px; border: 2px solid #a24e32; border-radius: 50%; }
-.landing-specials { padding: 58px 0 70px; border-top: 1px solid #d9ded7; }
+.landing-specials { padding: 42px 0 48px; border-top: 1px solid #d9ded7; }
 .specials-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .text-link { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #53645a; font-size: 13px; font-weight: 600; text-decoration: none; }
-.specials-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr); gap: 18px; align-items: start; }
+.specials-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
 .landing-special-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .landing-special-card { min-width: 0; min-height: 136px; display: grid; grid-template-columns: 22px 55px minmax(0, 1fr) 12px; gap: 11px; align-items: center; padding: 15px; border: 1px solid var(--line); color: var(--ink); background: var(--paper); text-decoration: none; }
 .landing-special-card:hover { border-color: #9eafa0; background: #fff; }
@@ -111,7 +112,7 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .special-copy strong { font-size: 14px; }
 .special-copy small { color: #657169; font-size: 11px; line-height: 1.45; }
 .card-arrow { color: #748078; }
-.landing-seed-form { min-height: 136px; padding: 18px; border: 1px solid var(--line); background: var(--paper); }
+.landing-seed-form { min-height: 0; margin-top: 18px; padding: 16px; border: 1px solid var(--line); background: #f5f7f2; }
 .landing-seed-form .eyebrow { margin-bottom: 9px; }
 .seed-form label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; }
 .seed-form-copy { margin: 0 0 10px; color: #68756f; font-size: 11px; line-height: 1.45; }
@@ -138,21 +139,24 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .catalogue-page h1, .piece-detail h1 { margin-bottom: 14px; }
 .catalogue-lead { max-width: 680px; color: #59665f; font-size: 15px; line-height: 1.65; }
 .catalogue-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 28px 0; }
-.catalogue-card { min-height: 142px; display: grid; grid-template-columns: 104px minmax(0, 1fr) 18px; gap: 13px; align-items: center; padding: 13px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; }
+.catalogue-card { min-height: 142px; display: grid; grid-template-columns: 104px minmax(0, 1fr) 18px; gap: 13px; align-items: center; padding: 16px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; }
 .catalogue-card:hover { border-color: #9eafa0; background: #fff; }
 .catalogue-card .move-example { display: block; width: 104px; margin: 0; padding: 0; border: 0; background: transparent; }
 .catalogue-card .example-board { width: 100%; }
 .catalogue-card-copy { min-width: 0; }
 .catalogue-card .piece-mark, .detail-hero .piece-mark { width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: #f7f5e9; }
-.catalogue-card strong { display: block; margin-bottom: 5px; font-size: 15px; }
-.catalogue-card small { display: block; color: #657169; font-size: 12px; line-height: 1.45; }
+.catalogue-card strong { display: block; margin-bottom: 7px; font-size: 17px; }
+.catalogue-card small { display: block; color: #657169; font-size: 11px; line-height: 1.45; }
+.catalogue-card .catalogue-card-destinations { margin-top: 8px; color: #405a49; font: 9px/1.55 var(--mono); overflow-wrap: anywhere; }
 .prototype-note a { color: inherit; font-weight: 700; }
 .game-intro { padding: 38px 0 27px; text-align: center; }
 .game-intro .eyebrow { margin-bottom: 10px; }
 .game-intro h1 { margin-bottom: 8px; }
 .game-intro .intro-copy { max-width: 590px; margin: 0 auto; color: #59665f; font-size: 15px; line-height: 1.65; }
-.game-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .75fr); gap: 20px; align-items: start; }
+.game-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .75fr); grid-template-areas: "board setup" "board secondary"; gap: 14px 20px; align-items: start; }
+.game-setup-card { grid-area: setup; }
 .game-board-panel { min-width: 0; }
+.game-board-panel { grid-area: board; }
 .game-board-frame { max-width: 680px; }
 .play-board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); border: 1px solid #33443a; aspect-ratio: 1; }
 .play-square { position: relative; min-width: 0; padding: 0; border: 0; cursor: pointer; display: grid; place-items: center; aspect-ratio: 1; }
@@ -171,7 +175,7 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .rank-in-square, .file-in-square { position: absolute; z-index: 2; color: #26372caa; font: 9px var(--mono); pointer-events: none; }
 .rank-in-square { top: 2px; left: 3px; }.file-in-square { bottom: 2px; right: 3px; }
 .black-piece .rank-in-square, .black-piece .file-in-square { color: #f6f4eaaa; }
-.game-controls { display: grid; gap: 12px; }
+.game-controls { grid-area: secondary; display: grid; gap: 12px; align-content: start; }
 .control-card { padding: 18px; border: 1px solid var(--line); background: var(--paper); }
 .control-card > .eyebrow { margin-bottom: 5px; }.control-card h2 { margin-bottom: 14px; }
 .color-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 13px; }
@@ -185,6 +189,10 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .primary-action:hover { background: #1e3e2e; }
 .settings-action { width: 100%; min-height: 38px; margin-top: 7px; border: 1px solid #cbd7cc; border-radius: 3px; color: #355744; background: #f3f6f1; cursor: pointer; }
 .game-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }.game-actions button:disabled { opacity: .5; cursor: default; }
+.turn-guidance { display: grid; gap: 5px; margin: 14px 0 0; padding: 12px; border-left: 3px solid #91a78f; background: #f1f5ef; }
+.turn-guidance strong { color: #294534; font-size: 13px; }
+.turn-guidance span { color: #5f6b62; font-size: 11px; line-height: 1.5; }
+.move-list-empty { min-height: 52px; display: flex; align-items: center; margin: 0; padding: 12px; color: #6d786f; background: #f1f3ed; font-size: 12px; line-height: 1.5; }
 .move-list { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; max-height: 235px; overflow: auto; padding: 0; margin: 0; list-style: none; font: 12px var(--mono); }
 .move-list li { display: flex; gap: 8px; padding: 5px; background: #f1f3ed; }.move-list li span { color: #7a887e; }
 .game-controls > .rules-note { margin: 0; }
@@ -195,7 +203,7 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .promotion-choices { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0; }.promotion-choices button { min-width: 56px; padding: 0 10px; }
 .board-size-toggle { display: none; }
 .board-scroll-help { margin: 6px 0 0; color: #68756f; font-size: 11px; }
-@media (max-width: 850px) { .game-layout { grid-template-columns: 1fr; max-width: 680px; margin: 0 auto; }.game-controls { grid-template-columns: 1fr 1fr; }.game-controls > .rules-note { grid-column: 1 / -1; } }
+@media (max-width: 850px) { .game-layout { grid-template-columns: 1fr; grid-template-areas: "setup" "board" "secondary"; max-width: 680px; margin: 0 auto; }.game-controls { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .game-controls { grid-template-columns: 1fr; }.game-controls > .rules-note { grid-column: auto; }.game-board-panel { padding-inline: 8px; }.game-board-frame { width: 100%; }.rank-in-square, .file-in-square { font-size: 7px; }.capture-ring { border-width: 2px; } }
 .card-arrow { align-self: start; color: #748078; }
 .back-link { min-height: 44px; display: inline-flex; align-items: center; color: #355744; font-size: 13px; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -213,12 +221,11 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
   .landing-hero { grid-template-columns: minmax(0, 1fr); gap: 34px; max-width: 680px; margin: 0 auto; padding-top: 50px; }
   .hero-copy { max-width: 620px; }
   .hero-copy h1 br { display: none; }
-  .landing-how, .landing-specials { padding-block: 48px; }
-  .specials-layout { grid-template-columns: 1fr; }
+  .landing-how { padding-block: 36px 40px; }
+  .landing-specials { padding-block: 34px 40px; }
   .landing-seed-form { max-width: none; }
-  .game-layout { grid-template-columns: 1fr; max-width: 680px; margin: 0 auto; }
+  .game-layout { grid-template-columns: 1fr; grid-template-areas: "setup" "board" "secondary"; max-width: 680px; margin: 0 auto; }
   .game-controls { grid-template-columns: 1fr 1fr; }
-  .game-controls > .rules-note { grid-column: 1 / -1; }
 }
 
 @media (max-width: 620px) {
@@ -256,8 +263,10 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
   .page-footer { flex-direction: column; font-size: 9px; line-height: 1.5; }
   .catalogue-page, .piece-detail { padding: 34px 0 42px; }
   .catalogue-grid { grid-template-columns: 1fr; gap: 9px; margin: 20px 0; }
-  .catalogue-card { min-height: 108px; padding: 13px; }
-  .catalogue-card small { font-size: 11px; }
+  .catalogue-card { min-height: 108px; padding: 12px; }
+  .catalogue-card strong { font-size: 15px; }
+  .catalogue-card small { font-size: 10px; }
+  .catalogue-card .catalogue-card-destinations { font-size: 8px; }
   .catalogue-card { grid-template-columns: 92px minmax(0, 1fr) 16px; gap: 10px; }
   .catalogue-card .move-example { width: 92px; }
   .move-example { grid-template-columns: 1fr; gap: 14px; padding: 15px; }

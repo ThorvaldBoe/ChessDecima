@@ -23,4 +23,14 @@ describe("Chess Decima landing page", () => {
     expect(html).toContain("TRY A MOVE");
     expect(html).toContain("Browse all eight");
   });
+
+  it("keeps setup seed controls beside the board before the lower page sections", () => {
+    const html = renderToStaticMarkup(createElement(App));
+    const board = html.indexOf("landing-board-panel");
+    const seed = html.indexOf("landing-seed-form");
+    const howTo = html.indexOf("landing-how");
+    expect(board).toBeGreaterThan(-1);
+    expect(seed).toBeGreaterThan(board);
+    expect(howTo).toBeGreaterThan(seed);
+  });
 });

@@ -10,7 +10,10 @@ describe("special piece catalogue", () => {
     expect((html.match(/data-capture-square=/g) ?? [])).toHaveLength(8);
     expect(html).toContain("Quiet move");
     expect(html).toContain("Capture</p>");
-    for (const square of ["h5", "g6", "f7", "h6", "g5", "h5", "f8", "i5"]) expect(html).toContain(`data-capture-square="${square}"`);
+    expect(html).toContain("From f5 · Quiet:");
+    expect(html).toContain("Capture: h5");
+    expect(html).toContain("catalogue-card-destinations");
+    for (const square of ["h5", "g6", "f7", "i6", "g5", "h5", "f8", "i5"]) expect(html).toContain(`data-capture-square="${square}"`);
     for (const id of ["archer", "jester", "lancer", "rider", "scout", "sentinel", "spearman", "acrobat"]) {
       expect(html).toContain(`href="#/pieces/${id}"`);
     }
@@ -27,6 +30,8 @@ describe("special piece catalogue", () => {
     expect(html).toContain("data-capture-square=\"h5\"");
     expect(html).toContain("is-example-target");
     expect(html).toContain("is-example-capture");
+    expect(html).toContain("Quiet:");
+    expect(html).toContain("Capture: h5");
     expect(html).not.toContain("Intended rule");
     expect(html).toContain("playable in the browser against a local computer opponent");
   });

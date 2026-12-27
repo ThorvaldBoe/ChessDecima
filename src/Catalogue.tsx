@@ -16,7 +16,7 @@ export function CatalogueIndex() {
     {markerKey}
     <div className="catalogue-grid">
       {SPECIAL_CATALOGUE.map((piece) => <a className="catalogue-card" key={piece.id} href={`#/pieces/${piece.id}`}>
-        <MoveExample id={piece.id} compact /><span className="catalogue-card-copy"><strong>{piece.name}</strong><small>{piece.movementDescription}</small></span><span className="card-arrow" aria-hidden="true">↗</span>
+        <MoveExample id={piece.id} compact /><span className="catalogue-card-copy"><strong>{piece.name}</strong><small>{piece.movementDescription}</small><small className="catalogue-card-destinations">{formatDestinations(piece.id)}</small></span><span className="card-arrow" aria-hidden="true">↗</span>
       </a>)}
     </div>
     <a className="back-link" href="#/">← Back to setup preview</a>
@@ -42,29 +42,42 @@ const CAPTURE_EXAMPLES: Readonly<Record<SpecialPieceId, Square>> = {
   archer: { file: "h", rank: 5 },
   jester: { file: "g", rank: 6 },
   lancer: { file: "f", rank: 7 },
-  rider: { file: "h", rank: 6 },
+  rider: { file: "i", rank: 6 },
   scout: { file: "g", rank: 5 },
   sentinel: { file: "h", rank: 5 },
   spearman: { file: "f", rank: 8 },
   acrobat: { file: "i", rank: 5 },
 };
 
-export function MoveExample({ id, compact = false }: { readonly id: SpecialPieceId; readonly compact?: boolean }) {
+function guideDestinations(id: SpecialPieceId): { readonly quiet: readonly string[]; readonly captures: readonly string[] } {
   const partner = SPECIAL_CATALOGUE.find((piece) => piece.id !== id)!;
   const base = createSetup(0);
-  const captureSquare = CAPTURE_EXAMPLES[id];
   const pieces: readonly PiecePlacement[] = [
     { id: "example-white-king", color: "white", type: "king", square: { file: "a", rank: 1 } },
     { id: "example-black-king", color: "black", type: "king", square: { file: "j", rank: 10 } },
-    { id: "example-black-target", color: "black", type: "pawn", square: captureSquare },
+    { id: "example-black-target", color: "black", type: "pawn", square: CAPTURE_EXAMPLES[id] },
     { id: "example-special", color: "white", type: id, square: { file: "f", rank: 5 } },
   ];
   const game = createGame({ ...base, activeSpecialTypes: [id, partner.id], sideToMove: "white", pieces });
-  const destinations = new Map(legalMoves(game).map((move) => [squareName(move.to), move.kind]));
+  const moves = legalMoves(game).filter((move) => squareName(move.from) === "f5");
+  return {
+    quiet: moves.filter((move) => move.kind === "quiet").map((move) => squareName(move.to)),
+    captures: moves.filter((move) => move.kind === "capture").map((move) => squareName(move.to)),
+  };
+}
+
+function formatDestinations(id: SpecialPieceId): string {
+  const moves = guideDestinations(id);
+  return `From f5 · Quiet: ${moves.quiet.join(", ") || "none"} · Capture: ${moves.captures.join(", ") || "none"}`;
+}
+
+export function MoveExample({ id, compact = false }: { readonly id: SpecialPieceId; readonly compact?: boolean }) {
+  const guideMoves = guideDestinations(id);
+  const destinations = new Map([...guideMoves.quiet.map((square) => [square, "quiet"] as const), ...guideMoves.captures.map((square) => [square, "capture"] as const)]);
   const source = "f5";
   const name = SPECIAL_CATALOGUE.find((piece) => piece.id === id)!.name;
   return <figure className={`move-example${compact ? " move-example--compact" : ""}`}>
-    {!compact && <figcaption><p className="eyebrow">TRY A MOVE</p><strong>From f5, the {name} can move to the highlighted squares.</strong><span>The ring marks a capture. This example comes from the legal move engine; occupancy and king safety can change moves in play.</span></figcaption>}
+    {!compact && <figcaption><p className="eyebrow">TRY A MOVE</p><strong>From f5, the {name} can move to the highlighted squares.</strong><span>The ring marks a capture. This example comes from the legal move engine; occupancy and king safety can change moves in play.</span><span className="move-example-coordinates">{formatDestinations(id)}</span></figcaption>}
     <div className="example-board" role="img" aria-label={`10 by 10 board: ${name} at f5; dots show quiet moves and the ring shows a capture`}>
       {Array.from({ length: 10 }, (_, row) => Array.from({ length: 10 }, (_, column) => {
         const square = { file: BOARD_FILES[column]!, rank: 10 - row } as Square;

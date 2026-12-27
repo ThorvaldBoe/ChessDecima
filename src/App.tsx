@@ -112,6 +112,16 @@ export function App() {
           <div className="panel-heading"><div><p className="eyebrow">SEED {seed}</p><h2 id="board-title">A shared starting setup</h2></div><span className="turn-pill">White moves first</span></div>
           <SetupBoard seed={seed} piecesBySquare={piecesBySquare} />
           <p className="board-caption">Both sides get the same pair · <a href="#/pieces">Explore the pieces</a></p>
+          <form className="seed-form landing-seed-form" onSubmit={submitSeed} noValidate>
+            <p className="eyebrow">TRY ANOTHER SETUP</p>
+            <label htmlFor="seed-input">Setup number</label>
+            <div className="seed-controls">
+              <input id="seed-input" name="seed" inputMode="numeric" pattern="[0-9]*" value={seedInput} aria-invalid={Boolean(error)} aria-describedby={error ? "seed-error" : "seed-help"} onChange={(event) => setSeedInput(event.currentTarget.value)} />
+              <button className="apply-button" type="submit">Show</button>
+            </div>
+            {error ? <p className="form-error" id="seed-error" role="alert">{error}</p> : <p className="field-help" id="seed-help">Enter a number from 0 to 4294967295.</p>}
+            <button className="new-setup-button" type="button" onClick={() => showSeed(randomSeed())}><span aria-hidden="true">↻</span> Generate another</button>
+          </form>
         </section>
       </section>
 
@@ -138,17 +148,6 @@ export function App() {
               </a>
             ))}
           </div>
-          <form className="seed-form landing-seed-form" onSubmit={submitSeed} noValidate>
-            <p className="eyebrow">MAKE A DIFFERENT OPENING</p>
-            <label htmlFor="seed-input">Setup number</label>
-            <p className="seed-form-copy">Enter a number or generate one to see another shared pair.</p>
-            <div className="seed-controls">
-              <input id="seed-input" name="seed" inputMode="numeric" pattern="[0-9]*" value={seedInput} aria-invalid={Boolean(error)} aria-describedby={error ? "seed-error" : "seed-help"} onChange={(event) => setSeedInput(event.currentTarget.value)} />
-              <button className="apply-button" type="submit">Show</button>
-            </div>
-            {error ? <p className="form-error" id="seed-error" role="alert">{error}</p> : <p className="field-help" id="seed-help">0 to 4294967295</p>}
-            <button className="new-setup-button" type="button" onClick={() => showSeed(randomSeed())}><span aria-hidden="true">↻</span> Generate another</button>
-          </form>
         </div>
       </section>
 
