@@ -14,6 +14,6 @@
 ## 3. Verification and delivery
 
 - [x] 3.1 Validate the change and review HTML, workflow permissions and published claims.
-- [ ] 3.2 Open and merge the pull request; confirm the Pages workflow succeeds.
-- [ ] 3.3 Verify the live GitHub Pages project URL and archive the change after merge.
-- [ ] 3.4 Report the license, live URL, commits, workflow result and remaining gaps.
+- [x] 3.2 Open and merge the pull request; confirm the Pages workflow succeeds.
+- [x] 3.3 Verify the live GitHub Pages project URL and archive the change after merge.
+- [x] 3.4 Report the license, live URL, commits, workflow result and remaining gaps.
