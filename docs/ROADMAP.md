@@ -5,7 +5,7 @@ One change at a time. Each item below is a candidate change, not a promise or an
 | Change | Deliverable and acceptance target |
 |---|---|
 | bootstrap-decima | Complete: scaffold TS/React/Vite, engine-independent types, deterministic symmetric 10×10 setup, initial metadata catalogue, static read-only preview. Seed vectors, mirrored counts, subpath build checks. No moves. |
-| implement-piece-movement | Orthodox quiet/capture primitives and first special pool, fixtures for edges, blockers, direction symmetry and conditional captures. No gameplay claim without king rules. |
+| implement-piece-movement | Complete: orthodox non-pawn quiet/capture primitives and initial special pool with fixtures for edges, blockers and conditional captures. Catalogue visuals and information pages are included. No gameplay claim without king rules. |
 | implement-legal-play | Alternate turns, attack detection, legal move filter, game end, pawn movements, en passant, promotion, castling, draw policy per owner-reviewed v0 rules. Test all edge cases before play. |
 | playable-browser-board | Interactive board, legal move hints, selection, orientation, piece guide, outcome, move history, restart/undo and promotion; controller integration and mobile/keyboard tests. No human-human mode required. Use local development harness for tests. |
 | local-bot-opponent | Local worker, beginner random and search, strength presets, side selection, safe fallback, cancellation and stale responses. Play complete games against bot with no external calls. |

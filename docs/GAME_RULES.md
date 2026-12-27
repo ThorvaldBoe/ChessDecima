@@ -1,6 +1,6 @@
 # Game rules and decisions
 
-Status: setup milestone implemented, 27 December 2026. Gameplay is not implemented. **Confirmed** means user direction; **implemented setup** is the archived setup contract; **proposed v0** means a recommended gameplay hypothesis; **later** means optional.
+Status: setup and non-pawn pseudo-move/catalogue milestones implemented, 27 December 2026. Gameplay is not implemented. **Confirmed** means user direction; **implemented setup/movement** is the archived contract; **proposed v0** means a recommended gameplay hypothesis; **later** means optional.
 
 ## Confirmed product concept
 
@@ -16,7 +16,8 @@ Status: setup milestone implemented, 27 December 2026. Gameplay is not implement
 - Ten files and ranks, conventional back-rank pieces, ten pawns per side, fixed special slots d/g and White to move.
 - Both sides have the same ordered pair of distinct special types. Catalogue v1 selection order is Archer, Jester, Lancer, Rider, Scout, Sentinel, Spearman.
 - A uint32 seed and `xorshift32-rejection-v1` algorithm version reproduce the same setup. The setup descriptor stores the seed, setup/catalogue/algorithm versions, active pair and all placements.
-- The browser provides a read-only preview and seed controls. Piece movement, check, checkmate and gameplay are not implemented. Special-piece descriptions are metadata, not active rules.
+- The browser provides a read-only preview, seed controls and catalogue pages. Pure pseudo-move candidate generation exists for orthodox non-pawn types and the seven initial special types. It classifies quiet moves and captures, checks board bounds and occupancy, and stops blocked rays. It does not enforce king safety or legal turns. Pawns, attack/check detection, checkmate and gameplay remain unimplemented.
+- Sentinel v1 follows the catalogue table and leaps exactly two squares in any of eight directions. This resolves the conflicting earlier color-bound sentence in favor of the explicit movement table.
 - See the archived OpenSpec change `2026-12-27-bootstrap-decima` for exact behavior and test vectors.
 
 The implemented setup uses ten pawns per side, yielding 20 pieces per army and 40 pieces total.

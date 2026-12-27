@@ -6,9 +6,9 @@ Chess Decima is an original chess variant on a 10 × 10 board. Both sides have t
 
 ## Current build
 
-The first milestone provides deterministic starting army generation and a read-only browser preview. Movement and games are not implemented yet. The displayed special-piece movement descriptions are intended catalogue rules, not enforced behavior.
+The app provides deterministic starting army generation, a read-only browser preview, original marks and information pages for all seven special pieces, and pure pseudo-move candidate generation for those pieces and orthodox non-pawn pieces. Candidates are not filtered for king safety; gameplay is not implemented.
 
-The setup contract uses a uint32 seed, stable catalogue v1 order, and versioned `xorshift32-rejection-v1` selection. White starts at the bottom, special pieces occupy d/g, and White moves first. The preview and engine currently use seven metadata-only catalogue entries: Archer, Jester, Lancer, Rider, Scout, Sentinel and Spearman.
+The setup contract uses a uint32 seed, stable catalogue v1 order, and versioned `xorshift32-rejection-v1` selection. White starts at the bottom, special pieces occupy d/g, and White moves first. The preview and engine use seven catalogue entries: Archer, Jester, Lancer, Rider, Scout, Sentinel and Spearman. Visit the in-app catalogue for each proposed movement rule and its current implementation status.
 
 ## Run locally
 
