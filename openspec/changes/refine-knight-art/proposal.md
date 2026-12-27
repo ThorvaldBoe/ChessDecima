@@ -6,6 +6,7 @@ The current knight illustration has an awkward angular profile and two facial ma
 
 - Redraw the original inline SVG knight as a cleaner horse head and neck in profile.
 - Use a clear muzzle, ears, mane and one visible eye; remove the ambiguous extra facial dot.
+- Connect SVG color variants to their existing light and dark palettes so each side renders with the intended contrast.
 - Keep the shared base, outline weight, palettes and rendering across board, preview and catalogue.
 
 ## Assumptions
