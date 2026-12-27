@@ -117,7 +117,7 @@ export function App() {
             <label htmlFor="seed-input">Setup number</label>
             <div className="seed-controls">
               <input id="seed-input" name="seed" inputMode="numeric" pattern="[0-9]*" value={seedInput} aria-invalid={Boolean(error)} aria-describedby={error ? "seed-error" : "seed-help"} onChange={(event) => setSeedInput(event.currentTarget.value)} />
-              <button className="apply-button" type="submit">Show</button>
+              <button className="apply-button" type="submit" disabled={seedInput === String(seed)}>Show</button>
             </div>
             {error ? <p className="form-error" id="seed-error" role="alert">{error}</p> : <p className="field-help" id="seed-help">Enter a number from 0 to 4294967295.</p>}
             <button className="new-setup-button" type="button" onClick={() => showSeed(randomSeed())}><span aria-hidden="true">↻</span> Generate another</button>

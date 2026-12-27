@@ -12,6 +12,7 @@ describe("Chess Decima landing page", () => {
     expect(html).toContain("<br/> A bigger board.");
     expect(html.match(/Play now/g)?.length).toBeGreaterThanOrEqual(3);
     expect(html).toContain("href=\"#/play?seed=42&amp;catalogue=catalogue-v2\"");
+    expect(html).toContain('class="apply-button" type="submit" disabled="">Show</button>');
   });
 
   it("explains the shared special pieces and checkmate goal below the hero", () => {
