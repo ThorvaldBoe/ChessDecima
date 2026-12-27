@@ -17,7 +17,7 @@ describe("special piece catalogue", () => {
     const html = renderToStaticMarkup(<PieceDetail id="sentinel" />);
     expect(html).toContain("Sentinel");
     expect(html).toContain("exactly two squares in any of the eight directions");
-    expect(html).toContain("full game play are not implemented yet");
+    expect(html).toContain("browser is still a read-only setup preview");
   });
 
   it("resolves home, catalogue and valid detail hash routes", () => {

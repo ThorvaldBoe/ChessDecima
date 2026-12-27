@@ -171,7 +171,7 @@ export function App() {
               </article>
             ))}
           </div>
-          <p className="rules-note">Movement candidates are implemented for study; full gameplay and king safety are not. <a href="#/pieces">Browse all seven pieces →</a></p>
+          <p className="rules-note">The engine checks legal moves and king safety; browser games are coming next. <a href="#/pieces">Browse all seven pieces →</a></p>
 
           <form className="seed-form" onSubmit={submitSeed} noValidate>
             <label htmlFor="seed-input">Setup seed</label>

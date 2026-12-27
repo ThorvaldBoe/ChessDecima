@@ -1,13 +1,13 @@
 # Implementation plan
 
-Status: first setup-preview milestone complete (27 December 2026). Gameplay rules remain unimplemented.
+Status: setup-preview, movement and pure legal-play engine milestones complete (27 December 2026). The browser remains read-only; interactive board and bot milestones remain.
 
 ## Guiding constraints
 
 - Keep the product browser-only and static, with a local opponent as the target MVP; no backend, accounts, online multiplayer or remote AI.
 - Keep game rules in a pure TypeScript engine shared by the UI and future bot. Treat setup, ruleset, catalogue and algorithm versions as explicit data.
 - Use OpenSpec proposals and delta specs for each feature. Implement the scoped change, verify it, merge its pull request and archive it without routine owner checkpoints. GitHub Pages hosting is configured and authorized.
-- Separate confirmed product direction from prototype defaults. Do not turn proposed pawn, castling, draw or placement rules into binding behavior without review.
+- Separate confirmed product direction from configurable prototype defaults. Keep implemented ruleset defaults versioned and configurable where practical; do not represent them as immutable owner-confirmed product constraints.
 
 ## Stage 0 — review and validate the handoff (complete)
 
@@ -33,11 +33,11 @@ Deliver a static React + strict TypeScript + Vite app, Vitest setup, pure determ
 
 Propose `implement-piece-movement` after bootstrap review. Add ordinary quiet moves and captures plus the first approved special-piece pool. Test boundaries, blockers, capture semantics, symmetry and edge cases. Do not claim playable chess until king safety and legal-turn handling exist.
 
-## Stage 3 — legal game rules
+## Stage 3 — legal game rules (complete)
 
-Propose `implement-legal-play` after reviewing the open rules. Resolve and specify pawn opening distance, extended en passant, castling geometry, promotion choices, attack semantics and draw policy. Add turns, king safety, checkmate/stalemate and regression fixtures. Keep ruleset/catalogue versions explicit.
+The `legal-play` change implements a configurable versioned ruleset, pawn movement, extended en passant, promotion, long castling, attack semantics, legal move filtering, checkmate/stalemate, history/undo and automatic draw outcomes. The browser remains a read-only preview.
 
-## Stage 4 — browser play
+## Stage 4 — browser play (next)
 
 Add board interaction, legal move hints, selection/orientation, movement guide, promotion choice, history, restart and undo. Cover keyboard, touch and narrow screens. The UI dispatches intents; the engine validates and applies moves.
 
@@ -56,6 +56,6 @@ Treat randomized piece slots, additional catalogue entries, draft/custom modes, 
 ## Review gates
 
 - Bootstrap proposal: document the selected catalogue, placement, seed and stack choices before implementation. Completed in the proposal commit for `bootstrap-decima`.
-- Before legal play: document selected gameplay defaults listed in `docs/GAME_RULES.md` and keep experimental rules configurable where practical.
+- Legal-play ruleset: document the selected configurable `decima-v0` defaults before implementing the engine. Completed in the `legal-play` proposal/design; rule variants remain configurable for playtesting.
 - Before archiving an OpenSpec change: implementation and verification match its requirements, and its PR has merged.
 - Before publishing later product changes: verify the existing Pages destination and public visibility; do not alter repository visibility or license without explicit direction.
