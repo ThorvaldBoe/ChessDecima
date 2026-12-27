@@ -1,0 +1,64 @@
+# browser-game Specification
+
+## Purpose
+Defines interactive single-player browser games on the 10×10 board.
+
+## ADDED Requirements
+### Requirement: Start a human-versus-local-opponent game
+The app SHALL start a game from a reproducible setup seed, let the user choose White or Black, and assign the other color to a local automated opponent; it SHALL NOT offer local human-versus-human play.
+
+#### Scenario: Start as either color
+- **GIVEN** a valid setup seed and selected human color
+- **WHEN** the user starts a game
+- **THEN** the board shows the corresponding initial position and only enables human moves for that color.
+- **WHEN** Black is selected
+- **THEN** the local opponent makes the opening White move before human input is enabled.
+
+### Requirement: Interactive legal board and move guides
+The browser SHALL render all 100 squares as accessible, touch-operable controls and SHALL accept a human move only when it is returned by the pure legal engine for the selected current-side piece.
+
+#### Scenario: Select and move a piece
+- **GIVEN** it is the human's turn and the user selects one of their pieces
+- **WHEN** the board displays movement guides
+- **THEN** every shown destination is legal and includes quiet moves, captures and special moves supported in that position.
+- **WHEN** the user chooses a legal destination
+- **THEN** the engine state advances exactly one ply and the board reflects the resulting position.
+
+#### Scenario: Reject invalid input
+- **GIVEN** an opponent piece, empty square, illegal destination or stale selection
+- **WHEN** the user attempts to move it
+- **THEN** no game state changes and an understandable selection state remains.
+
+### Requirement: Promotion, status and history controls
+The app SHALL display check and terminal outcomes, offer all legal promotion choices, show ordered move history, and provide restart and undo controls that preserve legal engine state.
+
+#### Scenario: Choose promotion
+- **GIVEN** a legal pawn move reaches the back rank
+- **WHEN** the user selects its destination
+- **THEN** an accessible dialog offers exactly the promotion types in the legal move set and the chosen move is applied.
+
+#### Scenario: Undo a human decision
+- **GIVEN** the human has moved and the opponent has replied
+- **WHEN** the user chooses undo
+- **THEN** both plies are undone and the same human decision point is restored.
+- **GIVEN** Black has not moved and the opponent has made only its opening move
+- **WHEN** the user chooses undo
+- **THEN** the initial position is restored.
+
+#### Scenario: Outcome and restart
+- **GIVEN** check, checkmate, stalemate or an automatic draw occurs
+- **WHEN** the new state is displayed
+- **THEN** status text names the condition and no further human or opponent move is requested; restart creates a fresh game from the configured seed.
+
+### Requirement: Responsive keyboard and touch operation
+The board SHALL support keyboard navigation and activation, touch targets, visible focus and orientation for either human color at narrow and wide viewports.
+
+#### Scenario: Keyboard and touch navigation
+- **GIVEN** a user at a narrow viewport
+- **WHEN** they use arrow keys with Enter/Space or tap board squares
+- **THEN** focus/selection moves predictably, legal destinations remain visible, and no horizontal page overflow is required.
+
+#### Scenario: Black orientation
+- **GIVEN** the user chose Black
+- **WHEN** a game starts
+- **THEN** the board rotates so Black is nearest the user and displayed coordinates and accessible names match each square.
