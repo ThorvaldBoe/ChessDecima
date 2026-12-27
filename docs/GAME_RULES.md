@@ -1,6 +1,6 @@
 # Game rules and decisions
 
-Status: design handoff, 27 December 2026. This is not an implemented rulebook. **Confirmed** means user direction; **proposed v0** means a recommended starting hypothesis; **later** means optional.
+Status: setup milestone implemented, 27 December 2026. Gameplay is not implemented. **Confirmed** means user direction; **implemented setup** is the archived setup contract; **proposed v0** means a recommended gameplay hypothesis; **later** means optional.
 
 ## Confirmed product concept
 
@@ -11,7 +11,15 @@ Status: design handoff, 27 December 2026. This is not an implemented rulebook. *
 - Client-only browser game, human versus adjustable-strength bot. No human multiplayer, backend, or accounts; GitHub Pages as initial host.
 - OpenSpec for development. Working title Chess Decima.
 
-Ten pawns per side (rather than eight) are the proposed natural way to fill the expanded pawn rank, yielding 20 pieces per side and 40 total.
+## Implemented setup contract
+
+- Ten files and ranks, conventional back-rank pieces, ten pawns per side, fixed special slots d/g and White to move.
+- Both sides have the same ordered pair of distinct special types. Catalogue v1 selection order is Archer, Jester, Lancer, Rider, Scout, Sentinel, Spearman.
+- A uint32 seed and `xorshift32-rejection-v1` algorithm version reproduce the same setup. The setup descriptor stores the seed, setup/catalogue/algorithm versions, active pair and all placements.
+- The browser provides a read-only preview and seed controls. Piece movement, check, checkmate and gameplay are not implemented. Special-piece descriptions are metadata, not active rules.
+- See the archived OpenSpec change `2026-12-27-bootstrap-decima` for exact behavior and test vectors.
+
+The implemented setup uses ten pawns per side, yielding 20 pieces per army and 40 pieces total.
 
 ## Proposed v0 defaults (working assumptions)
 

@@ -2,7 +2,7 @@
 
 ## Decisions
 
-Confirmed: static browser app, local bot with variable strength, no backend, deploy to GitHub Pages, OpenSpec changes. Proposed: TypeScript + React + Vite; Node 24 LTS, strict TS, Vitest; browser UI tests via Playwright when usable. The owner has strong .NET experience; Blazor WASM was considered, but TS naturally supports workers and lightweight static hosting. Revisit if the owner prefers sharing a .NET engine.
+Confirmed: static browser app, local bot with variable strength, no backend, deploy to GitHub Pages, OpenSpec changes. Selected: TypeScript + React + Vite; Node 24, strict TS, Vitest. The implemented setup preview is a pure engine module with no legal movement. The owner has strong .NET experience; Blazor WASM was considered, but TS naturally supports workers and lightweight static hosting. Revisit if the owner prefers sharing a .NET engine.
 
 ## Modules
 
@@ -52,7 +52,7 @@ Run all expensive search in a dedicated Web Worker. Version worker message input
 
 Target typical URL https://<owner>.github.io/ChessDecima/ and optional future custom domain. Vite base must support repo-subpath (can use relative base './' for a single page or explicit build-time base); avoid absolute asset references and history-router deep links. Bundle worker using Vite's module worker syntax (new Worker(new URL(..., import.meta.url), { type: 'module' })); test built worker at subpath. All files static and client-local after initial load; no server routing, secrets or external inference. Use query params for seed/version and hash navigation if necessary.
 
-The repository uses the MIT License. A GitHub Actions workflow publishes the static holding page from `site/` at https://thorvaldboe.github.io/ChessDecima/. When the Vite app is implemented, update the workflow to publish the production `dist/` artifact, then verify root and repository-subpath assets plus worker loading. Keep the deployment environment and least-privilege Pages/id-token permissions. Verify current official workflow versions and Pages requirements when changing the workflow. Repository visibility is public and should not be changed without explicit direction; free Pages for a public repo is the default assumption, plan limits may apply.
+The repository uses the MIT License. A GitHub Actions workflow builds and publishes the production Vite `dist/` artifact at https://thorvaldboe.github.io/ChessDecima/. Vite uses `/ChessDecima/` in production and `/` in development. Keep the deployment environment and least-privilege Pages/id-token permissions. Verify current official workflow versions and Pages requirements when changing the workflow. Repository visibility is public and should not be changed without explicit direction; free Pages for a public repo is the default assumption, plan limits may apply.
 
 ## Verification and simulations
 

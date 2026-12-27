@@ -2,29 +2,42 @@
 
 ## Why
 
-Before implementing chess legality or a bot, establish an independently testable setup model and static browser project. Confirm the 10×10 visual geometry and randomized symmetric army concept in a read-only preview.
+Before implementing legal play or a bot, establish an independently testable setup model and static browser project. A read-only preview will prove the 10×10 geometry and the shared random-special-piece concept.
+
+## Confirmed direction and selected prototype defaults
+
+- The product is a recognizable 10×10 chess variant with standard chess piece types, ten pawns and two special pieces per side. Both armies share the same special pair at corresponding files; checkmate is the eventual goal.
+- The first milestone is deterministic setup generation and a read-only browser preview. It does not implement movement or claim that a game can be played.
+- Use TypeScript, React, Vite, Vitest and Node 24. Keep the engine independent of React, DOM, storage, time and network.
+- Use ranks 1/2 for White and 10/9 for Black, standard back-rank pieces plus special slots on d/g, and white to move.
+- Use the distinct ordered pair from the seven-entry catalogue, in stable ID order: archer, jester, lancer, rider, scout, sentinel, spearman. The metadata records intended movement only; no piece is movement-enabled in this change.
+- Use an explicit uint32 seed and versioned xorshift32 with rejection sampling, a versioned catalogue, a serializable descriptor, fixed vectors and explicit rejection of invalid or unsupported inputs.
+- Keep the preview read-only; provide decimal seed input and a browser-crypto generated seed. Do not add URL sharing in this milestone.
+- Use original text labels, high contrast color/square distinctions, keyboard-operable controls and coordinate labels. No external assets are needed.
+- The existing Pages workflow will publish the Vite production `dist/` output from `main`; publishing is already authorized as part of the hosting setup.
 
 ## What Changes
 
-- Create a minimal React + strict TypeScript + Vite app, automated unit tests and static build checks.
-- Add pure engine data structures and a deterministic seed-to-setup function for a 10×10 board.
-- Add orthodox identifiers and an initial special-piece registry (metadata and intended movement descriptions only at this stage).
-- Add a read-only board preview with new seed generation and explicit seed input; show selected special pieces and rules descriptions.
-- Verify the static build works under a GitHub Pages repository subpath without a backend.
+- Scaffold a minimal React + strict TypeScript + Vite app, Vitest tests, npm scripts and lockfile.
+- Add pure setup types, catalogue metadata and deterministic seed-to-setup generation.
+- Add a responsive read-only board with new-seed and explicit-seed controls plus a special-piece guide.
+- Update the Pages workflow and project docs to build and publish the static app under the repository subpath.
 
-The following are provisional for this change: Node 24, TypeScript/React/Vite, ten pawns per side, fixed d/g slots, seven-entry initial catalogue, distinct ordered draw, seed/version format. Resolve and document these defaults from the handoff before implementation; preserve uncertainty around later gameplay rules.
+## Non-Goals
+
+No movement, king safety, game state, bot, backend, accounts, networked play, persistence, URL sharing, custom art or gameplay rules are implemented. Proposed pawn, castling, en-passant, promotion and draw defaults remain configurable design direction for later changes, not implemented behavior.
 
 ## Capabilities
 
 ### New Capabilities
 
 - `game-setup`: Pure versioned setup descriptor, symmetric army construction, deterministic selection and validation.
-- `browser-foundation`: Static application shell, setup controls and accessible board preview.
+- `browser-foundation`: Static application shell, setup controls and accessible read-only board preview.
 
 ### Modified Capabilities
 
-None; this is a greenfield project.
+- `release-foundation`: Publish the production Vite artifact from the existing GitHub Pages workflow.
 
 ## Impact
 
-New app structure, engine types, tests, CI-ready commands and a proposed initial catalogue; no network service. No gameplay: movement enforcement, king safety, bot search, promotion, castling, save/undo, live publishing, multiplayer and accounts are out of scope. Main specs remain unpopulated until this change is implemented, verified and archived.
+Adds the app, engine, tests and package configuration. Changes the Pages workflow from the `site/` holding page to the built `dist/` artifact. No backend or external runtime service is introduced.

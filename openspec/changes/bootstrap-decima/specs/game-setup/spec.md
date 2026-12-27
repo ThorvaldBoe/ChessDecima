@@ -11,7 +11,7 @@ The setup engine SHALL produce a 10 by 10 board with 20 pieces of each color, in
 - **AND** each army has the same type on each corresponding starting file and white is designated first to move.
 
 ### Requirement: Versioned deterministic random setup
-The engine SHALL select two different eligible special types without replacement using a documented seeded algorithm and stable catalogue order, and SHALL store the seed, ruleset/catalogue/algorithm versions, active types and positions in a serializable setup descriptor.
+The engine SHALL select two different eligible special types without replacement using a documented seeded algorithm and stable catalogue order, and SHALL store the seed, setup/catalogue/algorithm versions, active types and positions in a serializable setup descriptor.
 
 #### Scenario: Identical seed and versions
 - **GIVEN** an eligible, versioned catalogue containing at least two unique types
