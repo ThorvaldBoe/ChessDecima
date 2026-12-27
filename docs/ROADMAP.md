@@ -9,14 +9,14 @@ One change at a time. Each item below is a candidate change, not a promise or an
 | implement-legal-play | Complete: pure versioned legal engine with alternating turns, capture-based attacks, king-safety filtering, pawns, extended en passant, promotion, long castling, undoable history, repetition and draw outcomes. |
 | playable-browser-board | Complete (PR #6): accessible responsive interactive board, engine-legal hints, orientation, promotion, outcome, move history, restart and turn-level undo. Includes a deterministic local worker baseline so MVP remains single-player. |
 | local-bot-opponent | Complete (PR #7): Beginner deterministic baseline, Casual one-ply evaluation, Challenging bounded two-ply alpha-beta search; legal fallback, stale-response handling and complete games remain worker-local. Preset values are provisional and not Elo-rated. |
-| share-and-save | Next: versioned local persistence/recovery and seed-share URL, optional UTC deterministic daily setup if approved. Round-trip tests. |
+| share-and-save | In progress: versioned single-slot local recovery, legal replay validation and a `#/play?seed=` URL. Shared links reproduce setup only; daily challenges remain a separate future proposal. |
 | deploy-pages | Complete: Pages publishes the production Vite build on main. Verify the worker and app under the project subpath in each relevant feature. |
 | expand-catalogue | Implement additional candidates with new primitives and test-gated eligibility, optional custom/draft and placement modes as separate changes. |
 | simulation-lab | Node self-play, seed/color-paired metrics and experimental variant comparison. No UI/backend required. |
 
 ## Playable MVP definition
 
-The owner can open a single URL in a modern browser, start a 10×10 game with the same two randomly drawn special types on both sides, choose white or black and a useful bot strength, consult accurate movement rules, complete checkmate or draw, restart/undo and share a setup. The board and three local bot presets are implemented. Saving and sharing remain. The engine prevents illegal moves and game-state corruption. All compute is local, UI remains responsive, and the game works under a GitHub Pages subpath. No backend, human multiplayer, accounts, rankings, dedicated database, native apps, monetization or engine rating service.
+The owner can open a single URL in a modern browser, start a 10×10 game with the same two randomly drawn special types on both sides, choose white or black and a useful bot strength, consult accurate movement rules, complete checkmate or draw, restart/undo and share a setup. The board, three local bot presets, local recovery and seed sharing are implemented. The engine prevents illegal moves and game-state corruption. All compute is local, UI remains responsive, and the game works under a GitHub Pages subpath. No backend, human multiplayer, accounts, rankings, dedicated database, native apps, monetization or engine rating service.
 
 ## Release gate
 

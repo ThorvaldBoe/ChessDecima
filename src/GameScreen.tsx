@@ -6,21 +6,41 @@ import type { GameMove, GameState } from "./engine/game-model";
 import { BOARD_FILES, createSetup, squareName, type Color, type PiecePlacement, type PieceType, type Square } from "./engine/setup";
 import { formatMove, isCurrentBotReply, undoHumanDecision } from "./game-flow";
 import type { BotStrength } from "./bot-search";
+import { createSeedShareUrl } from "./game-links";
+import { readStoredSession, writeStoredSession, type SavedSession } from "./saved-session";
 
 const START_SEED = 42;
 const LABEL: Partial<Record<PieceType, string>> = { pawn: "P", rook: "R", knight: "N", bishop: "B", queen: "Q", king: "K" };
 
-export function GameScreen() {
-  const [seed, setSeed] = useState(START_SEED);
-  const [human, setHuman] = useState<Color>("white");
-  const [strength, setStrength] = useState<BotStrength>("casual");
-  const [started, setStarted] = useState(false);
-  const [game, setGame] = useState<GameState>(() => createGame(createSetup(START_SEED)));
+interface GameScreenProps { readonly initialSeed?: number; readonly preferSharedSetup?: boolean; readonly invalidSharedSeed?: boolean }
+
+function restoreStartup(props: GameScreenProps): { readonly session?: SavedSession; readonly seed: number; readonly notice: string; readonly error: string } {
+  const fallback = props.initialSeed ?? START_SEED;
+  if (props.preferSharedSetup) return props.invalidSharedSeed
+    ? { seed: fallback, notice: "", error: "That seed link is invalid; showing the default setup." }
+    : { seed: fallback, notice: "Shared setup seed loaded.", error: "" };
+  if (typeof window === "undefined") return { seed: fallback, notice: "", error: "" };
+  try {
+    const stored = readStoredSession(window.localStorage);
+    return stored.session ? { session: stored.session, seed: fallback, notice: "Recovered your saved game on this device.", error: "" } : { seed: fallback, notice: "", error: stored.error ? `${stored.error} Start a fresh game to continue.` : "" };
+  } catch (error) {
+    return { seed: fallback, notice: "", error: error instanceof Error ? `${error.message} Start a fresh game to continue.` : "The saved game could not be read. Start a fresh game to continue." };
+  }
+}
+
+export function GameScreen(props: GameScreenProps = {}) {
+  const [startup] = useState(() => restoreStartup(props));
+  const [seed, setSeed] = useState(startup.session?.game.setup.seed ?? startup.seed);
+  const [human, setHuman] = useState<Color>(startup.session?.humanColor ?? "white");
+  const [strength, setStrength] = useState<BotStrength>(startup.session?.botStrength ?? "casual");
+  const [started, setStarted] = useState(Boolean(startup.session));
+  const [game, setGame] = useState<GameState>(() => startup.session?.game ?? createGame(createSetup(startup.seed)));
   const [selected, setSelected] = useState<Square | undefined>();
   const [focusIndex, setFocusIndex] = useState(0);
   const [promotion, setPromotion] = useState<readonly GameMove[] | undefined>();
   const [thinking, setThinking] = useState(false);
-  const [workerError, setWorkerError] = useState("");
+  const [workerError, setWorkerError] = useState(startup.error);
+  const [shareStatus, setShareStatus] = useState("");
   const workerRef = useRef<Worker | null>(null);
   const requestRef = useRef(0);
   const revisionRef = useRef(0);
@@ -33,6 +53,35 @@ export function GameScreen() {
   const bySquare = useMemo(() => new Map(position.pieces.map((piece) => [squareName(piece.square), piece])), [position]);
 
   useEffect(() => () => workerRef.current?.terminate(), []);
+
+  useEffect(() => {
+    if (!started || typeof window === "undefined") return;
+    try { setWorkerError(writeStoredSession(window.localStorage, game, human, strength) ?? ""); }
+    catch { setWorkerError("This game is still playable, but browser storage could not save it."); }
+  }, [game, human, strength, started]);
+
+  useEffect(() => {
+    if (!startup.session || position.sideToMove === human || outcome.kind !== "ongoing") return;
+    const worker = new Worker(new URL("./baseline-bot.worker.ts", import.meta.url), { type: "module" });
+    workerRef.current = worker;
+    requestReply(game, strength);
+    return () => {
+      worker.terminate();
+      if (workerRef.current === worker) workerRef.current = null;
+    };
+  }, []);
+
+  const shareUrl = typeof window === "undefined" ? "" : createSeedShareUrl(window.location.href, seed);
+
+  async function copyShareUrl() {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard is unavailable");
+      await navigator.clipboard.writeText(shareUrl);
+      setShareStatus("Setup link copied.");
+    } catch {
+      setShareStatus("Copy is unavailable here. Select and copy the setup link above.");
+    }
+  }
 
   function startGame(color = human, nextSeed = seed) {
     workerRef.current?.terminate();
@@ -62,8 +111,11 @@ export function GameScreen() {
   }
 
   function requestReply(state: GameState, botStrength = strength) {
-    const worker = workerRef.current;
-    if (!worker) return;
+    let worker = workerRef.current;
+    if (!worker) {
+      worker = new Worker(new URL("./baseline-bot.worker.ts", import.meta.url), { type: "module" });
+      workerRef.current = worker;
+    }
     const id = ++requestRef.current;
     const revision = ++revisionRef.current;
     setThinking(true);
@@ -127,7 +179,7 @@ export function GameScreen() {
 
   return <main className="page-shell game-shell">
     <header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/pieces">PIECE CATALOGUE</a></header>
-    <section className="game-intro"><p className="eyebrow">TEN FILES. TEN RANKS.</p><h1>Play Chess Decima</h1><p className="intro-copy">A local computer opponent with three levels. Both sides share the same randomly selected special pieces.</p></section>
+    <section className="game-intro"><p className="eyebrow">TEN FILES. TEN RANKS.</p><h1>Play Chess Decima</h1><p className="intro-copy">A local computer opponent with three levels. Both sides share the same randomly selected special pieces.</p>{startup.notice && <p className="field-help" role="status">{startup.notice}</p>}</section>
     <div className="game-layout">
       <section className="board-panel game-board-panel" aria-labelledby="game-board-title">
         <div className="panel-heading"><div><p className="eyebrow">SEED {seed}</p><h2 id="game-board-title">Game board</h2></div><span className="turn-pill" aria-live="polite">{status}</span></div>
@@ -160,11 +212,12 @@ export function GameScreen() {
           <div className="game-actions"><button type="button" disabled={!started || thinking || game.history.length <= 1} onClick={() => { setGame(undoHumanDecision(game, human)); setSelected(undefined); }}>Undo turn</button><button type="button" onClick={() => setSeed((value) => (value + 1) >>> 0)}>Next seed</button></div>
         </section>
         <section className="control-card"><p className="eyebrow">MOVE HISTORY</p><h2>Moves</h2><ol className="move-list" aria-label="Move history">{history.map((move, index) => <li key={`${index}-${formatMove(move)}`}><span>{Math.floor(index / 2) + 1}{index % 2 ? "…" : "."}</span>{formatMove(move)}</li>)}</ol>{workerError && <p role="alert" className="form-error">{workerError}</p>}</section>
+        <section className="control-card"><p className="eyebrow">SHARE SETUP</p><h2>Seed link</h2><label htmlFor="share-seed-link">Anyone with this link gets the same starting setup.</label><input id="share-seed-link" className="share-link-input" readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} /><button className="settings-action" type="button" onClick={copyShareUrl}>Copy setup link</button><p className="field-help" aria-live="polite">{shareStatus}</p></section>
         <p className="rules-note">Preset: {strength}. Search uses bounded engine-legal moves; difficulty labels are provisional and are not Elo ratings.</p>
       </aside>
     </div>
     {promotion && <div className="dialog-backdrop"><section role="dialog" aria-modal="true" aria-labelledby="promotion-title" className="promotion-dialog"><h2 id="promotion-title">Promote pawn</h2><p>Choose the piece for your promotion.</p><div className="promotion-choices">{promotion.map((move) => <button key={move.promotion} type="button" onClick={() => commit(move)}>{move.promotion && pieceLabel(move.promotion)}</button>)}</div><button type="button" onClick={() => setPromotion(undefined)}>Cancel</button></section></div>}
-    <footer className="page-footer"><span>Human vs local opponent · No account or server</span><span><a href="#/">Setup preview</a> · <a href="#/pieces">Piece catalogue</a></span></footer>
+    <footer className="page-footer"><span>Human vs local opponent · Auto-saved on this device</span><span><a href="#/">Setup preview</a> · <a href="#/pieces">Piece catalogue</a></span></footer>
   </main>;
 }
 
