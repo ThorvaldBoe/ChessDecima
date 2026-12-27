@@ -26,7 +26,9 @@ describe("special piece catalogue", () => {
     expect(html).toContain("Sentinel");
     expect(html).toContain("Leaps exactly two squares in any straight or diagonal direction");
     expect(html).toContain("TRY A MOVE");
-    expect(html).toContain("dots show quiet moves and the ring shows a capture");
+    expect(html).toContain("Dots show quiet moves and rings show captures.");
+    expect(html).toContain('class="example-ranks" aria-hidden="true"');
+    expect(html).toContain('class="example-files" aria-hidden="true"');
     expect(html).toContain("data-capture-square=\"h5\"");
     expect(html).toContain("is-example-target");
     expect(html).toContain("is-example-capture");
@@ -40,6 +42,13 @@ describe("special piece catalogue", () => {
     const html = renderToStaticMarkup(<PieceDetail id="acrobat" />);
     expect(html).toContain("Acrobat");
     expect(html).toContain("Leaps exactly three squares in a straight or diagonal direction");
+  });
+
+  it("keeps Lancer's corner destinations inside labelled edge squares", () => {
+    const html = renderToStaticMarkup(<PieceDetail id="lancer" />);
+    expect(html).toMatch(/data-square="a10"[^>]*class="[^"]*is-example-target/);
+    expect(html).toMatch(/data-square="j1"[^>]*class="[^"]*is-example-target/);
+    expect(html).toContain("Files a through j run left to right; ranks 10 through 1 run top to bottom.");
   });
 
   it("resolves home, catalogue and valid detail hash routes", () => {

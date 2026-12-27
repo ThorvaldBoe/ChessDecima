@@ -78,7 +78,9 @@ export function MoveExample({ id, compact = false }: { readonly id: SpecialPiece
   const name = SPECIAL_CATALOGUE.find((piece) => piece.id === id)!.name;
   return <figure className={`move-example${compact ? " move-example--compact" : ""}`}>
     {!compact && <figcaption><p className="eyebrow">TRY A MOVE</p><strong>From f5, the {name} can move to the highlighted squares.</strong><span>The ring marks a capture. This example comes from the legal move engine; occupancy and king safety can change moves in play.</span><span className="move-example-coordinates">{formatDestinations(id)}</span></figcaption>}
-    <div className="example-board" role="img" aria-label={`10 by 10 board: ${name} at f5; dots show quiet moves and the ring shows a capture`}>
+    <div className="example-board-frame" role="img" aria-label={`10 by 10 board for ${name} from f5. Files a through j run left to right; ranks 10 through 1 run top to bottom. Dots show quiet moves and rings show captures.`}>
+      <div className="example-ranks" aria-hidden="true">{Array.from({ length: 10 }, (_, index) => <span key={index}>{10 - index}</span>)}</div>
+      <div className="example-board">
       {Array.from({ length: 10 }, (_, row) => Array.from({ length: 10 }, (_, column) => {
         const square = { file: BOARD_FILES[column]!, rank: 10 - row } as Square;
         const name = squareName(square);
@@ -88,10 +90,12 @@ export function MoveExample({ id, compact = false }: { readonly id: SpecialPiece
         return <span key={name} data-square={name} data-capture-square={moveKind === "capture" ? name : undefined} className={`example-square ${dark ? "square-dark" : "square-light"}${isSource ? " is-example-source" : ""}${moveKind === "quiet" ? " is-example-target" : ""}${moveKind === "capture" ? " is-example-capture" : ""}`}>
           {isSource && <PieceMark id={id} label={SPECIAL_CATALOGUE.find((piece) => piece.id === id)!.label} />}
           {moveKind === "capture" && <PieceIllustration type="pawn" color="black" />}
-          {moveKind === "quiet" && <i aria-hidden="true" />}
+          {moveKind === "quiet" && <i className="move-target-dot" aria-hidden="true" />}
           {moveKind === "capture" && <i aria-hidden="true" />}
         </span>;
       }))}
+      </div>
+      <div className="example-files" aria-hidden="true">{BOARD_FILES.map((file) => <span key={file}>{file}</span>)}</div>
     </div>
   </figure>;
 }
