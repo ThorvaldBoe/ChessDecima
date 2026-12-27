@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { CatalogueIndex, PieceDetail, PieceMark, resolveCatalogueRoute } from "./Catalogue";
+import { CatalogueIndex, MoveExample, PieceDetail, PieceMark, resolveCatalogueRoute } from "./Catalogue";
 import { findSpecialPiece, type SpecialPieceDefinition } from "./engine/catalogue";
 import { GameScreen } from "./GameScreen";
 import { parseSharedSeed } from "./game-links";
@@ -116,12 +116,13 @@ export function App() {
       </section>
 
       <section className="landing-how" id="how-it-works" aria-labelledby="how-title">
-        <div className="section-heading"><p className="eyebrow">EASY TO LEARN, FULL OF SURPRISES</p><h2 id="how-title">The chess you know,<br />with room to explore.</h2></div>
+        <div className="section-heading"><p className="eyebrow">EASY TO LEARN, FULL OF SURPRISES</p><h2 id="how-title">How to make a move.</h2></div>
         <div className="how-grid">
-          <article><span className="how-number">01</span><h3>One bigger board</h3><p>Ten files and ten ranks give the familiar pieces more space to move and meet.</p></article>
-          <article><span className="how-number">02</span><h3>Two shared specials</h3><p>Each side gets the same two new piece types in mirrored positions.</p></article>
-          <article><span className="how-number">03</span><h3>Checkmate wins</h3><p>Learn each piece, make a plan, and put the opposing king in checkmate.</p></article>
+          <article><span className="how-number">01</span><h3>Choose a piece</h3><p>Tap one of your pieces. Its legal destinations appear on the board.</p></article>
+          <article><span className="how-number">02</span><h3>Make a move</h3><p>Tap a highlighted square. Each turn, both sides can use the same two special pieces.</p></article>
+          <article><span className="how-number">03</span><h3>Win by checkmate</h3><p>Protect your king and trap the opposing king so it has no safe move.</p></article>
         </div>
+        {activeSpecials[0] && <MoveExample id={activeSpecials[0].id} />}
       </section>
 
       <section className="landing-specials" aria-labelledby="specials-title">

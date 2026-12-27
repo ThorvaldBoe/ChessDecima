@@ -83,6 +83,16 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .how-number { color: #9a8055; font: 12px var(--mono); }
 .how-grid h3 { margin: 27px 0 8px; font: 500 19px "Playfair Display", Georgia, serif; }
 .how-grid p { max-width: 290px; margin: 0; color: #68756f; font-size: 13px; line-height: 1.55; }
+.move-example { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 250px); align-items: center; gap: 28px; margin: 24px 0 0; padding: 20px; border: 1px solid var(--line); background: var(--paper); }
+.move-example figcaption { display: grid; gap: 8px; }
+.move-example figcaption .eyebrow { margin: 0; }
+.move-example figcaption strong { font: 500 17px/1.45 "Playfair Display", Georgia, serif; }
+.move-example figcaption > span { color: #68756f; font-size: 12px; line-height: 1.55; }
+.example-board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); aspect-ratio: 1; border: 1px solid #33443a; }
+.example-square { display: grid; place-items: center; position: relative; min-width: 0; }
+.example-square .piece-mark { width: 82%; height: 82%; z-index: 1; }
+.example-square.is-example-source { box-shadow: inset 0 0 0 2px #d5a64b; }
+.example-square.is-example-target i { width: 26%; aspect-ratio: 1; border-radius: 50%; background: #284f3d99; }
 .landing-specials { padding: 58px 0 70px; border-top: 1px solid #d9ded7; }
 .specials-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .text-link { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #53645a; font-size: 13px; font-weight: 600; text-decoration: none; }
@@ -162,6 +172,7 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .control-card label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 600; }
 .control-card input, .control-card select { width: 100%; height: 39px; margin-bottom: 9px; padding: 0 9px; border: 1px solid #cbd3cb; background: white; font: 12px var(--mono); }
 .control-card select:disabled { color: #657169; background: #f0f1ed; }
+.difficulty-hint { margin: -5px 0 10px; color: #68756f; font-size: 11px; line-height: 1.45; }
 .primary-action { width: 100%; min-height: 42px; border: 0; border-radius: 3px; color: white; background: var(--green); font-weight: 600; cursor: pointer; }
 .primary-action:hover { background: #1e3e2e; }
 .settings-action { width: 100%; min-height: 38px; margin-top: 7px; border: 1px solid #cbd7cc; border-radius: 3px; color: #355744; background: #f3f6f1; cursor: pointer; }
@@ -174,6 +185,8 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .promotion-dialog { width: min(100%, 380px); padding: 22px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); box-shadow: 0 15px 60px #0005; }
 .promotion-dialog h2 { margin-bottom: 7px; }.promotion-dialog p { color: var(--muted); font-size: 13px; }
 .promotion-choices { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0; }.promotion-choices button { min-width: 56px; padding: 0 10px; }
+.board-size-toggle { display: none; }
+.board-scroll-help { margin: 6px 0 0; color: #68756f; font-size: 11px; }
 @media (max-width: 850px) { .game-layout { grid-template-columns: 1fr; max-width: 680px; margin: 0 auto; }.game-controls { grid-template-columns: 1fr 1fr; }.game-controls > .rules-note { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .game-controls { grid-template-columns: 1fr; }.game-controls > .rules-note { grid-column: auto; }.game-board-panel { padding-inline: 8px; }.game-board-frame { width: 100%; }.rank-in-square, .file-in-square { font-size: 7px; }.capture-ring { border-width: 2px; } }
 .card-arrow { align-self: start; color: #748078; }
@@ -237,6 +250,11 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
   .catalogue-grid { grid-template-columns: 1fr; gap: 9px; margin: 20px 0; }
   .catalogue-card { min-height: 108px; padding: 13px; }
   .catalogue-card small { font-size: 11px; }
+  .move-example { grid-template-columns: 1fr; gap: 14px; padding: 15px; }
+  .example-board { width: min(100%, 340px); margin: 0 auto; }
+  .board-size-toggle { display: block; min-height: 40px; margin: 8px auto 0; padding: 0 14px; border: 1px solid #cbd7cc; border-radius: 3px; color: #355744; background: #f3f6f1; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .game-board-frame { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: #9aaa9d #e7ebe4; }
+  .game-board-frame.is-expanded .play-board { width: max(100%, 440px); }
   .detail-hero { gap: 14px; margin: 24px 0; }
   .detail-hero .piece-mark { width: 72px; height: 72px; }
   .detail-rule { padding: 17px; }
