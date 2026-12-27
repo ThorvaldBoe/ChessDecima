@@ -43,7 +43,8 @@ describe("special piece catalogue", () => {
     expect(html).toContain("TACTICAL TIP");
     expect(html).toContain("Jump exactly two squares to cross blockers");
     expect(html).not.toContain("Intended rule");
-    expect(html).toContain("playable in the browser against a local computer opponent");
+    expect(html).not.toContain("The pure engine generates legal moves");
+    expect(html).toContain("← Return to setup preview");
   });
 
   it("describes Acrobat movement in its detail view", () => {
