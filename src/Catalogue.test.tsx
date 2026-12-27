@@ -6,6 +6,11 @@ describe("special piece catalogue", () => {
   it("shows each catalogue entry with named artwork and a detail link", () => {
     const html = renderToStaticMarkup(<CatalogueIndex />);
     expect((html.match(/class="catalogue-card"/g) ?? [])).toHaveLength(8);
+    expect((html.match(/move-example move-example--compact/g) ?? [])).toHaveLength(8);
+    expect((html.match(/data-capture-square=/g) ?? [])).toHaveLength(8);
+    expect(html).toContain("Quiet move");
+    expect(html).toContain("Capture</p>");
+    for (const square of ["h5", "g6", "f7", "h6", "g5", "h5", "f8", "i5"]) expect(html).toContain(`data-capture-square="${square}"`);
     for (const id of ["archer", "jester", "lancer", "rider", "scout", "sentinel", "spearman", "acrobat"]) {
       expect(html).toContain(`href="#/pieces/${id}"`);
     }
@@ -18,8 +23,10 @@ describe("special piece catalogue", () => {
     expect(html).toContain("Sentinel");
     expect(html).toContain("Leaps exactly two squares in any straight or diagonal direction");
     expect(html).toContain("TRY A MOVE");
-    expect(html).toContain("otherwise empty board");
-    expect((html.match(/is-example-target/g) ?? [])).toHaveLength(8);
+    expect(html).toContain("dots show quiet moves and the ring shows a capture");
+    expect(html).toContain("data-capture-square=\"h5\"");
+    expect(html).toContain("is-example-target");
+    expect(html).toContain("is-example-capture");
     expect(html).not.toContain("Intended rule");
     expect(html).toContain("playable in the browser against a local computer opponent");
   });

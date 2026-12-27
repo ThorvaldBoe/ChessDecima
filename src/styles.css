@@ -93,6 +93,11 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .example-square .piece-mark { width: 82%; height: 82%; z-index: 1; }
 .example-square.is-example-source { box-shadow: inset 0 0 0 2px #d5a64b; }
 .example-square.is-example-target i { width: 26%; aspect-ratio: 1; border-radius: 50%; background: #284f3d99; }
+.example-square.is-example-capture > svg { width: 78%; height: 78%; position: relative; z-index: 1; }
+.example-square.is-example-capture > i { position: absolute; inset: 7%; border: 2px solid #a24e32; border-radius: 50%; }
+.move-guide-key { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; color: #59665f; font-size: 12px; }
+.move-key-dot { width: 10px; height: 10px; border-radius: 50%; background: #284f3d99; }
+.move-key-ring { width: 16px; height: 16px; margin-left: 7px; border: 2px solid #a24e32; border-radius: 50%; }
 .landing-specials { padding: 58px 0 70px; border-top: 1px solid #d9ded7; }
 .specials-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .text-link { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #53645a; font-size: 13px; font-weight: 600; text-decoration: none; }
@@ -133,8 +138,11 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .catalogue-page h1, .piece-detail h1 { margin-bottom: 14px; }
 .catalogue-lead { max-width: 680px; color: #59665f; font-size: 15px; line-height: 1.65; }
 .catalogue-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 28px 0; }
-.catalogue-card { min-height: 122px; display: grid; grid-template-columns: 52px minmax(0, 1fr) 18px; gap: 13px; align-items: center; padding: 16px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; }
+.catalogue-card { min-height: 142px; display: grid; grid-template-columns: 104px minmax(0, 1fr) 18px; gap: 13px; align-items: center; padding: 13px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; }
 .catalogue-card:hover { border-color: #9eafa0; background: #fff; }
+.catalogue-card .move-example { display: block; width: 104px; margin: 0; padding: 0; border: 0; background: transparent; }
+.catalogue-card .example-board { width: 100%; }
+.catalogue-card-copy { min-width: 0; }
 .catalogue-card .piece-mark, .detail-hero .piece-mark { width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: #f7f5e9; }
 .catalogue-card strong { display: block; margin-bottom: 5px; font-size: 15px; }
 .catalogue-card small { display: block; color: #657169; font-size: 12px; line-height: 1.45; }
@@ -250,6 +258,8 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
   .catalogue-grid { grid-template-columns: 1fr; gap: 9px; margin: 20px 0; }
   .catalogue-card { min-height: 108px; padding: 13px; }
   .catalogue-card small { font-size: 11px; }
+  .catalogue-card { grid-template-columns: 92px minmax(0, 1fr) 16px; gap: 10px; }
+  .catalogue-card .move-example { width: 92px; }
   .move-example { grid-template-columns: 1fr; gap: 14px; padding: 15px; }
   .example-board { width: min(100%, 340px); margin: 0 auto; }
   .board-size-toggle { display: block; min-height: 40px; margin: 8px auto 0; padding: 0 14px; border: 1px solid #cbd7cc; border-radius: 3px; color: #355744; background: #f3f6f1; font-size: 12px; font-weight: 600; cursor: pointer; }
