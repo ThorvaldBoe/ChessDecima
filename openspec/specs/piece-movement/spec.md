@@ -1,8 +1,7 @@
 # piece-movement Specification
 
 ## Purpose
-Defines deterministic, pure pseudo-move candidates for the initial special catalogue and orthodox non-pawn pieces.
-
+TBD - created by archiving change catalogue-movement-experience. Update Purpose after archive.
 ## Requirements
 ### Requirement: Pure deterministic candidate generation
 The engine SHALL generate in-bounds pseudo-move candidates for supported non-pawn piece types from a 10 by 10 position, classify each as quiet or capture, reject friendly-occupied destinations and stop sliding rays at the first occupied square.

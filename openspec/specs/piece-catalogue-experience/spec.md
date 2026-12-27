@@ -1,8 +1,7 @@
 # piece-catalogue-experience Specification
 
 ## Purpose
-Defines original special-piece visuals and accessible catalogue information in the static setup preview.
-
+TBD - created by archiving change catalogue-movement-experience. Update Purpose after archive.
 ## Requirements
 ### Requirement: Complete special-piece catalogue
 The app SHALL provide an overview and a detail view for every current special catalogue entry, including its name, distinct visual identity and proposed movement description.

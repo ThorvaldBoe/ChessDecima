@@ -3,7 +3,7 @@
 ## Why
 The setup preview already selects two special types, but their rules exist only as prose and the pieces have letter tokens. This change makes the proposed initial seven-piece pool inspectable through deterministic movement candidates, original artwork and individual information views, while clearly retaining the read-only, not-yet-playable product boundary.
 
-## Scope
+## What Changes
 - Add pure, typed pseudo-move generation for the seven initial special types and orthodox non-pawn pieces. A candidate identifies quiet movement or capture; blockers, board edges and occupied destinations are respected.
 - Add original inline vector artwork and catalogue overview/detail views for all seven special pieces. Link the active pair and board tokens to the catalogue.
 - Keep the setup board read-only. Support narrow screens, touch, keyboard navigation and accessible names.
