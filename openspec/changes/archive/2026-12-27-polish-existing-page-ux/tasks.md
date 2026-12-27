@@ -1,7 +1,7 @@
 ## 1. Proposal and requirements
 
-- [ ] Specify landing, move-guide, catalogue-card, mobile setup and turn-history behavior.
-- [ ] Validate strictly and commit the OpenSpec proposal before implementation.
+- [x] Specify landing, move-guide, catalogue-card, mobile setup and turn-history behavior.
+- [x] Validate strictly and commit the OpenSpec proposal before implementation.
 
 ## 2. Implementation
 
@@ -16,5 +16,5 @@
 
 - [x] Validate OpenSpec after implementation.
 - [x] Run tests, typecheck and production build; review desktop/mobile breakpoint and reading order.
-- [ ] Commit implementation separately, push, open and merge the PR.
-- [ ] Archive the change on main and commit the archive.
+- [x] Commit implementation separately, push, open and merge the PR.
+- [x] Archive the change on main and commit the archive.
