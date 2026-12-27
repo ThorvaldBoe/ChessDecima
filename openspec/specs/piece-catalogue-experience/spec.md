@@ -58,30 +58,30 @@ The Jester SHALL use an original two-horn jester-cap silhouette with asymmetric 
 - **THEN** the Jester has two asymmetric horn points with bells and the Queen retains a symmetric three-orb crown.
 
 ### Requirement: Readable catalogue cards
-Catalogue cards SHALL make each piece name and its movement diagram the primary visual anchors. Movement text SHALL remain accurate and concise, and guide copy SHALL identify the source square plus exact quiet and capture destinations.
+Catalogue cards SHALL give the piece name and move diagram clear priority. The rule summary SHALL be concise and secondary. Quiet and capture destination coordinates SHALL appear as separate compact, consistently labelled groups. Cards in the same grid row SHALL have equal heights, and content SHALL wrap without clipping at narrow viewports.
 
-#### Scenario: Scan the catalogue
-- **GIVEN** the catalogue overview displays its compact cards
-- **WHEN** a visitor scans a card
-- **THEN** the piece name and move diagram are immediately prominent, while the movement description is concise and secondary.
+#### Scenario: Scan a catalogue row
+- **GIVEN** the catalogue overview displays a row of pieces
+- **WHEN** a visitor scans the cards
+- **THEN** the name and diagram are the strongest anchors, destination groups are easy to distinguish, and card bottoms align
 
-#### Scenario: Interpret a compact movement diagram
-- **GIVEN** a compact card displays legal quiet and capture markers
-- **WHEN** a visitor reads the card's guide copy
-- **THEN** the source and destination square coordinates are available with quiet moves distinguished from captures.
+#### Scenario: Read destinations on a phone
+- **GIVEN** a catalogue card is displayed in a narrow viewport
+- **WHEN** destination coordinates wrap
+- **THEN** quiet and capture labels remain attached to their own coordinates and no text is clipped
 
 ### Requirement: Coordinate-labelled move guides
-Every special-piece move-guide board SHALL show file and rank coordinates around the 10×10 grid. Legal quiet and capture markers SHALL appear centered within their destination squares, including edge and corner squares, and the guide's accessible description SHALL identify its source square and marker meanings.
+Every special-piece move-guide board SHALL show readable file and rank coordinates around the 10×10 grid. Legal quiet and capture markers SHALL appear centered within their destination squares, including edge and corner squares, and the guide's accessible description SHALL identify its source square and marker meanings. Full-size coordinates SHALL remain legible at narrow viewport widths, while compact card coordinates SHALL remain visible without distorting the board.
 
 #### Scenario: Identify a corner destination
 - **GIVEN** a special piece has a legal move to a board corner
 - **WHEN** the visitor reads its move guide
-- **THEN** the file and rank labels make the destination square clear and the marker is centered inside that square.
+- **THEN** file and rank labels make the destination square clear and the marker is centered inside that square
 
-#### Scenario: Read guide orientation and markers
-- **GIVEN** a visitor uses a move guide with a screen reader
-- **WHEN** the board is announced
-- **THEN** its description identifies the piece's source square and explains that dots are quiet moves and rings are captures.
+#### Scenario: Read coordinates at compact and full size
+- **GIVEN** a visitor sees a move guide on a detail page or catalogue card
+- **WHEN** the guide is rendered at a narrow viewport
+- **THEN** file and rank labels remain visible, readable and aligned to the board squares
 
 ### Requirement: Interactive special-piece move guides
 The full-size guide on a special-piece detail page SHALL let visitors try the featured piece using legal moves from the game engine. After each move, the guide SHALL show the resulting position and legal destinations for the featured piece. The visitor SHALL be able to reset the example to its documented starting position. The guide SHALL provide one concise tactical tip for every special piece.

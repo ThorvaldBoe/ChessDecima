@@ -78,20 +78,20 @@ The game screen SHALL label its primary action according to whether a game has s
 - **THEN** the board fits the available width without page-level horizontal overflow.
 
 ### Requirement: Clear setup order and turn guidance
-At narrow viewports, game setup controls SHALL appear before the board, with the board before secondary move-history and sharing controls. The game SHALL identify whose turn it is and give a concise next-action cue. Empty move history SHALL explain when moves will appear. Repetitive technical preset notes SHALL not compete with these actions.
+At narrow viewports, the game setup controls SHALL appear before the board. Side selection, difficulty and Start game SHALL be immediately visible together. Catalogue version and seed SHALL remain available in a compact, keyboard-operable disclosure. The interface SHALL present the turn status and next-action cue once, and SHALL give move history a clear visual hierarchy.
 
-#### Scenario: Start on a phone
+#### Scenario: Start a game on a phone
 - **GIVEN** a user opens the game at a narrow viewport
-- **WHEN** the game page is read or navigated from the top
-- **THEN** setup controls come first, followed by the board, then history and sharing controls.
+- **WHEN** they read the setup card from the top
+- **THEN** side choice, difficulty and Start game are grouped before the board, while catalogue and seed settings are available by expanding the setup-options disclosure
 
-#### Scenario: Understand the next action
-- **GIVEN** setup is not started or a game is in progress
-- **WHEN** the user reads game status
-- **THEN** the current turn is clear and a short cue tells the user what action to take when appropriate.
+#### Scenario: Read the current game state
+- **GIVEN** a user sees the setup card and board
+- **WHEN** turn guidance is displayed
+- **THEN** one clear status and next-action cue is present without repeating the same status beside the board title
 
-#### Scenario: Read history before moves
-- **GIVEN** a game has no recorded human/bot turns yet
-- **WHEN** the move-history panel is empty
-- **THEN** it explains that moves will appear there after play begins.
+#### Scenario: Find move history
+- **GIVEN** a user opens the game or records moves
+- **WHEN** they scan the secondary controls
+- **THEN** the move-history panel and ordered moves have stronger visual emphasis than the sharing panel
 
