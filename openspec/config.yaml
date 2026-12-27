@@ -1,0 +1,31 @@
+schema: spec-driven
+
+context: |
+  Chess Decima is a greenfield 10x10 chess variant. Each army retains all
+  orthodox back-rank pieces and receives the same two randomly selected
+  special types. Deterministic gameplay after setup; checkmate objective.
+  Browser-only single-player versus a locally running adjustable bot.
+  No human multiplayer, backend, accounts, remote inference or database service.
+  GitHub Pages static hosting, including repository subpath.
+  Proposed stack: strict TypeScript, React, Vite, Vitest, module Web Workers.
+  Pure data-driven engine shared across browser, bot and offline simulations.
+  See AGENTS.md and docs/GAME_RULES.md for confirmed directions versus proposals;
+  docs/PIECE_CATALOG.md, ARCHITECTURE.md and ROADMAP.md supply intended designs.
+  Main specs describe implemented behavior; changes remain drafts until implemented,
+  verified, merged and archived under the autonomous method in AGENTS.md.
+
+rules:
+  proposal:
+    - Distinguish confirmed product scope, proposed decisions, and non-goals.
+    - Identify impacted capabilities and observable outcomes.
+    - Record assumptions and choose reversible defaults autonomously when context does not settle a detail.
+  specs:
+    - Use measurable SHALL/MUST requirements and at least one concrete scenario per requirement.
+    - Cover relevant boundary conditions, legality, symmetry, deterministic behavior and negative cases.
+    - Do not assert a feature already works before implementation and verification.
+  design:
+    - Explain tradeoffs, rule/version compatibility, engine and UI boundaries, and alternatives.
+    - Address browser-only operation, worker lifecycle and GitHub Pages when relevant.
+  tasks:
+    - Use small reviewable checkboxes and include tests, typecheck, build and spec verification.
+    - Keep unfinished work explicitly unchecked; archive after merge and evidence-based verification.

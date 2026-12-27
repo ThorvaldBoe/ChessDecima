@@ -1,14 +1,14 @@
 ## 1. Proposal
 
-- [ ] 1.1 Create proposal, design, delta specs and tasks for the autonomous OpenSpec delivery method.
-- [ ] 1.2 Strictly validate the proposal with the installed OpenSpec CLI.
-- [ ] 1.3 Commit the proposal artifacts separately.
+- [x] 1.1 Create proposal, design, delta specs and tasks for the autonomous OpenSpec delivery method.
+- [x] 1.2 Strictly validate the proposal with the installed OpenSpec CLI.
+- [x] 1.3 Commit the proposal artifacts separately.
 
 ## 2. Statutory documentation
 
-- [ ] 2.1 Update AGENTS.md with the autonomous lifecycle and decision policy.
-- [ ] 2.2 Align README, OpenSpec context, roadmap and implementation plan with that lifecycle.
-- [ ] 2.3 Remove approval gates that conflict with the owner's authorization while preserving external-action boundaries.
+- [x] 2.1 Update AGENTS.md with the autonomous lifecycle and decision policy.
+- [x] 2.2 Align README, OpenSpec context, roadmap and implementation plan with that lifecycle.
+- [x] 2.3 Remove approval gates that conflict with the owner's authorization while preserving external-action boundaries.
 
 ## 3. Verification and delivery
 
