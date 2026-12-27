@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { CatalogueIndex, PieceDetail, PieceMark, resolveCatalogueRoute } from "./Catalogue";
 import { findSpecialPiece } from "./engine/catalogue";
+import { GameScreen } from "./GameScreen";
 import { BOARD_FILES, createSetup, squareName, type OrthodoxPieceType, type PiecePlacement, type PieceType, type Square } from "./engine/setup";
 import "./styles.css";
 
@@ -68,6 +69,7 @@ export function App() {
 
   if (route.kind === "catalogue") return <main className="page-shell"><header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/">SETUP PREVIEW</a></header><CatalogueIndex /></main>;
   if (route.kind === "piece" && route.id) return <main className="page-shell"><header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/pieces">ALL PIECES</a></header><PieceDetail id={route.id} /></main>;
+  if (typeof window !== "undefined" && window.location.hash === "#/play") return <GameScreen />;
 
   function showSeed(nextSeed: number) {
     setSeed(nextSeed);
@@ -102,7 +104,7 @@ export function App() {
         <p className="eyebrow">A new board. A different opening.</p>
         <h1 id="page-title">Every game begins differently.</h1>
         <p className="intro-copy">Ten files. Ten ranks. The familiar army, joined by the same two unfamiliar pieces on both sides.</p>
-        <p className="prototype-note">Setup preview · Games are not playable yet</p>
+        <p className="prototype-note">Setup preview · <a href="#/play">Play a game</a></p>
       </section>
 
       <div className="workspace">

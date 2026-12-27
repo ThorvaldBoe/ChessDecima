@@ -2,7 +2,7 @@
 
 ## Decisions
 
-Confirmed: static browser app, local bot with variable strength, no backend, deploy to GitHub Pages, OpenSpec changes. Selected: TypeScript + React + Vite; Node 24, strict TS, Vitest. Setup, pseudo-move and versioned legal-play modules are pure engine code. The browser remains a read-only setup preview until the board-interaction milestone. The owner has strong .NET experience; Blazor WASM was considered, but TS naturally supports workers and lightweight static hosting. Revisit if the owner prefers sharing a .NET engine.
+Confirmed: static browser app, local bot with variable strength, no backend, deploy to GitHub Pages, OpenSpec changes. Selected: TypeScript + React + Vite; Node 24, strict TS, Vitest. Setup, pseudo-move and versioned legal-play modules are pure engine code. The browser has a responsive 100-square game board and a deterministic baseline opponent in a module worker; adjustable search is the next bot change. The owner has strong .NET experience; Blazor WASM was considered, but TS naturally supports workers and lightweight static hosting. Revisit if the owner prefers sharing a .NET engine.
 
 ## Modules
 
@@ -26,9 +26,9 @@ Implemented engine responsibilities: deterministic setup creation, data-driven n
 
 Seeded setup: specify a fixed PRNG algorithm, input normalization, deterministic stable catalogue ordering, unbiased selection where practical, and known-answer test vectors. Store both active type IDs and positions plus version IDs even if seed available. A URL query (e.g. ?seed=48291&v=1) is configuration data, not a guarantee of repeated play. Validate untrusted inputs; don't silently remap old versions to new pieces.
 
-## Bot (later milestone)
+## Bot (current baseline and next milestone)
 
-Shared legal move engine; no ML, external LLM or server. Start random legal moves, then negamax/minimax with alpha-beta pruning; use iterative deepening, move ordering and evaluation with material, mobility, king safety, pawn structure and phase. Add transposition table only after correctness and profiling; include relevant rule state in keys and handle repetition/history-dependent outcomes. Optional quiescence/noisy move search later. Evaluate special pieces from definitions and versioned weights, not orthodox tables alone.
+The current worker uses the shared legal move engine and a deterministic seed/ply-derived legal-move selection. It does not call `Math.random` and cannot mutate game state. The next bot milestone adds adjustable strength/search. No ML, external LLM or server. Planned search: negamax/minimax with alpha-beta pruning; use iterative deepening, move ordering and evaluation with material, mobility, king safety, pawn structure and phase. Add a transposition table only after correctness and profiling; include relevant rule state in keys and handle repetition/history-dependent outcomes. Optional quiescence/noisy move search later. Evaluate special pieces from definitions and versioned weights, not orthodox tables alone.
 
 Proposed strength ladder (time caps are illustrative, not Elo):
 - Beginner: uniform random legal move.
@@ -40,11 +40,11 @@ Use device-adaptive bounded budgets, finite nodes/depth and a legal fallback. Ti
 
 Run all expensive search in a dedicated Web Worker. Version worker message inputs and include request ID, serialized state, settings and state revision; return best legal move and diagnostic stats (optional). Cancel obsolete searches on new game, undo, settings changes, terminal states or disposal. Because long synchronous workers cannot react to new messages until yielding, use termination/restart or cooperative iteration, not only a cancel message. Ignore stale responses and validate every returned move against current position. Respect deadline and always return best from last completed search, or legal fallback. Test worker failure/timeout, rapid resets, castling/promotion, no-legal-move position, bot playing white and orientation.
 
-## Browser experience (proposed MVP)
+## Browser experience (implemented board, proposed remaining MVP)
 
-- New game settings: chosen color, difficulty, random pair / optional seed; show two selected pieces and rules before moves.
+- Implemented: chosen color and seed, random pair, legal moves and guides, accessible 100-square controls, promotion dialog, move history, check/outcome, restart and turn-level undo. The baseline opponent replies in a module worker. Next: difficulty/search and a clearer in-game special-piece guide.
 - Original board visual style, responsive touch and keyboard; accessible square coordinates, legal destinations, selected square, last move, check indicator; side-to-move and terminal result. Different visual identities for special pieces of each color and an always-available movement/capture guide.
-- Click/tap source then destination (drag optional), promotion choice modal, move list, undo (proposed return to human's previous decision), restart. Account for undo during bot turn and human playing black; do not allow moves while pending promotion/bot search.
+- Click/tap source then destination (drag optional), promotion choice dialog, move list, undo to the human's previous decision, restart. Black opening move and bot-pending input lock are implemented. Games are not persisted yet.
 - LocalStorage only for versioned save/options/preferences; tolerate denied access/quota/corrupt or outdated save; no tracking by default. Store enough history or reconstruction data for repetition and undo; validate restored game. Share seed link, no account or server. Daily UTC challenge optional after MVP.
 - Keep rendering fast on smaller screens; no remote font/image dependency required; original SVG or other clearly licensed assets (actual file/art creation is a later decision).
 
