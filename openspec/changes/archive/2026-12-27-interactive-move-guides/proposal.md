@@ -3,7 +3,7 @@
 ## Why
 The catalogue's diagrams explain legal destinations but are static. Visitors cannot test how a special piece moves, and the pages do not offer practical guidance for using each piece.
 
-## Scope
+## What Changes
 - Turn the full-size special-piece move guide into a small playable example.
 - Let a visitor move the featured piece only to a destination accepted by the existing legal move engine, then show the updated legal destinations.
 - Preserve the example's capture target until it is captured and allow visitors to reset the example.

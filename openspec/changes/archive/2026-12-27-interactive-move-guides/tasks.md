@@ -11,5 +11,6 @@
 ## 3. Verification and delivery
 - [x] 3.1 Validate OpenSpec after implementation
 - [x] 3.2 Run tests, typecheck and production build
-- [ ] 3.3 Review and commit implementation, push branch, open and merge PR
-- [ ] 3.4 Archive the completed change on main and deploy GitHub Pages
+- [x] 3.3 Review and commit implementation, push branch, open and merge PR
+- [x] 3.4 Archive the completed change on main
+- [x] 3.5 Verify the GitHub Pages deployment
