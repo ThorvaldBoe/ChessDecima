@@ -3,7 +3,7 @@
 ## Why
 The current Jester illustration uses a three-pointed, beaded crown silhouette that reads too much like the Queen on the board. The special piece needs an unmistakable visual identity at the small sizes used in board squares.
 
-## Scope
+## What Changes
 Replace the Jester's crown-like top with an original two-horn jester cap, using asymmetric curled points and terminal bells. Keep the shared sculpted base, color treatment, catalogue label, movement rule and all other piece artwork unchanged.
 
 ## Acceptance
