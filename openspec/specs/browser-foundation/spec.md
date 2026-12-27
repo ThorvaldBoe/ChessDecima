@@ -26,6 +26,11 @@ The app SHALL provide a scrollable product landing page with a prominent Play no
 - **WHEN** the preview updates
 - **THEN** its armies and linked play URL use the new reproducible setup; invalid input displays an error without changing the current preview.
 
+#### Scenario: Headline spacing on narrow viewports
+- **GIVEN** the landing hero is displayed below the desktop line-break breakpoint
+- **WHEN** CSS hides the line break between the two headline phrases
+- **THEN** a normal visible word space separates `chess.` and `A`.
+
 ### Requirement: Static subpath deployment compatibility
 The application SHALL build into static files with no required backend, accounts, external runtime APIs or secrets and SHALL load under a GitHub Pages-style repository path.
 

@@ -15,6 +15,7 @@ One change at a time. Each item below is a candidate change, not a promise or an
 | simulation-lab | Complete (PR #10): local Node self-play, paired seed/color metrics and configurable catalogue/ruleset variants. No UI/backend required. |
 | refresh-landing-piece-art | Complete (PR #11): scrollable landing page, square board, original 2D piece illustrations and concise four-level difficulty selector. |
 | distinguish-jester-art | Complete (PR #12): asymmetric two-horn Jester cap with bells, visually distinct from the Queen's crown. |
+| mobile-headline-spacing | Complete (PR #13): preserve the space between the landing headline phrases when the desktop line break collapses on mobile. |
 
 ## Playable MVP definition
 
