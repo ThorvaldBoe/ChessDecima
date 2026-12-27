@@ -5,7 +5,7 @@
 - Original 10 × 10 chess variant; preserve regular chess pieces and play, add two shared randomly selected special pieces per side; deterministic play after setup.
 - Browser-only, human versus local bot; no backend or human-human modes for the MVP. GitHub Pages is the deployment target.
 - Preserve the distinction between confirmed product constraints, proposed prototype defaults and possible future features in docs/GAME_RULES.md. Resolve open product and technical choices autonomously from project context, prefer reversible defaults, and record the chosen assumption in the relevant OpenSpec design and docs. Do not represent a proposal as an existing implemented rule.
-- Proposed stack: TypeScript, React, Vite, Vitest, Web Workers, Node 24 LTS. Prefer this unless the owner chooses differently. Use original or properly licensed assets; identify asset licenses. Do not choose a repository license without the owner.
+- Proposed stack: TypeScript, React, Vite, Vitest, Web Workers, Node 24 LTS. Prefer this unless the owner chooses differently. The repository uses the MIT License; use original or properly licensed assets and identify third-party asset licenses.
 
 ## OpenSpec workflow
 

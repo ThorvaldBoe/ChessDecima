@@ -11,8 +11,10 @@ Chess Decima is an original chess variant on a 10 × 10 board. Each side has the
 - No backend, accounts, human multiplayer, online ranking, database service or external AI service.
 - An extensible, pure game engine shared by UI, bot and later offline simulations.
 - OpenSpec is the required process for proposing, implementing, verifying, merging and archiving changes. The agent is authorized to commit, push, open and merge pull requests without routine owner checkpoints.
+- Licensed under the MIT License.
+- GitHub Pages project site: [thorvaldboe.github.io/ChessDecima](https://thorvaldboe.github.io/ChessDecima/).
 
-This ZIP is a **planning starter**, not an implemented game. The working name is not a cleared trademark or reserved domain. License and branding are owner decisions.
+The handoff is a **planning starter**, not an implemented game. The working name is not a cleared trademark or reserved domain; branding can be revisited separately.
 
 ## Start in Codex
 

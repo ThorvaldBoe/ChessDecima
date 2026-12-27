@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Chess Decima is an original 10×10 chess variant in development. Every game begins differently."
+    />
+    <meta name="theme-color" content="#101a17" />
+    <title>Chess Decima — Every game begins differently</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #101a17;
+        color: #f5f3ea;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 50% 42%, rgb(61 95 75 / 25%), transparent 48%),
+          #101a17;
+      }
+
+      main {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 48px 24px;
+      }
+
+      .card {
+        width: min(100%, 720px);
+        padding: clamp(28px, 7vw, 64px);
+        border: 1px solid #35463b;
+        border-radius: 20px;
+        background: linear-gradient(145deg, rgb(31 47 39 / 92%), rgb(20 31 27 / 96%));
+        box-shadow: 0 28px 80px rgb(0 0 0 / 28%);
+      }
+
+      .mark {
+        display: grid;
+        width: 48px;
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid #9da978;
+        border-radius: 12px;
+        color: #d4d8b9;
+        font-size: 26px;
+      }
+
+      .eyebrow {
+        margin: 40px 0 12px;
+        color: #c5cb9c;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 600px;
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(42px, 8vw, 76px);
+        font-weight: 500;
+        letter-spacing: -.045em;
+        line-height: .98;
+      }
+
+      .intro {
+        max-width: 530px;
+        margin: 24px 0 0;
+        color: #d0d6cd;
+        font-size: clamp(16px, 2.5vw, 19px);
+        line-height: 1.65;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 32px;
+        padding: 9px 13px;
+        border: 1px solid #52634c;
+        border-radius: 999px;
+        color: #e0e6cb;
+        font-size: 13px;
+      }
+
+      .status::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #b6c987;
+        content: "";
+      }
+
+      .footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 24px;
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px solid #35463b;
+      }
+
+      a {
+        color: #e1dfa9;
+        text-underline-offset: 4px;
+      }
+
+      a:hover { color: #fff4ae; }
+
+      .note {
+        margin: 0;
+        color: #aebbb1;
+        font-size: 13px;
+      }
+
+      @media (max-width: 480px) {
+        main { padding: 20px 14px; }
+        .card { border-radius: 16px; }
+        .eyebrow { margin-top: 32px; }
+        .footer { margin-top: 36px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card" aria-labelledby="headline">
+        <div class="mark" aria-hidden="true">♞</div>
+        <p class="eyebrow">An expanded chess variant</p>
+        <h1 id="headline">Every game begins differently.</h1>
+        <p class="intro">
+          Chess Decima brings chess to a 10×10 board, with a shared pair of
+          unfamiliar pieces changing the shape of every opening. The project
+          is in development.
+        </p>
+        <p class="status">Building the first playable version</p>
+        <div class="footer">
+          <a href="https://github.com/ThorvaldBoe/ChessDecima">Follow development on GitHub</a>
+          <p class="note">Designed for the browser. Built for a fresh game every time.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
