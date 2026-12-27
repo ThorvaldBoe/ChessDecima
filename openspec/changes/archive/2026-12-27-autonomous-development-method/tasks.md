@@ -12,7 +12,7 @@
 
 ## 3. Verification and delivery
 
-- [ ] 3.1 Strictly validate the OpenSpec change and self-review scope and consistency.
-- [ ] 3.2 Commit implementation documentation separately, push branch and open pull request.
-- [ ] 3.3 Merge the pull request and archive the change in a post-merge commit.
-- [ ] 3.4 Report PR, commits, checks and any limits.
+- [x] 3.1 Strictly validate the OpenSpec change and self-review scope and consistency.
+- [x] 3.2 Commit implementation documentation separately, push branch and open pull request.
+- [x] 3.3 Merge the pull request and archive the change in a post-merge commit.
+- [x] 3.4 Report PR, commits, checks and any limits.
