@@ -22,15 +22,16 @@ The browser SHALL save the active game and settings in a versioned local format 
 - **THEN** live play continues and the UI reports that recovery could not be saved.
 
 ### Requirement: Share deterministic setup seed
-The browser SHALL create and accept a share URL containing the supported uint32 setup seed, and opening it SHALL show the corresponding reproducible setup under the current app path.
+The browser SHALL create and accept a share URL containing a supported uint32 setup seed and catalogue version, and opening it SHALL show the same reproducible setup under the current app path. Legacy links without a catalogue parameter SHALL use catalogue v1.
 
-#### Scenario: Open a valid seed link
-- **GIVEN** a URL has a valid supported setup seed
+#### Scenario: Open versioned and legacy links
+- **GIVEN** a valid seed link with catalogue v1 or v2
 - **WHEN** the play route opens
-- **THEN** the game screen uses the same setup and gives the shared seed precedence over a locally saved game.
-
-#### Scenario: Invalid seed link
-- **GIVEN** the URL seed is malformed or outside the supported uint32 range
+- **THEN** that version produces the same setup and takes precedence over a locally saved game.
+- **GIVEN** a valid seed link without catalogue version
 - **WHEN** the play route opens
-- **THEN** no invalid setup is created and the default setup is shown with an accessible status.
+- **THEN** the historical catalogue v1 setup is shown.
+- **GIVEN** an unknown catalogue version
+- **WHEN** the play route opens
+- **THEN** no unsupported setup is created and an accessible status is shown.
 

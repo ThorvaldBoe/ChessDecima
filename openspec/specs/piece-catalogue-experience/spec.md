@@ -4,17 +4,17 @@
 Defines original special-piece visuals and accessible static catalogue information.
 ## Requirements
 ### Requirement: Complete special-piece catalogue
-The app SHALL provide an overview and a detail view for every current special catalogue entry, including its name, distinct visual identity and movement description; each detail view SHALL accurately say the pure engine supports legal move filtering while browser gameplay remains unimplemented.
+The app SHALL provide an overview and detail view for every entry in the current catalogue, including its name, distinct original visual identity and accurate movement description. V1 entries SHALL remain accessible, and Acrobat SHALL appear in v2. Details SHALL explain that browser games are playable and the engine filters legal moves.
 
-#### Scenario: Browse all pieces
+#### Scenario: Browse current catalogue
 - **GIVEN** the user opens the catalogue overview
 - **WHEN** the page renders
-- **THEN** all seven stable catalogue entries have a visible name, distinct original mark and link to a detail view.
+- **THEN** all eight v2 entries have a visible name, distinct original mark and link to a detail view.
 
-#### Scenario: Read an individual rule
-- **GIVEN** the user opens a detail view for a catalogue entry
+#### Scenario: Read Acrobat movement
+- **GIVEN** the user opens Acrobat's detail view
 - **WHEN** its information is displayed
-- **THEN** the movement description matches catalogue v1, identifies legal move filtering in the engine, and says the browser is not yet playable.
+- **THEN** the description says it leaps exactly three squares along any orthogonal or diagonal ray and may capture only at the destination, and identifies legal engine filtering and playable browser games.
 
 ### Requirement: Accessible responsive navigation and artwork
 Catalogue links and piece marks SHALL remain identifiable and operable with keyboard, touch and narrow viewports, and special-piece identity SHALL not depend on color alone.
@@ -36,3 +36,4 @@ The catalogue SHALL use static-compatible navigation that works at the root and 
 - **GIVEN** the built app is served under `/ChessDecima/`
 - **WHEN** a user opens or reloads a catalogue hash route
 - **THEN** the app bundle loads and resolves the matching detail view.
+

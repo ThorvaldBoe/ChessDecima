@@ -14,21 +14,20 @@ The setup engine SHALL produce a 10 by 10 board with 20 pieces of each color, in
 - **AND** each army has the same type on each corresponding starting file and white is designated first to move.
 
 ### Requirement: Versioned deterministic random setup
-The engine SHALL select two different eligible special types without replacement using a documented seeded algorithm and stable catalogue order, and SHALL store the seed, setup/catalogue/algorithm versions, active types and positions in a serializable setup descriptor.
+The engine SHALL select two different eligible special types without replacement using a documented seeded algorithm and a stable catalogue order. It SHALL support catalogue v1 and v2 setup descriptors; v1 SHALL retain its exact original seven-entry selection results, and new default setups SHALL use v2. The descriptor SHALL store seed, setup/catalogue/algorithm versions, active types and positions.
 
-#### Scenario: Identical seed and versions
-- **GIVEN** an eligible, versioned catalogue containing at least two unique types
-- **WHEN** setup is created repeatedly with the same normalized seed and configuration
-- **THEN** both selected types and their ordered positions are identical, regardless of caller or UI state.
+#### Scenario: Preserve v1 and generate v2
+- **GIVEN** the same seed is requested with catalogue v1 or v2
+- **WHEN** setups are generated repeatedly
+- **THEN** each version reproduces its own stable ordered pair, v1 matches its historical known-answer vectors, and v2 may select Acrobat.
 
-#### Scenario: Selection validity
-- **WHEN** setup is generated for a range of valid test seeds
-- **THEN** neither selected type is duplicated or outside the eligible catalogue
-- **AND** known-answer test vectors are stable, with more than one pair demonstrated across the test range.
-
-#### Scenario: Reject invalid setup
-- **WHEN** a seed is outside the documented domain or a catalogue has duplicate IDs or fewer than two eligible types, or an unsupported version is requested
-- **THEN** the engine returns an explicit validation error and does not silently create a substitute configuration.
+#### Scenario: Restore by stored catalogue version
+- **GIVEN** a valid serialized v1 or v2 setup descriptor
+- **WHEN** it is parsed and restored
+- **THEN** the matching versioned catalogue and seed reproduce the complete setup.
+- **GIVEN** an unsupported catalogue version or a special type unavailable in the stated version
+- **WHEN** setup is parsed or game creation is attempted
+- **THEN** an explicit validation error is returned.
 
 ### Requirement: Pure setup engine and accurate metadata
 The setup logic SHALL be callable outside the browser without imports from React, DOM, storage or networking, and catalogue entries SHALL have unique stable IDs, visible names and movement/capture descriptions.
@@ -37,3 +36,4 @@ The setup logic SHALL be callable outside the browser without imports from React
 - **WHEN** unit tests import the engine in a non-browser environment
 - **THEN** setup generation succeeds with fixed input and does not modify the supplied catalogue
 - **AND** the descriptor can be serialized and restored with matching seed, version, selected types, positions and board contents.
+
