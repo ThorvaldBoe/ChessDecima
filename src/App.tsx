@@ -98,7 +98,7 @@ export function App() {
       <section className="landing-hero" aria-labelledby="page-title">
         <div className="hero-copy">
           <p className="eyebrow">A chess variant for the curious</p>
-          <h1 id="page-title">Classic chess.<br />A bigger board.</h1>
+          <h1 id="page-title">Classic chess.<br />{" "}A bigger board.</h1>
           <p className="hero-lede">Ten files, ten ranks, and two new pieces shared by both sides. The goal is still checkmate. The opening is never quite the same.</p>
           <a className="hero-cta" href={playHref}>Play now <span aria-hidden="true">→</span></a>
           <p className="hero-note">Play against a local computer opponent. No account needed.</p>

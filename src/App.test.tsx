@@ -9,6 +9,7 @@ describe("Chess Decima landing page", () => {
     expect((html.match(/class="preview-square/g) ?? [])).toHaveLength(100);
     expect(html).toContain("aria-rowcount=\"10\"");
     expect(html).toContain("Classic chess.");
+    expect(html).toContain("<br/> A bigger board.");
     expect(html.match(/Play now/g)?.length).toBeGreaterThanOrEqual(3);
     expect(html).toContain("href=\"#/play?seed=42&amp;catalogue=catalogue-v2\"");
   });
