@@ -1,6 +1,6 @@
 # Game rules and decisions
 
-Status: setup, pseudo-move/catalogue and pure legal-play engine milestones implemented, 27 December 2026. The browser remains read-only. **Confirmed** means user direction; **implemented** means covered by an archived OpenSpec contract; **configurable v0** means implemented engine defaults that remain open to playtesting; **later** means optional.
+Status: setup, catalogue, legal-play engine and interactive browser board milestones implemented, 27 December 2026. The browser supports human-versus-local-baseline-opponent games; bot strength and persistence remain later milestones. **Confirmed** means user direction; **implemented** means covered by an archived OpenSpec contract; **configurable v0** means implemented engine defaults that remain open to playtesting; **later** means optional.
 
 ## Confirmed product concept
 
@@ -16,9 +16,10 @@ Status: setup, pseudo-move/catalogue and pure legal-play engine milestones imple
 - Ten files and ranks, conventional back-rank pieces, ten pawns per side, fixed special slots d/g and White to move.
 - Both sides have the same ordered pair of distinct special types. Catalogue v1 selection order is Archer, Jester, Lancer, Rider, Scout, Sentinel, Spearman.
 - A uint32 seed and `xorshift32-rejection-v1` algorithm version reproduce the same setup. The setup descriptor stores the seed, setup/catalogue/algorithm versions, active pair and all placements.
-- The browser provides a read-only preview, seed controls and catalogue pages. The pure engine separates pseudo-move candidates from legal move filtering; it implements pawn rules, capture-based attacks, king safety, check/checkmate/stalemate, special moves, history, undo and automatic draw outcomes. The browser has no interactive game controls yet.
+- The browser provides a read-only setup preview, playable human-versus-local-opponent games, seed controls and catalogue pages. Board input is accepted only from engine legal moves; the UI shows destinations, supports either color, promotion, outcome, history, restart and undo of a human decision. A deterministic worker opponent is included as a baseline. Games are in memory only, with no strength settings yet.
+- The pure engine separates pseudo-move candidates from legal move filtering; it implements pawn rules, capture-based attacks, king safety, check/checkmate/stalemate, special moves, history, undo and automatic draw outcomes.
 - Sentinel v1 follows the catalogue table and leaps exactly two squares in any of eight directions. This resolves the conflicting earlier color-bound sentence in favor of the explicit movement table.
-- A pure `decima-v0` game engine now generates legal moves, applies immutable transitions, detects check/checkmate/stalemate, supports undoable position history and adjudicates automatic draws. The React app remains a read-only setup preview until the interactive-board milestone.
+- A pure `decima-v0` game engine generates legal moves, applies immutable transitions, detects check/checkmate/stalemate, supports undoable position history and adjudicates automatic draws. The browser game uses this engine as its only move authority.
 - Configurable `decima-v0` defaults are first pawn advances of 1/2/3 squares, crossed-square extended en passant, long castling from f to c/i, promotion to Q/R/B/N or either active special, automatic threefold repetition, 100 halfmoves and bare-kings dead-position detection. These are implemented defaults, not immutable owner-confirmed product constraints.
 - See the archived OpenSpec change `2026-12-27-bootstrap-decima` for exact behavior and test vectors.
 
