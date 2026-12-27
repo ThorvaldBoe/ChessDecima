@@ -12,7 +12,7 @@ One change at a time. Each item below is a candidate change, not a promise or an
 | share-and-save | Complete (PR #8): versioned single-slot local recovery with legal replay validation and a `#/play?seed=` URL. Shared links reproduce setup only; daily challenges remain a separate future proposal. |
 | deploy-pages | Complete: Pages publishes the production Vite build on main. Verify the worker and app under the project subpath in each relevant feature. |
 | expand-catalogue | Complete (PR #9): versioned catalogue v2 adds Acrobat with setup, movement, promotion, UI, save and share compatibility. |
-| simulation-lab | Planned: Node self-play, seed/color-paired metrics and experimental variant comparison. No UI/backend required. |
+| simulation-lab | In progress: local Node self-play, paired seed/color metrics and configurable catalogue/ruleset variants. No UI/backend required. |
 
 ## Playable MVP definition
 

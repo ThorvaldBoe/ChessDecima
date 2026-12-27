@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-27
+goal: Measure Chess Decima bot and ruleset behavior with Node self-play using
+  paired seeds and color swaps.
