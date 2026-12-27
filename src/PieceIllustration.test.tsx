@@ -32,4 +32,26 @@ describe("original 2D piece illustrations", () => {
     expect((queen.match(/class="piece-art-shape" cx=/g) ?? [])).toHaveLength(3);
     expect(jester).not.toBe(queen);
   });
+
+  it("uses classic pawn, rook and horse-head knight silhouettes", () => {
+    const pawn = renderToStaticMarkup(createElement(PieceIllustration, { type: "pawn", color: "white" }));
+    const rook = renderToStaticMarkup(createElement(PieceIllustration, { type: "rook", color: "white" }));
+    const knight = renderToStaticMarkup(createElement(PieceIllustration, { type: "knight", color: "white" }));
+    expect(pawn).toContain('cx="32" cy="16" r="6.5"');
+    expect(pawn).toContain("M28 24h8l2 4v5l7 14");
+    expect(rook).toContain("M15 11h10v8h5v-8h7v8h5v-8h10v16");
+    expect(knight).toContain("M17 52c2-8 7-12 14-16l2-9-7-7");
+    expect(knight).toContain('class="piece-art-eye" cx="49" cy="23"');
+  });
+
+  it("keeps every special in the same base, palette and outline system", () => {
+    const marks = PIECES.filter((type) => type !== "pawn" && type !== "rook" && type !== "knight" && type !== "bishop" && type !== "queen" && type !== "king")
+      .map((type) => renderToStaticMarkup(createElement(PieceIllustration, { type, color: "black" })));
+    for (const mark of marks) {
+      expect(mark).toContain("piece-illustration--black");
+      expect(mark).toContain('class="piece-art-shape piece-art-base" d="M12 64h40l-3-6H15zM18 56h28l-3-6H21z"');
+      expect(mark).toContain("piece-art-detail");
+    }
+    expect(new Set(marks).size).toBe(8);
+  });
 });
