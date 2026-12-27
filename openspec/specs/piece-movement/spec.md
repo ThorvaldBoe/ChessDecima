@@ -1,7 +1,7 @@
 # piece-movement Specification
 
 ## Purpose
-TBD - created by archiving change catalogue-movement-experience. Update Purpose after archive.
+Defines deterministic pseudo-move candidates for orthodox non-pawn and initial special pieces.
 ## Requirements
 ### Requirement: Pure deterministic candidate generation
 The engine SHALL generate in-bounds pseudo-move candidates for supported non-pawn piece types from a 10 by 10 position, classify each as quiet or capture, reject friendly-occupied destinations and stop sliding rays at the first occupied square.
@@ -46,9 +46,14 @@ The engine SHALL generate standard rook, bishop, queen, knight and king pseudo-m
 - **THEN** its destinations match rook, bishop, queen, knight or one-square king movement within board bounds.
 
 ### Requirement: Pseudo-moves do not claim legal play
-The app and engine documentation SHALL identify these candidates as pseudo-moves and SHALL NOT present them as king-safe legal moves or an implemented playable game.
+The engine SHALL keep deterministic pseudo-move generation separate from legal-move filtering, and the browser SHALL identify itself as not yet playable until an interactive board is implemented.
 
-#### Scenario: King safety remains unavailable
-- **GIVEN** a candidate that would expose its own king
-- **WHEN** pseudo-moves are generated
-- **THEN** the candidate may be present and UI copy identifies full legality and gameplay as unimplemented.
+#### Scenario: Candidate versus legal move
+- **GIVEN** a pseudo-move that exposes its own king
+- **WHEN** the legal-play engine filters candidates
+- **THEN** the candidate remains available from the pseudo-move API but is absent from the legal move API.
+
+#### Scenario: Engine implementation does not imply playable browser
+- **GIVEN** the legal-play engine supports complete state transitions and outcomes
+- **WHEN** a user opens the browser app
+- **THEN** the board remains a read-only setup preview and says games are not playable in the browser yet.

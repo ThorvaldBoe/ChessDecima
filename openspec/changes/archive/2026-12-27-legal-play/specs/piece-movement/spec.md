@@ -1,7 +1,7 @@
 # piece-movement Specification
 
 ## MODIFIED Requirements
-### Requirement: Pseudo-moves remain distinct from legal moves
+### Requirement: Pseudo-moves do not claim legal play
 The engine SHALL keep deterministic pseudo-move generation separate from legal-move filtering, and the browser SHALL identify itself as not yet playable until an interactive board is implemented.
 
 #### Scenario: Candidate versus legal move
