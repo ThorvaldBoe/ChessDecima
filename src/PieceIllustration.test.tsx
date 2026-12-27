@@ -19,8 +19,13 @@ describe("original 2D piece illustrations", () => {
   });
 
   it("uses contrasting light and dark piece palettes", () => {
-    expect(renderToStaticMarkup(createElement(PieceIllustration, { type: "king", color: "white" }))).toContain("piece-illustration piece-illustration--white white-piece");
-    expect(renderToStaticMarkup(createElement(PieceIllustration, { type: "king", color: "black" }))).toContain("piece-illustration piece-illustration--black black-piece");
+    const white = renderToStaticMarkup(createElement(PieceIllustration, { type: "king", color: "white" }));
+    const black = renderToStaticMarkup(createElement(PieceIllustration, { type: "king", color: "black" }));
+    expect(white).toContain("piece-illustration piece-illustration--white white-piece");
+    expect(white).toContain('style="--piece-fill:#f5f0de;--piece-edge:#293c31;--piece-detail:#53685a;--piece-eye:#293c31"');
+    expect(black).toContain("piece-illustration piece-illustration--black black-piece");
+    expect(black).toContain('style="--piece-fill:#26392e;--piece-edge:#f3efdc;--piece-detail:#ddcfaa;--piece-eye:#f3efdc"');
+    expect(black).not.toContain("--piece-fill:#f5f0de");
   });
 
   it("distinguishes the Jester's two-bell fool's cap from the Queen's crown", () => {
