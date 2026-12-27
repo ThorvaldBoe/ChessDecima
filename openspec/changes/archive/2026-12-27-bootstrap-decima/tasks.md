@@ -15,11 +15,11 @@
 
 - [x] 3.1 Render responsive, coordinate-labeled board preview with distinguishable pieces, no move interaction, accurate status and special-piece guide.
 - [x] 3.2 Implement valid seed entry/new seed generation and invalid-input feedback using engine API.
-- [ ] 3.3 Verify keyboard controls, narrow viewport readability and agreement between board and guide.
+- [x] 3.3 Verify keyboard controls, narrow viewport readability and agreement between board and guide.
 
 ## 4. Verification
 
 - [x] 4.1 Configure static output and verify the production index references app assets under /ChessDecima/.
-- [ ] 4.2 Run tests, typecheck, build and production browser smoke; document commands and results.
-- [ ] 4.3 Validate OpenSpec again and reconcile implementation with scenarios; present verification, rule decisions and remaining gaps.
-- [ ] 4.4 Self-review the diff, open and merge the pull request after required checks pass, then archive the completed change on main.
+- [x] 4.2 Run tests, typecheck, build and production browser smoke; document commands and results.
+- [x] 4.3 Validate OpenSpec again and reconcile implementation with scenarios; present verification, rule decisions and remaining gaps.
+- [x] 4.4 Self-review the diff, open and merge the pull request after required checks pass, then archive the completed change on main.

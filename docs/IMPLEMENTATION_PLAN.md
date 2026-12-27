@@ -1,6 +1,6 @@
 # Implementation plan
 
-Status: bootstrap implementation in progress (27 December 2026). The setup contract is implemented by the current change; gameplay rules remain unimplemented.
+Status: first setup-preview milestone complete (27 December 2026). Gameplay rules remain unimplemented.
 
 ## Guiding constraints
 
@@ -17,7 +17,7 @@ Status: bootstrap implementation in progress (27 December 2026). The setup contr
 4. Amend and validate the proposal, design, specs and tasks, then commit the proposal stage. Continue into implementation without waiting for routine owner approval.
 5. Establish the MIT license and verify the Pages holding page at `https://thorvaldboe.github.io/ChessDecima/`. Completed in the license-pages-foundation change.
 
-## Stage 1 — `bootstrap-decima` (in progress)
+## Stage 1 — `bootstrap-decima` (complete)
 
 Deliver a static React + strict TypeScript + Vite app, Vitest setup, pure deterministic setup engine, versioned descriptor and read-only 10×10 preview. Keep the scope to setup and metadata; no move legality, interactive play, bot or persistence. The Pages workflow publishes the merged app from `main`.
 
