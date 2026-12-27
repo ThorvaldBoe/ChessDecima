@@ -1,6 +1,6 @@
 # Game rules and decisions
 
-Status: setup, catalogue, legal-play engine, interactive board and three local bot presets implemented, 27 December 2026. Bot evaluation is provisional and is not Elo-calibrated. Save/share remains a later milestone. **Confirmed** means user direction; **implemented** means covered by an archived OpenSpec contract; **configurable v0** means implemented engine defaults that remain open to playtesting; **later** means optional.
+Status: setup, catalogue, legal-play engine, interactive board, three local bot presets and versioned local save/share implemented, 27 December 2026. Bot evaluation is provisional and is not Elo-calibrated. **Confirmed** means user direction; **implemented** means covered by an archived OpenSpec contract; **configurable v0** means implemented engine defaults that remain open to playtesting; **later** means optional.
 
 ## Confirmed product concept
 
@@ -16,7 +16,7 @@ Status: setup, catalogue, legal-play engine, interactive board and three local b
 - Ten files and ranks, conventional back-rank pieces, ten pawns per side, fixed special slots d/g and White to move.
 - Both sides have the same ordered pair of distinct special types. Catalogue v1 selection order is Archer, Jester, Lancer, Rider, Scout, Sentinel, Spearman.
 - A uint32 seed and `xorshift32-rejection-v1` algorithm version reproduce the same setup. The setup descriptor stores the seed, setup/catalogue/algorithm versions, active pair and all placements.
-- The browser provides a read-only setup preview, playable human-versus-local-opponent games, seed controls and catalogue pages. Board input is accepted only from engine legal moves; the UI shows destinations, supports either color, promotion, outcome, history, restart and undo of a human decision. Beginner, Casual and Challenging worker presets use deterministic engine legal moves with bounded search. Search values and labels are provisional; no Elo claim is made. Games remain in memory only.
+- The browser provides a read-only setup preview, playable human-versus-local-opponent games, seed controls and catalogue pages. Board input is accepted only from engine legal moves; the UI shows destinations, supports either color, promotion, outcome, history, restart and undo of a human decision. Beginner, Casual and Challenging worker presets use deterministic engine legal moves with bounded search. Search values and labels are provisional; no Elo claim is made. The active game is versioned, saved locally and replay-validated when restored; seed links share setup only.
 - The pure engine separates pseudo-move candidates from legal move filtering; it implements pawn rules, capture-based attacks, king safety, check/checkmate/stalemate, special moves, history, undo and automatic draw outcomes.
 - Sentinel v1 follows the catalogue table and leaps exactly two squares in any of eight directions. This resolves the conflicting earlier color-bound sentence in favor of the explicit movement table.
 - A pure `decima-v0` game engine generates legal moves, applies immutable transitions, detects check/checkmate/stalemate, supports undoable position history and adjudicates automatic draws. The browser game uses this engine as its only move authority.

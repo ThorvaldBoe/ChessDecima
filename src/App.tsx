@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { CatalogueIndex, PieceDetail, PieceMark, resolveCatalogueRoute } from "./Catalogue";
 import { findSpecialPiece } from "./engine/catalogue";
 import { GameScreen } from "./GameScreen";
+import { parseSharedSeed } from "./game-links";
 import { BOARD_FILES, createSetup, squareName, type OrthodoxPieceType, type PiecePlacement, type PieceType, type Square } from "./engine/setup";
 import "./styles.css";
 
@@ -69,7 +70,10 @@ export function App() {
 
   if (route.kind === "catalogue") return <main className="page-shell"><header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/">SETUP PREVIEW</a></header><CatalogueIndex /></main>;
   if (route.kind === "piece" && route.id) return <main className="page-shell"><header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/pieces">ALL PIECES</a></header><PieceDetail id={route.id} /></main>;
-  if (typeof window !== "undefined" && window.location.hash === "#/play") return <GameScreen />;
+  if (typeof window !== "undefined" && (window.location.hash === "#/play" || window.location.hash.startsWith("#/play?"))) {
+    const sharedSeed = parseSharedSeed(window.location.hash);
+    return <GameScreen key={sharedSeed.kind === "valid" ? `seed-${sharedSeed.seed}` : sharedSeed.kind} initialSeed={sharedSeed.kind === "valid" ? sharedSeed.seed : undefined} preferSharedSetup={sharedSeed.kind !== "absent"} invalidSharedSeed={sharedSeed.kind === "invalid"} />;
+  }
 
   function showSeed(nextSeed: number) {
     setSeed(nextSeed);
