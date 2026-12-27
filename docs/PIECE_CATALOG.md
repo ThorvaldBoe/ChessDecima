@@ -33,7 +33,9 @@ All moves below are symmetric in every indicated direction unless specified. Dia
 | Assassin | assassin | Any-distance queen-like quiet slide; capture only adjacent enemy in any of eight directions. |
 | Acrobat | acrobat | Leaps exactly three squares along any of the eight rays; moves and captures. |
 
-The Sentinel is color-bound even across jumps, unlike the Rider. Verify mobility and game balance. Cannon and Ghost introduce occupancy-dependent movement/attacks; add targeted tests including checks and discovered attacks before allowing selection. Tower was an earlier name for Cannon; use one ID rather than duplicate entries.
+The Sentinel leaps exactly two squares in any of the eight directions, following the explicit catalogue table. An earlier color-bound sentence conflicted with that table and is superseded by this v1 interpretation. Verify mobility and game balance. Cannon and Ghost introduce occupancy-dependent movement/attacks; add targeted tests including checks and discovered attacks before allowing selection. Tower was an earlier name for Cannon; use one ID rather than duplicate entries.
+
+The initial seven pieces have original inline vector marks in the app, plus catalogue overview and detail views. Their pseudo-move candidates are implemented and tested; they are not king-safe legal moves and do not make a playable game.
 
 ## Data-driven model guidance
 

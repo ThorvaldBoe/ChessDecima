@@ -1,4 +1,5 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { CatalogueIndex, PieceDetail, PieceMark, resolveCatalogueRoute } from "./Catalogue";
 import { findSpecialPiece } from "./engine/catalogue";
 import { BOARD_FILES, createSetup, squareName, type OrthodoxPieceType, type PiecePlacement, type PieceType, type Square } from "./engine/setup";
 import "./styles.css";
@@ -48,6 +49,12 @@ function randomSeed(): number {
 }
 
 export function App() {
+  const [route, setRoute] = useState(() => resolveCatalogueRoute(typeof window === "undefined" ? "" : window.location.hash));
+  useEffect(() => {
+    const updateRoute = () => setRoute(resolveCatalogueRoute(window.location.hash));
+    window.addEventListener("hashchange", updateRoute);
+    return () => window.removeEventListener("hashchange", updateRoute);
+  }, []);
   const [seedInput, setSeedInput] = useState(String(DEFAULT_SEED));
   const [seed, setSeed] = useState(DEFAULT_SEED);
   const [error, setError] = useState("");
@@ -58,6 +65,9 @@ export function App() {
     return map;
   }, [setup]);
   const activeSpecials = setup.activeSpecialTypes.map(findSpecialPiece);
+
+  if (route.kind === "catalogue") return <main className="page-shell"><header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/">SETUP PREVIEW</a></header><CatalogueIndex /></main>;
+  if (route.kind === "piece" && route.id) return <main className="page-shell"><header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/pieces">ALL PIECES</a></header><PieceDetail id={route.id} /></main>;
 
   function showSeed(nextSeed: number) {
     setSeed(nextSeed);
@@ -129,7 +139,9 @@ export function App() {
                             aria-label={`${squareName(square)}${piece ? `, ${describePiece(piece)}` : ", empty"}`}
                             title={piece ? describePiece(piece) : squareName(square)}
                           >
-                            {piece ? <span className={`piece-token ${piece.type === "pawn" ? "pawn-token" : ""}`} aria-hidden="true">{pieceName(piece)}</span> : null}
+                            {piece ? (isOrthodoxPiece(piece.type)
+                              ? <span className={`piece-token ${piece.type === "pawn" ? "pawn-token" : ""}`} aria-hidden="true">{pieceName(piece)}</span>
+                              : <a className="piece-token special-token" href={`#/pieces/${piece.type}`} aria-label={`Read about ${findSpecialPiece(piece.type).name}, ${describePiece(piece)}`}><PieceMark id={piece.type} label={findSpecialPiece(piece.type).label} /></a>) : null}
                           </td>
                         );
                       })}
@@ -151,15 +163,15 @@ export function App() {
             {activeSpecials.map((piece, index) => (
               <article className="special-card" key={piece.id}>
                 <span className="special-file">{index === 0 ? "d" : "g"}</span>
-                <div className="special-label" aria-hidden="true">{piece.label}</div>
+                <a className="special-label-link" href={`#/pieces/${piece.id}`} aria-label={`Read about ${piece.name}`}><PieceMark id={piece.id} label={piece.label} /></a>
                 <div className="special-copy">
-                  <h3>{piece.name}</h3>
+                  <h3><a href={`#/pieces/${piece.id}`}>{piece.name}</a></h3>
                   <p>{piece.movementDescription}</p>
                 </div>
               </article>
             ))}
           </div>
-          <p className="rules-note">Movement descriptions are proposed catalogue rules. They are not active in this preview.</p>
+          <p className="rules-note">Movement candidates are implemented for study; full gameplay and king safety are not. <a href="#/pieces">Browse all seven pieces →</a></p>
 
           <form className="seed-form" onSubmit={submitSeed} noValidate>
             <label htmlFor="seed-input">Setup seed</label>
@@ -186,7 +198,7 @@ export function App() {
 
       <footer className="page-footer">
         <span>Seed {seed} · Setup v1 · Catalogue v1</span>
-        <span>Designed for the browser. Built for a fresh game every time.</span>
+        <span><a href="#/pieces">Special piece catalogue</a> · Designed for the browser.</span>
       </footer>
     </main>
   );
