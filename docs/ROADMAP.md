@@ -11,8 +11,8 @@ One change at a time. Each item below is a candidate change, not a promise or an
 | local-bot-opponent | Complete (PR #7): Beginner deterministic baseline, Casual one-ply evaluation, Challenging bounded two-ply alpha-beta search; legal fallback, stale-response handling and complete games remain worker-local. Preset values are provisional and not Elo-rated. |
 | share-and-save | Complete (PR #8): versioned single-slot local recovery with legal replay validation and a `#/play?seed=` URL. Shared links reproduce setup only; daily challenges remain a separate future proposal. |
 | deploy-pages | Complete: Pages publishes the production Vite build on main. Verify the worker and app under the project subpath in each relevant feature. |
-| expand-catalogue | Implement additional candidates with new primitives and test-gated eligibility, optional custom/draft and placement modes as separate changes. |
-| simulation-lab | Node self-play, seed/color-paired metrics and experimental variant comparison. No UI/backend required. |
+| expand-catalogue | In progress: versioned catalogue v2 adds Acrobat with setup, movement, promotion, UI, save and share compatibility. |
+| simulation-lab | Planned: Node self-play, seed/color-paired metrics and experimental variant comparison. No UI/backend required. |
 
 ## Playable MVP definition
 

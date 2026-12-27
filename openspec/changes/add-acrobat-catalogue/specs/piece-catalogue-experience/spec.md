@@ -1,6 +1,6 @@
 ## MODIFIED Requirements
 
-### Requirement: Complete versioned special-piece catalogue
+### Requirement: Complete special-piece catalogue
 The app SHALL provide an overview and detail view for every entry in the current catalogue, including its name, distinct original visual identity and accurate movement description. V1 entries SHALL remain accessible, and Acrobat SHALL appear in v2. Details SHALL explain that browser games are playable and the engine filters legal moves.
 
 #### Scenario: Browse current catalogue

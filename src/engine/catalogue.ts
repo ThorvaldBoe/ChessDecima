@@ -1,4 +1,6 @@
-export const CATALOGUE_VERSION = "catalogue-v1" as const;
+export const CATALOGUE_V1_VERSION = "catalogue-v1" as const;
+export const CATALOGUE_VERSION = "catalogue-v2" as const;
+export type SupportedCatalogueVersion = typeof CATALOGUE_V1_VERSION | typeof CATALOGUE_VERSION;
 
 export type SpecialPieceId =
   | "archer"
@@ -7,7 +9,8 @@ export type SpecialPieceId =
   | "rider"
   | "scout"
   | "sentinel"
-  | "spearman";
+  | "spearman"
+  | "acrobat";
 
 export interface SpecialPieceDefinition {
   readonly id: SpecialPieceId;
@@ -17,7 +20,7 @@ export interface SpecialPieceDefinition {
   readonly eligible: boolean;
 }
 
-export const SPECIAL_CATALOGUE: readonly SpecialPieceDefinition[] = [
+export const SPECIAL_CATALOGUE_V1: readonly SpecialPieceDefinition[] = [
   {
     id: "archer",
     name: "Archer",
@@ -68,6 +71,22 @@ export const SPECIAL_CATALOGUE: readonly SpecialPieceDefinition[] = [
     eligible: true,
   },
 ] as const;
+
+const ACROBAT: SpecialPieceDefinition = {
+  id: "acrobat",
+  name: "Acrobat",
+  label: "Ac",
+  movementDescription: "Leaps exactly three squares along any orthogonal or diagonal ray; intermediate squares do not block it.",
+  eligible: true,
+};
+
+export const SPECIAL_CATALOGUE: readonly SpecialPieceDefinition[] = [...SPECIAL_CATALOGUE_V1, ACROBAT];
+
+export function catalogueForVersion(version: string): readonly SpecialPieceDefinition[] | undefined {
+  if (version === CATALOGUE_V1_VERSION) return SPECIAL_CATALOGUE_V1;
+  if (version === CATALOGUE_VERSION) return SPECIAL_CATALOGUE;
+  return undefined;
+}
 
 export function findSpecialPiece(id: SpecialPieceId): SpecialPieceDefinition {
   const definition = SPECIAL_CATALOGUE.find((entry) => entry.id === id);

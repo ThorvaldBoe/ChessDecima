@@ -34,6 +34,7 @@ const SENTINEL: readonly Offset[] = [
   { file: 0, rank: 2 }, { file: 2, rank: 0 }, { file: 0, rank: -2 }, { file: -2, rank: 0 },
   { file: 2, rank: 2 }, { file: 2, rank: -2 }, { file: -2, rank: -2 }, { file: -2, rank: 2 },
 ];
+const ACROBAT: readonly Offset[] = EIGHT.map((direction) => ({ file: direction.file * 3, rank: direction.rank * 3 }));
 const ray = (directions: readonly Offset[], maxDistance: number, quietDistances: readonly number[], captureDistances = quietDistances): MovementRule => ({
   kind: "rays", rules: [{ directions, maxDistance, quietDistances, captureDistances }],
 });
@@ -55,6 +56,7 @@ const MOVEMENT_RULES: Readonly<Record<Exclude<PieceType, "pawn">, MovementRule>>
   scout: ray(EIGHT, 2, [1, 2]),
   sentinel: { kind: "leaps", rules: [{ offsets: SENTINEL }] },
   spearman: ray(ORTHOGONAL, 3, [1, 2, 3]),
+  acrobat: { kind: "leaps", rules: [{ offsets: ACROBAT }] },
 };
 
 function coordinates(square: Square): Offset {

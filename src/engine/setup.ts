@@ -1,8 +1,11 @@
 import {
   CATALOGUE_VERSION,
+  CATALOGUE_V1_VERSION,
   SPECIAL_CATALOGUE,
+  catalogueForVersion,
   type SpecialPieceDefinition,
   type SpecialPieceId,
+  type SupportedCatalogueVersion,
 } from "./catalogue";
 
 export const BOARD_FILES = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"] as const;
@@ -29,7 +32,7 @@ export interface PiecePlacement {
 
 export interface SetupDescriptor {
   readonly setupVersion: typeof SETUP_VERSION;
-  readonly catalogueVersion: typeof CATALOGUE_VERSION;
+  readonly catalogueVersion: SupportedCatalogueVersion;
   readonly algorithmVersion: typeof SETUP_ALGORITHM_VERSION;
   readonly seed: number;
   readonly activeSpecialTypes: readonly [SpecialPieceId, SpecialPieceId];
@@ -128,14 +131,16 @@ export function createSetup(seed: number, options: CreateSetupOptions = {}): Set
   if (options.setupVersion && options.setupVersion !== SETUP_VERSION) {
     throw new SetupValidationError(`Unsupported setup version: ${options.setupVersion}`);
   }
-  if (options.catalogueVersion && options.catalogueVersion !== CATALOGUE_VERSION) {
+  const catalogueVersion = options.catalogueVersion ?? CATALOGUE_VERSION;
+  const versionedCatalogue = catalogueForVersion(catalogueVersion);
+  if (!versionedCatalogue) {
     throw new SetupValidationError(`Unsupported catalogue version: ${options.catalogueVersion}`);
   }
   if (options.algorithmVersion && options.algorithmVersion !== SETUP_ALGORITHM_VERSION) {
     throw new SetupValidationError(`Unsupported algorithm version: ${options.algorithmVersion}`);
   }
 
-  const catalogue = options.catalogue ?? SPECIAL_CATALOGUE;
+  const catalogue = options.catalogue ?? versionedCatalogue;
   validateCatalogue(catalogue);
   const eligible = catalogue.filter((piece) => piece.eligible);
   const nextUint32 = createRandom(seed);
@@ -149,7 +154,7 @@ export function createSetup(seed: number, options: CreateSetupOptions = {}): Set
 
   return {
     setupVersion: SETUP_VERSION,
-    catalogueVersion: CATALOGUE_VERSION,
+    catalogueVersion: catalogueVersion as SupportedCatalogueVersion,
     algorithmVersion: SETUP_ALGORITHM_VERSION,
     seed,
     activeSpecialTypes,
@@ -193,7 +198,7 @@ export function parseSetupDescriptor(serialized: string): SetupDescriptor {
   const candidate = value as Partial<SetupDescriptor>;
   if (
     candidate.setupVersion !== SETUP_VERSION ||
-    candidate.catalogueVersion !== CATALOGUE_VERSION ||
+    (candidate.catalogueVersion !== CATALOGUE_VERSION && candidate.catalogueVersion !== CATALOGUE_V1_VERSION) ||
     candidate.algorithmVersion !== SETUP_ALGORITHM_VERSION ||
     !isValidSeed(candidate.seed ?? Number.NaN) ||
     candidate.sideToMove !== "white" ||
@@ -231,7 +236,7 @@ export function parseSetupDescriptor(serialized: string): SetupDescriptor {
     occupied.add(index);
     ids.add(piece.id);
   }
-  const expected = createSetup(candidate.seed ?? Number.NaN);
+  const expected = createSetup(candidate.seed ?? Number.NaN, { catalogueVersion: candidate.catalogueVersion });
   if (
     candidate.activeSpecialTypes[0] !== expected.activeSpecialTypes[0] ||
     candidate.activeSpecialTypes[1] !== expected.activeSpecialTypes[1] ||

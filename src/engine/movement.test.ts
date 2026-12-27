@@ -16,6 +16,7 @@ describe("generatePseudoMoves", () => {
       ["scout", 16, (all) => expect(all).toHaveLength(16)],
       ["sentinel", 8, (all) => expect(all).toHaveLength(8)],
       ["spearman", 12, (all) => expect(all).toHaveLength(12)],
+      ["acrobat", 8, (all) => expect(all).toHaveLength(8)],
     ];
     for (const [type, expected, verify] of sourceByType) {
       const position = [piece("source", type, "e", 5)];
@@ -71,6 +72,16 @@ describe("generatePseudoMoves", () => {
     const sentinelMoves = generatePseudoMoves(sentinel, [sentinel, screen, enemy]);
     expect(sentinelMoves.some((move) => move.to.file === "e" && move.to.rank === 7 && move.kind === "capture")).toBe(true);
     expect(sentinelMoves.some((move) => move.to.file === "e" && move.to.rank === 6)).toBe(false);
+  });
+
+  it("lets Acrobat jump exactly three squares on any ray", () => {
+    const acrobat = piece("acrobat", "acrobat", "e", 5);
+    const screen = piece("screen", "pawn", "f", 5);
+    const enemy = piece("enemy", "pawn", "h", 5, "black");
+    const moves = generatePseudoMoves(acrobat, [acrobat, screen, enemy]);
+    expect(moves.find((move) => move.to.file === "h" && move.to.rank === 5)?.kind).toBe("capture");
+    expect(moves.some((move) => move.to.file === "f" && move.to.rank === 5)).toBe(false);
+    expect(moves.some((move) => move.to.file === "g" && move.to.rank === 5)).toBe(false);
   });
 
   it("implements orthodox non-pawn movement and rejects pawn requests", () => {

@@ -21,7 +21,7 @@ export const BOT_PRESETS: Readonly<Record<BotStrength, Preset>> = {
 const MATE_SCORE = 100_000;
 const MATERIAL: Readonly<Record<PieceType, number>> = {
   pawn: 100, knight: 320, bishop: 330, rook: 500, queen: 900, king: 0,
-  archer: 350, jester: 350, lancer: 350, rider: 350, scout: 350, sentinel: 350, spearman: 350,
+  archer: 350, jester: 350, lancer: 350, rider: 350, scout: 350, sentinel: 350, spearman: 350, acrobat: 350,
 };
 const sign = (color: Color) => color === "white" ? 1 : -1;
 

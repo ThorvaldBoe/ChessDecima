@@ -1,5 +1,5 @@
 import { BOARD_FILES, SETUP_ALGORITHM_VERSION, SETUP_VERSION, type Color, type PiecePlacement, type SetupDescriptor } from "./setup";
-import { CATALOGUE_VERSION, SPECIAL_CATALOGUE } from "./catalogue";
+import { catalogueForVersion } from "./catalogue";
 import { createRuleset, rulesetKey, type Ruleset, type RulesetOptions } from "./ruleset";
 import { currentPosition, type GameMove, type GamePosition, type GameState, type PositionRecord } from "./game-model";
 import { applyMoveUnchecked, getLegalMoves, isKingInCheck, legalEnPassantTargets } from "./legal";
@@ -17,11 +17,12 @@ function validateSetup(setup: SetupDescriptor): void {
   if (!setup || !Array.isArray(setup.pieces) || !Array.isArray(setup.activeSpecialTypes) || setup.activeSpecialTypes.length !== 2 || setup.activeSpecialTypes[0] === setup.activeSpecialTypes[1]) {
     throw new GameStateError("Game setup is invalid.");
   }
-  if (setup.setupVersion !== SETUP_VERSION || setup.catalogueVersion !== CATALOGUE_VERSION || setup.algorithmVersion !== SETUP_ALGORITHM_VERSION) {
+  const versionedCatalogue = catalogueForVersion(setup.catalogueVersion);
+  if (setup.setupVersion !== SETUP_VERSION || !versionedCatalogue || setup.algorithmVersion !== SETUP_ALGORITHM_VERSION) {
     throw new GameStateError("Setup descriptor uses an unsupported version.");
   }
   if (setup.sideToMove !== "white" && setup.sideToMove !== "black") throw new GameStateError("Setup side to move is invalid.");
-  if (setup.activeSpecialTypes.some((id) => !SPECIAL_CATALOGUE.some((definition) => definition.id === id))) throw new GameStateError("Setup contains an unknown active special piece.");
+  if (setup.activeSpecialTypes.some((id) => !versionedCatalogue.some((definition) => definition.id === id))) throw new GameStateError("Setup contains a special piece unavailable in its catalogue version.");
   for (const color of ["white", "black"] as const) {
     if (setup.pieces.filter((piece) => piece.color === color && piece.type === "king").length !== 1) {
       throw new GameStateError(`Setup must contain exactly one ${color} king.`);
@@ -35,7 +36,7 @@ function validateSetup(setup: SetupDescriptor): void {
     if ((piece.color !== "white" && piece.color !== "black") || !piece.square || !BOARD_FILES.includes(piece.square.file) || !Number.isInteger(piece.square.rank) || piece.square.rank < 1 || piece.square.rank > 10) {
       throw new GameStateError("Setup contains a piece outside the board.");
     }
-    if (piece.type !== "pawn" && piece.type !== "rook" && piece.type !== "knight" && piece.type !== "bishop" && piece.type !== "queen" && piece.type !== "king" && !SPECIAL_CATALOGUE.some((definition) => definition.id === piece.type)) {
+    if (piece.type !== "pawn" && piece.type !== "rook" && piece.type !== "knight" && piece.type !== "bishop" && piece.type !== "queen" && piece.type !== "king" && !versionedCatalogue.some((definition) => definition.id === piece.type)) {
       throw new GameStateError("Setup contains an unknown piece type.");
     }
     const key = `${piece.square.file}${piece.square.rank}`;
