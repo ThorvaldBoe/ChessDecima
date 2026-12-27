@@ -13,6 +13,8 @@ describe("game screen setup and turn cues", () => {
     expect(html).toContain("<summary>Setup seed</summary>");
     expect(html).toContain('id="bot-strength"');
     expect(html).toContain('id="game-seed"');
+    expect(html).toContain("Generate random seed");
+    expect(html).not.toContain("Next seed");
     expect(html).not.toContain("Piece catalogue</label>");
     expect(html).not.toContain('id="catalogue-version"');
     expect(html).not.toContain('class="turn-pill"');

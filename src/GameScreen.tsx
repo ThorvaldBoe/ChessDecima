@@ -9,8 +9,7 @@ import type { BotStrength } from "./bot-search";
 import { CATALOGUE_VERSION, type SupportedCatalogueVersion } from "./engine/catalogue";
 import { createSeedShareUrl } from "./game-links";
 import { readStoredSession, writeStoredSession, type SavedSession } from "./saved-session";
-
-const START_SEED = 42;
+import { createRandomSeed } from "./random-seed";
 const LABEL: Partial<Record<PieceType, string>> = { pawn: "P", rook: "R", knight: "N", bishop: "B", queen: "Q", king: "K" };
 const STRENGTH_HINT: Readonly<Record<BotStrength, string>> = {
   beginner: "Chooses a legal move without looking ahead.",
@@ -22,10 +21,10 @@ const STRENGTH_HINT: Readonly<Record<BotStrength, string>> = {
 interface GameScreenProps { readonly initialSeed?: number; readonly initialCatalogueVersion?: SupportedCatalogueVersion; readonly preferSharedSetup?: boolean; readonly invalidSharedSeed?: boolean }
 
 function restoreStartup(props: GameScreenProps): { readonly session?: SavedSession; readonly seed: number; readonly catalogueVersion: SupportedCatalogueVersion; readonly notice: string; readonly error: string } {
-  const fallback = props.initialSeed ?? START_SEED;
+  const fallback = props.initialSeed ?? createRandomSeed();
   const defaultVersion = props.initialCatalogueVersion ?? CATALOGUE_VERSION;
   if (props.preferSharedSetup) return props.invalidSharedSeed
-    ? { seed: fallback, catalogueVersion: CATALOGUE_VERSION, notice: "", error: "That seed link is invalid; showing the default setup." }
+    ? { seed: fallback, catalogueVersion: CATALOGUE_VERSION, notice: "", error: "That seed link is invalid; showing a random setup." }
     : { seed: fallback, catalogueVersion: defaultVersion, notice: "Shared setup seed loaded.", error: "" };
   if (typeof window === "undefined") return { seed: fallback, catalogueVersion: defaultVersion, notice: "", error: "" };
   try {
@@ -200,7 +199,7 @@ export function GameScreen(props: GameScreenProps = {}) {
         {started && <div className="game-actions"><button type="button" disabled={thinking || game.history.length <= 1} onClick={() => { setGame(undoHumanDecision(game, human)); setSelected(undefined); }}>Undo turn</button></div>}
         <details className="setup-options"><summary>Setup seed</summary><div className="setup-options-fields">
           <label htmlFor="game-seed">Setup seed</label><input id="game-seed" inputMode="numeric" value={seed} onChange={(e) => { const n = Number(e.currentTarget.value); if (Number.isInteger(n) && n >= 0 && n <= 0xffff_ffff) setSeed(n); }} />
-          <button className="next-seed-button" type="button" onClick={() => setSeed((value) => (value + 1) >>> 0)}>Next seed</button>
+          <button className="random-seed-button" type="button" onClick={() => setSeed(createRandomSeed())}>Generate random seed</button>
         </div></details>
         <p className="turn-guidance" aria-live="polite"><strong>{status}</strong><span>{!started ? "Choose your side and settings, then start the game." : outcome.kind !== "ongoing" ? "Start a new game or review the moves." : thinking ? "Wait for the opponent's reply." : position.sideToMove === human ? "Select one of your pieces to see its legal moves." : "The opponent is to move."}</span></p>
       </section>
