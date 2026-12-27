@@ -4,6 +4,7 @@ import type { GameMove } from "./engine/game-model";
 import { createSetup, type Color } from "./engine/setup";
 import { createSeedShareUrl, parseSharedSeed } from "./game-links";
 import { MAX_SAVED_CHARACTERS, parseSavedSession, readStoredSession, SAVE_SCHEMA_VERSION, SAVE_STORAGE_KEY, serializeSavedSession, writeStoredSession } from "./saved-session";
+import { CATALOGUE_V1_VERSION, CATALOGUE_VERSION } from "./engine/catalogue";
 
 function repeatedStartPosition() {
   let game = createGame(createSetup(42));
@@ -41,6 +42,13 @@ describe("versioned saved games", () => {
     expect(getGameOutcome(restored.game)).toMatchObject({ kind: "draw", reason: "repetition" });
   });
 
+  it("restores a saved catalogue v1 game", () => {
+    const legacyGame = createGame(createSetup(1, { catalogueVersion: CATALOGUE_V1_VERSION }));
+    const restored = parseSavedSession(serializeSavedSession(legacyGame, "white", "beginner"));
+    expect(restored.game.setup.catalogueVersion).toBe(CATALOGUE_V1_VERSION);
+    expect(restored.game.setup.activeSpecialTypes).toEqual(["jester", "lancer"]);
+  });
+
   it("rejects unsupported versions, invalid setup and illegal moves", () => {
     const saved = JSON.parse(serializeSavedSession(createGame(createSetup(42)), "white", "casual")) as Record<string, unknown>;
     expect(() => parseSavedSession("not json")).toThrow("valid JSON");
@@ -68,13 +76,15 @@ describe("versioned saved games", () => {
 describe("setup seed links", () => {
   it("parses uint32 seed boundaries and leaves absent seeds distinct", () => {
     expect(parseSharedSeed("#/play")).toEqual({ kind: "absent" });
-    expect(parseSharedSeed("#/play?seed=0")).toEqual({ kind: "valid", seed: 0 });
-    expect(parseSharedSeed("#/play?seed=4294967295")).toEqual({ kind: "valid", seed: 0xffff_ffff });
+    expect(parseSharedSeed("#/play?seed=0")).toEqual({ kind: "valid", seed: 0, catalogueVersion: "catalogue-v1" });
+    expect(parseSharedSeed("#/play?seed=4294967295&catalogue=catalogue-v2")).toEqual({ kind: "valid", seed: 0xffff_ffff, catalogueVersion: CATALOGUE_VERSION });
     expect(parseSharedSeed("#/play?seed=4294967296")).toEqual({ kind: "invalid" });
     expect(parseSharedSeed("#/play?seed=nope")).toEqual({ kind: "invalid" });
+    expect(parseSharedSeed("#/play?seed=42&catalogue=catalogue-v3")).toEqual({ kind: "invalid" });
   });
 
   it("keeps the Pages project path in the shared link", () => {
-    expect(createSeedShareUrl("https://example.github.io/ChessDecima/#/play", 42)).toBe("https://example.github.io/ChessDecima/#/play?seed=42");
+    expect(createSeedShareUrl("https://example.github.io/ChessDecima/#/play", 42)).toBe("https://example.github.io/ChessDecima/#/play?seed=42&catalogue=catalogue-v2");
+    expect(createSeedShareUrl("https://example.github.io/ChessDecima/#/play", 42, "catalogue-v1")).toBe("https://example.github.io/ChessDecima/#/play?seed=42&catalogue=catalogue-v1");
   });
 });

@@ -72,7 +72,7 @@ export function App() {
   if (route.kind === "piece" && route.id) return <main className="page-shell"><header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/pieces">ALL PIECES</a></header><PieceDetail id={route.id} /></main>;
   if (typeof window !== "undefined" && (window.location.hash === "#/play" || window.location.hash.startsWith("#/play?"))) {
     const sharedSeed = parseSharedSeed(window.location.hash);
-    return <GameScreen key={sharedSeed.kind === "valid" ? `seed-${sharedSeed.seed}` : sharedSeed.kind} initialSeed={sharedSeed.kind === "valid" ? sharedSeed.seed : undefined} preferSharedSetup={sharedSeed.kind !== "absent"} invalidSharedSeed={sharedSeed.kind === "invalid"} />;
+    return <GameScreen key={sharedSeed.kind === "valid" ? `seed-${sharedSeed.seed}-${sharedSeed.catalogueVersion}` : sharedSeed.kind} initialSeed={sharedSeed.kind === "valid" ? sharedSeed.seed : undefined} initialCatalogueVersion={sharedSeed.kind === "valid" ? sharedSeed.catalogueVersion : undefined} preferSharedSetup={sharedSeed.kind !== "absent"} invalidSharedSeed={sharedSeed.kind === "invalid"} />;
   }
 
   function showSeed(nextSeed: number) {
@@ -108,7 +108,7 @@ export function App() {
         <p className="eyebrow">A new board. A different opening.</p>
         <h1 id="page-title">Every game begins differently.</h1>
         <p className="intro-copy">Ten files. Ten ranks. The familiar army, joined by the same two unfamiliar pieces on both sides.</p>
-        <p className="prototype-note">Setup preview · <a href="#/play">Play a game</a></p>
+        <p className="prototype-note">Setup preview · <a href={`#/play?seed=${seed}&catalogue=${setup.catalogueVersion}`}>Play this setup</a></p>
       </section>
 
       <div className="workspace">
@@ -177,7 +177,7 @@ export function App() {
               </article>
             ))}
           </div>
-          <p className="rules-note">The engine checks legal moves and king safety; browser games are coming next. <a href="#/pieces">Browse all seven pieces →</a></p>
+          <p className="rules-note">The engine checks legal moves and king safety. <a href="#/play">Play a game</a> · <a href="#/pieces">Browse all eight pieces →</a></p>
 
           <form className="seed-form" onSubmit={submitSeed} noValidate>
             <label htmlFor="seed-input">Setup seed</label>
@@ -203,7 +203,7 @@ export function App() {
       </div>
 
       <footer className="page-footer">
-        <span>Seed {seed} · Setup v1 · Catalogue v1</span>
+        <span>Seed {seed} · Setup v1 · {setup.catalogueVersion}</span>
         <span><a href="#/pieces">Special piece catalogue</a> · Designed for the browser.</span>
       </footer>
     </main>

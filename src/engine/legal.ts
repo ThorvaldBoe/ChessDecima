@@ -3,7 +3,7 @@ import { BOARD_FILES, BOARD_SIZE, type Color, type PiecePlacement, type PieceTyp
 import type { CastlingRights, GameMove, GamePosition, SpecialMove } from "./game-model";
 import type { Ruleset } from "./ruleset";
 
-const PROMOTION_ORTHODOX: readonly Exclude<PieceType, "pawn" | "king" | "archer" | "jester" | "lancer" | "rider" | "scout" | "sentinel" | "spearman">[] = ["queen", "rook", "bishop", "knight"];
+const PROMOTION_ORTHODOX: readonly ("queen" | "rook" | "bishop" | "knight")[] = ["queen", "rook", "bishop", "knight"];
 
 function opposite(color: Color): Color { return color === "white" ? "black" : "white"; }
 function startRank(color: Color): number { return color === "white" ? 2 : 9; }

@@ -2,9 +2,9 @@
 
 These names and movement rules are working definitions, not claims of mechanical novelty (some correspond to established fairy-chess pieces) or final art. A piece may be stronger than another: each side gets the same pair, so absolute parity across catalogue entries is not mandatory. First-move imbalance and stagnant or forced positions still matter.
 
-## Proposed initial eligible pool (review)
+## Eligible catalogue versions
 
-Start with Rider, Sentinel, Jester, Lancer, Archer, Scout and Spearman. These can be represented by basic moves, slides and leaps. Add the rest in later changes as rule primitives and tests stabilize. A draft bootstrap registry can store definitions and metadata but must not pretend to enforce movement yet. For a playable release, only fully implemented and tested types are eligible.
+Catalogue v1 contains Rider, Sentinel, Jester, Lancer, Archer, Scout and Spearman. Catalogue v2 appends Acrobat and is the default for new games. Both versions are fully playable, and v1 remains supported so existing saved games and seed links reproduce their original pair. Future types become eligible only after implementation and rule tests.
 
 All moves below are symmetric in every indicated direction unless specified. Diagonal means equal absolute displacement on both axes, orthogonal means one zero axis. A slide must stop at blockers unless explicitly stated; a leap ignores intermediate squares but may not land on a friendly piece. 'Moves and captures' means the same destinations for empty/enemy endpoint respectively. Quiet move means no capture. King-safety restriction always applies.
 
@@ -17,6 +17,7 @@ All moves below are symmetric in every indicated direction unless specified. Dia
 | Archer | archer | A | Quiet moves one or two squares along the eight rays; captures exactly two along those rays; no jumping | TBD |
 | Scout | scout | U | Quiet moves/captures one or two squares along the eight rays; no jumping | TBD |
 | Spearman | spearman | P* | Quiet moves/captures up to three squares orthogonally; no jumping | TBD |
+| Acrobat | acrobat | Ac | Leaps exactly three squares along any orthogonal or diagonal ray, moves and captures at the endpoint | 3.5 |
 
 *Use an unmistakably non-pawn icon/label for Spearman in UI/notation, e.g. Sp instead of P. Names and multi-character labels need not fit conventional FEN/SAN; use stable IDs internally.
 
@@ -35,7 +36,7 @@ All moves below are symmetric in every indicated direction unless specified. Dia
 
 The Sentinel leaps exactly two squares in any of the eight directions, following the explicit catalogue table. An earlier color-bound sentence conflicted with that table and is superseded by this v1 interpretation. Verify mobility and game balance. Cannon and Ghost introduce occupancy-dependent movement/attacks; add targeted tests including checks and discovered attacks before allowing selection. Tower was an earlier name for Cannon; use one ID rather than duplicate entries.
 
-The initial seven pieces have original inline vector marks in the app, plus catalogue overview and detail views. Their pseudo-move primitives feed the pure legal-play engine, which filters king-unsafe moves. The browser is still not playable until interactive board controls are implemented.
+All eight v2 pieces have original inline vector marks, catalogue overview and detail pages, and tested pseudo-move rules. Their shared primitives feed the pure legal-play engine, which filters king-unsafe moves. Each side receives the same selected pair.
 
 ## Data-driven model guidance
 

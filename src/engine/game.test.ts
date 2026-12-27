@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createSetup, type Color, type PiecePlacement, type PieceType, type SetupDescriptor, type Square } from "./setup";
+import { CATALOGUE_V1_VERSION } from "./catalogue";
 import { createGame, applyLegalMove, canonicalPositionKey, currentPosition, getGameOutcome, isGameInCheck, legalMoves, moveHistory, serializeGameState, undoLastMove, GameStateError } from "./game";
 import { generatePseudoLegalMoves, isSquareAttacked } from "./legal";
 import { createRuleset, DEFAULT_RULESET, RulesetValidationError } from "./ruleset";
@@ -111,6 +112,19 @@ describe("pawns and special moves", () => {
     expect(undoLastMove(promoted)).toEqual(position);
     const orthodoxOnly = game(position.history[0]!.position.pieces, "white", { activeSpecialPromotion: false });
     expect(legalMoves(orthodoxOnly).filter((move) => move.to.rank === 10 && move.from.rank === 9)).toHaveLength(4);
+
+    const acrobatSetup = createSetup(1);
+    expect(acrobatSetup.activeSpecialTypes).toContain("acrobat");
+    const acrobatGame = createGame(acrobatSetup);
+    expect(legalMoves(acrobatGame).length).toBeGreaterThan(0);
+    const legacySetup = createSetup(1, { catalogueVersion: CATALOGUE_V1_VERSION });
+    expect(legacySetup.activeSpecialTypes).not.toContain("acrobat");
+    expect(() => createGame({ ...legacySetup, activeSpecialTypes: ["acrobat", "lancer"] })).toThrow(/unavailable in its catalogue version/);
+    const acrobatPromotion = createGame({
+      ...acrobatSetup,
+      pieces: [piece("white-king", "king", "a", 1, "white"), piece("black-king", "king", "j", 10, "black"), piece("white-pawn", "pawn", "e", 9, "white")],
+    });
+    expect(legalMoves(acrobatPromotion).some((move) => move.promotion === "acrobat")).toBe(true);
   });
 
   it("supports each crossed-square en-passant target and removes the advanced pawn", () => {
@@ -198,6 +212,7 @@ describe("attacks, legality and castling", () => {
       ["scout", { file: "e", rank: 5 }, { file: "g", rank: 5 }],
       ["sentinel", { file: "e", rank: 5 }, { file: "e", rank: 7 }],
       ["spearman", { file: "e", rank: 5 }, { file: "e", rank: 8 }],
+      ["acrobat", { file: "e", rank: 5 }, { file: "h", rank: 5 }],
     ];
     for (const [type, source, kingAt] of specialAttacks) {
       const special = game([

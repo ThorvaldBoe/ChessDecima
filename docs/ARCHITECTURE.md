@@ -25,7 +25,7 @@ Proposed types: Color, Square (file/rank or index with explicit conversion), Pie
 
 Implemented engine responsibilities: deterministic setup creation, data-driven non-pawn pseudo-moves, versioned `decima-v0` game creation, legal move filtering, capture-pattern attack detection, checked immutable application, undoable position snapshots, and outcome adjudication. Attacks count pinned pieces and use pawn diagonals plus each special piece's capture rules. Cannon and other future catalogue types are not implemented. Avoid expensive copies only when profiling warrants; engine operations do not mutate input states.
 
-Seeded setup: specify a fixed PRNG algorithm, input normalization, deterministic stable catalogue ordering, unbiased selection where practical, and known-answer test vectors. Store both active type IDs and positions plus version IDs even if seed available. A `#/play?seed=48291` link reproduces the starting setup, not a game sequence. Validate untrusted inputs; don't silently remap old versions to new pieces.
+Seeded setup: use the fixed PRNG and stable order recorded by each catalogue version. Store active type IDs and positions plus version IDs even though the seed can reproduce them. New links include seed and catalogue version; old links without the version resolve to v1. A link reproduces setup, not a game sequence. Validate untrusted inputs; don't silently remap old versions to new pieces.
 
 ## Bot (current baseline and next milestone)
 
@@ -40,7 +40,7 @@ Run all expensive search in a dedicated Web Worker. Version worker message input
 - Implemented: chosen color and seed, random pair, legal moves and guides, accessible 100-square controls, promotion dialog, move history, check/outcome, restart and turn-level undo. Three worker presets provide deterministic legal replies and bounded search.
 - Original board visual style, responsive touch and keyboard; accessible square coordinates, legal destinations, selected square, last move, check indicator; side-to-move and terminal result. Different visual identities for special pieces of each color and an always-available movement/capture guide.
 - Click/tap source then destination (drag optional), promotion choice dialog, move list, undo to the human's previous decision, restart. Black opening move and bot-pending input lock are implemented. Games are not persisted yet.
-- The active game and selected side/preset auto-save in one versioned local-storage slot. Restore validates setup and rules, then replays every move through the legal engine; invalid data or unavailable storage leaves the app usable with a status message. Seed links use `#/play?seed=...` and start a fresh game. No account or server. Daily UTC challenge remains optional future work.
+- The active game and selected side/preset auto-save in one versioned local-storage slot. Restore validates setup and rules, then replays every move through the legal engine; invalid data or unavailable storage leaves the app usable with a status message. Seed links use `#/play?seed=...&catalogue=...` and start a fresh game. No account or server. Daily UTC challenge remains optional future work.
 - Keep rendering fast on smaller screens; no remote font/image dependency required; original SVG or other clearly licensed assets (actual file/art creation is a later decision).
 
 ## Static deployment

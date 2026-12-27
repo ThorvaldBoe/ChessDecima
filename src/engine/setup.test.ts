@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SPECIAL_CATALOGUE } from "./catalogue";
+import { CATALOGUE_V1_VERSION, CATALOGUE_VERSION } from "./catalogue";
 import {
   BOARD_FILES,
   BOARD_SIZE,
@@ -48,10 +49,13 @@ describe("createSetup", () => {
   });
 
   it("keeps ordered known-answer vectors stable", () => {
-    expect(createSetup(0).activeSpecialTypes).toEqual(["scout", "archer"]);
-    expect(createSetup(1).activeSpecialTypes).toEqual(["jester", "lancer"]);
-    expect(createSetup(42).activeSpecialTypes).toEqual(["lancer", "sentinel"]);
-    expect(createSetup(123456789).activeSpecialTypes).toEqual(["lancer", "rider"]);
+    expect(createSetup(0, { catalogueVersion: CATALOGUE_V1_VERSION }).activeSpecialTypes).toEqual(["scout", "archer"]);
+    expect(createSetup(1, { catalogueVersion: CATALOGUE_V1_VERSION }).activeSpecialTypes).toEqual(["jester", "lancer"]);
+    expect(createSetup(42, { catalogueVersion: CATALOGUE_V1_VERSION }).activeSpecialTypes).toEqual(["lancer", "sentinel"]);
+    expect(createSetup(123456789, { catalogueVersion: CATALOGUE_V1_VERSION }).activeSpecialTypes).toEqual(["lancer", "rider"]);
+    expect(createSetup(42).catalogueVersion).toBe(CATALOGUE_VERSION);
+    expect(createSetup(42).activeSpecialTypes).toEqual(["jester", "archer"]);
+    expect(createSetup(1).activeSpecialTypes).toEqual(["archer", "acrobat"]);
   });
 
   it("returns the same result for an unchanged seed and leaves the catalogue untouched", () => {
@@ -65,7 +69,7 @@ describe("createSetup", () => {
       expect(() => createSetup(seed)).toThrow(SetupValidationError);
     }
     expect(() => createSetup(1, { setupVersion: "setup-v2" })).toThrow(/Unsupported setup version/);
-    expect(() => createSetup(1, { catalogueVersion: "catalogue-v2" })).toThrow(/Unsupported catalogue version/);
+    expect(() => createSetup(1, { catalogueVersion: "catalogue-v3" })).toThrow(/Unsupported catalogue version/);
     expect(() => createSetup(1, { algorithmVersion: "other" })).toThrow(/Unsupported algorithm version/);
   });
 
@@ -84,6 +88,12 @@ describe("createSetup", () => {
     const altered = JSON.parse(serializeSetup(original)) as { pieces: Array<{ square: unknown }> };
     altered.pieces[0]!.square = null;
     expect(() => parseSetupDescriptor(JSON.stringify(altered))).toThrow(/invalid square/);
+  });
+
+  it("parses old catalogue v1 setups without changing their pair", () => {
+    const legacy = createSetup(42, { catalogueVersion: CATALOGUE_V1_VERSION });
+    expect(parseSetupDescriptor(serializeSetup(legacy))).toEqual(legacy);
+    expect(createSetup(42, { catalogueVersion: CATALOGUE_V1_VERSION }).activeSpecialTypes).toEqual(["lancer", "sentinel"]);
   });
 
   it("validates square names and indices", () => {

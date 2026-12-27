@@ -6,35 +6,38 @@ import type { GameMove, GameState } from "./engine/game-model";
 import { BOARD_FILES, createSetup, squareName, type Color, type PiecePlacement, type PieceType, type Square } from "./engine/setup";
 import { formatMove, isCurrentBotReply, undoHumanDecision } from "./game-flow";
 import type { BotStrength } from "./bot-search";
+import { CATALOGUE_VERSION, type SupportedCatalogueVersion } from "./engine/catalogue";
 import { createSeedShareUrl } from "./game-links";
 import { readStoredSession, writeStoredSession, type SavedSession } from "./saved-session";
 
 const START_SEED = 42;
 const LABEL: Partial<Record<PieceType, string>> = { pawn: "P", rook: "R", knight: "N", bishop: "B", queen: "Q", king: "K" };
 
-interface GameScreenProps { readonly initialSeed?: number; readonly preferSharedSetup?: boolean; readonly invalidSharedSeed?: boolean }
+interface GameScreenProps { readonly initialSeed?: number; readonly initialCatalogueVersion?: SupportedCatalogueVersion; readonly preferSharedSetup?: boolean; readonly invalidSharedSeed?: boolean }
 
-function restoreStartup(props: GameScreenProps): { readonly session?: SavedSession; readonly seed: number; readonly notice: string; readonly error: string } {
+function restoreStartup(props: GameScreenProps): { readonly session?: SavedSession; readonly seed: number; readonly catalogueVersion: SupportedCatalogueVersion; readonly notice: string; readonly error: string } {
   const fallback = props.initialSeed ?? START_SEED;
+  const defaultVersion = props.initialCatalogueVersion ?? CATALOGUE_VERSION;
   if (props.preferSharedSetup) return props.invalidSharedSeed
-    ? { seed: fallback, notice: "", error: "That seed link is invalid; showing the default setup." }
-    : { seed: fallback, notice: "Shared setup seed loaded.", error: "" };
-  if (typeof window === "undefined") return { seed: fallback, notice: "", error: "" };
+    ? { seed: fallback, catalogueVersion: CATALOGUE_VERSION, notice: "", error: "That seed link is invalid; showing the default setup." }
+    : { seed: fallback, catalogueVersion: defaultVersion, notice: "Shared setup seed loaded.", error: "" };
+  if (typeof window === "undefined") return { seed: fallback, catalogueVersion: defaultVersion, notice: "", error: "" };
   try {
     const stored = readStoredSession(window.localStorage);
-    return stored.session ? { session: stored.session, seed: fallback, notice: "Recovered your saved game on this device.", error: "" } : { seed: fallback, notice: "", error: stored.error ? `${stored.error} Start a fresh game to continue.` : "" };
+    return stored.session ? { session: stored.session, seed: fallback, catalogueVersion: stored.session.game.setup.catalogueVersion, notice: "Recovered your saved game on this device.", error: "" } : { seed: fallback, catalogueVersion: defaultVersion, notice: "", error: stored.error ? `${stored.error} Start a fresh game to continue.` : "" };
   } catch (error) {
-    return { seed: fallback, notice: "", error: error instanceof Error ? `${error.message} Start a fresh game to continue.` : "The saved game could not be read. Start a fresh game to continue." };
+    return { seed: fallback, catalogueVersion: defaultVersion, notice: "", error: error instanceof Error ? `${error.message} Start a fresh game to continue.` : "The saved game could not be read. Start a fresh game to continue." };
   }
 }
 
 export function GameScreen(props: GameScreenProps = {}) {
   const [startup] = useState(() => restoreStartup(props));
   const [seed, setSeed] = useState(startup.session?.game.setup.seed ?? startup.seed);
+  const [catalogueVersion, setCatalogueVersion] = useState<SupportedCatalogueVersion>(startup.catalogueVersion);
   const [human, setHuman] = useState<Color>(startup.session?.humanColor ?? "white");
   const [strength, setStrength] = useState<BotStrength>(startup.session?.botStrength ?? "casual");
   const [started, setStarted] = useState(Boolean(startup.session));
-  const [game, setGame] = useState<GameState>(() => startup.session?.game ?? createGame(createSetup(startup.seed)));
+  const [game, setGame] = useState<GameState>(() => startup.session?.game ?? createGame(createSetup(startup.seed, { catalogueVersion: startup.catalogueVersion })));
   const [selected, setSelected] = useState<Square | undefined>();
   const [focusIndex, setFocusIndex] = useState(0);
   const [promotion, setPromotion] = useState<readonly GameMove[] | undefined>();
@@ -71,7 +74,7 @@ export function GameScreen(props: GameScreenProps = {}) {
     };
   }, []);
 
-  const shareUrl = typeof window === "undefined" ? "" : createSeedShareUrl(window.location.href, seed);
+  const shareUrl = typeof window === "undefined" ? "" : createSeedShareUrl(window.location.href, seed, catalogueVersion);
 
   async function copyShareUrl() {
     try {
@@ -95,7 +98,7 @@ export function GameScreen(props: GameScreenProps = {}) {
     setWorkerError("");
     setThinking(false);
     setStarted(true);
-    const initial = createGame(createSetup(nextSeed));
+    const initial = createGame(createSetup(nextSeed, { catalogueVersion }));
     setGame(initial);
     if (color === "black") requestReply(initial, strength);
   }
@@ -206,6 +209,7 @@ export function GameScreen(props: GameScreenProps = {}) {
         <section className="control-card"><p className="eyebrow">NEW GAME</p><h2>Choose your side</h2>
           <div className="color-choice"><button type="button" disabled={started} aria-pressed={human === "white"} onClick={() => setHuman("white")}>White</button><button type="button" disabled={started} aria-pressed={human === "black"} onClick={() => setHuman("black")}>Black</button></div>
           <label htmlFor="bot-strength">Opponent strength</label><select id="bot-strength" disabled={started} value={strength} onChange={(event) => setStrength(event.currentTarget.value as BotStrength)}><option value="beginner">Beginner · deterministic legal moves</option><option value="casual">Casual · one-ply evaluation</option><option value="challenging">Challenging · two-ply search</option></select>
+          <label htmlFor="catalogue-version">Piece catalogue</label><select id="catalogue-version" disabled={started} value={catalogueVersion} onChange={(event) => setCatalogueVersion(event.currentTarget.value as SupportedCatalogueVersion)}><option value="catalogue-v2">Latest · v2 (eight specials)</option><option value="catalogue-v1">Original · v1 (seven specials)</option></select>
           <label htmlFor="game-seed">Setup seed</label><input id="game-seed" inputMode="numeric" value={seed} onChange={(e) => { const n = Number(e.currentTarget.value); if (Number.isInteger(n) && n >= 0 && n <= 0xffff_ffff) setSeed(n); }} />
           <button className="primary-action" type="button" onClick={() => startGame(human, seed)}>Start / restart game</button>
           {started && <button className="settings-action" type="button" onClick={changeSettings}>Change game settings</button>}
