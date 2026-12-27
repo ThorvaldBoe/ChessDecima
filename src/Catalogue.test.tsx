@@ -26,7 +26,9 @@ describe("special piece catalogue", () => {
     expect(html).toContain("Sentinel");
     expect(html).toContain("Leaps exactly two squares in any straight or diagonal direction");
     expect(html).toContain("TRY A MOVE");
-    expect(html).toContain("Dots show quiet moves and rings show captures.");
+    expect(html).toContain("Choose a highlighted square to move the Sentinel.");
+    expect(html).toContain("Quiet move");
+    expect(html).toContain("Capture</p>");
     expect(html).toContain('class="example-ranks" aria-hidden="true"');
     expect(html).toContain('class="example-files" aria-hidden="true"');
     expect(html).toContain("data-capture-square=\"h5\"");
@@ -34,6 +36,12 @@ describe("special piece catalogue", () => {
     expect(html).toContain("is-example-capture");
     expect(html).toContain("Quiet:");
     expect(html).toContain("Capture: h5");
+    expect(html).toContain('role="group" aria-label="Interactive 10 by 10 Sentinel move guide.');
+    expect(html).toContain('aria-label="h5, legal capture"');
+    expect(html).toMatch(/aria-label="a10, no legal move"[^>]*disabled=""/);
+    expect(html).toContain("Reset example");
+    expect(html).toContain("TACTICAL TIP");
+    expect(html).toContain("Jump exactly two squares to cross blockers");
     expect(html).not.toContain("Intended rule");
     expect(html).toContain("playable in the browser against a local computer opponent");
   });
@@ -42,6 +50,25 @@ describe("special piece catalogue", () => {
     const html = renderToStaticMarkup(<PieceDetail id="acrobat" />);
     expect(html).toContain("Acrobat");
     expect(html).toContain("Leaps exactly three squares in a straight or diagonal direction");
+    expect(html).toContain("Use the fixed three-square leap to cross blockers");
+  });
+
+  it("provides movement-specific tactical tips for every special piece", () => {
+    const tips = {
+      archer: "keep a clear two-square lane",
+      jester: "Hop over blockers",
+      lancer: "first enemy on a straight line",
+      rider: "three-by-one angle",
+      scout: "short straight reach",
+      sentinel: "exactly two squares",
+      spearman: "open files and ranks",
+      acrobat: "fixed three-square leap",
+    } as const;
+    for (const [id, tip] of Object.entries(tips) as [keyof typeof tips, typeof tips[keyof typeof tips]][]) {
+      const html = renderToStaticMarkup(<PieceDetail id={id} />);
+      expect(html).toContain("TACTICAL TIP");
+      expect(html).toContain(tip);
+    }
   });
 
   it("keeps Lancer's corner destinations inside labelled edge squares", () => {
