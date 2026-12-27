@@ -1,7 +1,7 @@
 # browser-opponent Specification
 
 ## Purpose
-Defines the worker-backed local opponent and safe handling of asynchronous move replies.
+Defines worker-backed opponent strength presets, bounded search and safe asynchronous move replies.
 ## Requirements
 ### Requirement: Worker-based legal opponent
 The app SHALL request a deterministic baseline opponent move from a module worker, and the worker SHALL choose only from legal engine moves without blocking the UI thread.
@@ -28,4 +28,25 @@ Each worker request SHALL carry a request ID and game revision; the app SHALL te
 - **GIVEN** the worker returns a move
 - **WHEN** the response is current
 - **THEN** the main thread applies it through the legal engine and rejects it if it is no longer legal.
+
+### Requirement: Adjustable deterministic search presets
+The app SHALL offer at least Beginner, Casual and Challenging local opponent presets. Each preset SHALL use a documented finite search depth and node budget, return only a move from the current engine legal move set, and use deterministic tie-breaking for a given state and preset.
+
+#### Scenario: Choose a preset
+- **GIVEN** a player selects an opponent preset before starting a game
+- **WHEN** the opponent is asked to move
+- **THEN** the worker uses that preset and the UI identifies the active preset.
+- **GIVEN** the same game state and preset are evaluated repeatedly
+- **WHEN** the worker chooses a reply
+- **THEN** it returns the same legal move.
+
+#### Scenario: Search budget ends
+- **GIVEN** the search reaches its depth or node ceiling before examining all candidates
+- **WHEN** it returns a reply
+- **THEN** it returns the best fully evaluated legal candidate so far, or a legal root fallback, within the finite budget.
+
+#### Scenario: Terminal game
+- **GIVEN** the current position has no legal move
+- **WHEN** the worker receives it
+- **THEN** it returns no move and the UI leaves the terminal outcome authoritative.
 
