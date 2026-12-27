@@ -12,6 +12,12 @@ import { readStoredSession, writeStoredSession, type SavedSession } from "./save
 
 const START_SEED = 42;
 const LABEL: Partial<Record<PieceType, string>> = { pawn: "P", rook: "R", knight: "N", bishop: "B", queen: "Q", king: "K" };
+const STRENGTH_HINT: Readonly<Record<BotStrength, string>> = {
+  beginner: "Chooses a legal move without looking ahead.",
+  casual: "Looks one move ahead.",
+  challenging: "Looks two moves ahead.",
+  expert: "Searches deeper with a firm limit.",
+};
 
 interface GameScreenProps { readonly initialSeed?: number; readonly initialCatalogueVersion?: SupportedCatalogueVersion; readonly preferSharedSetup?: boolean; readonly invalidSharedSeed?: boolean }
 
@@ -37,6 +43,7 @@ export function GameScreen(props: GameScreenProps = {}) {
   const [human, setHuman] = useState<Color>(startup.session?.humanColor ?? "white");
   const [strength, setStrength] = useState<BotStrength>(startup.session?.botStrength ?? "casual");
   const [started, setStarted] = useState(Boolean(startup.session));
+  const [largeBoard, setLargeBoard] = useState(false);
   const [game, setGame] = useState<GameState>(() => startup.session?.game ?? createGame(createSetup(startup.seed, { catalogueVersion: startup.catalogueVersion })));
   const [selected, setSelected] = useState<Square | undefined>();
   const [focusIndex, setFocusIndex] = useState(0);
@@ -186,7 +193,7 @@ export function GameScreen(props: GameScreenProps = {}) {
     <div className="game-layout">
       <section className="board-panel game-board-panel" aria-labelledby="game-board-title">
         <div className="panel-heading"><div><p className="eyebrow">SEED {seed}</p><h2 id="game-board-title">Game board</h2></div><span className="turn-pill" aria-live="polite">{status}</span></div>
-        <div className="board-frame game-board-frame"><div className="play-board" role="grid" aria-label="Chess Decima game board" aria-rowcount={10} aria-colcount={10}>
+        <div className={`board-frame game-board-frame${largeBoard ? " is-expanded" : ""}`}><div className="play-board" role="grid" aria-label="Chess Decima game board" aria-rowcount={10} aria-colcount={10}>
           {orderedSquares.map((square, index) => {
             const name = squareName(square), piece = bySquare.get(name), isSelected = selected && squareName(selected) === name;
             const targets = selectedMoves.filter((move) => squareName(move.to) === name);
@@ -203,15 +210,18 @@ export function GameScreen(props: GameScreenProps = {}) {
             </button>;
           })}
         </div></div>
+        <button className="board-size-toggle" type="button" aria-pressed={largeBoard} onClick={() => setLargeBoard((value) => !value)}>{largeBoard ? "Fit board to screen" : "Larger touch board"}</button>
+        {largeBoard && <p className="board-scroll-help" role="status">Swipe sideways inside the board to see every file.</p>}
         <p className="board-caption">{human === "white" ? "White" : "Black"} at the bottom · Select a piece to see legal moves</p>
       </section>
       <aside className="game-controls">
         <section className="control-card"><p className="eyebrow">NEW GAME</p><h2>Choose your side</h2>
           <div className="color-choice"><button type="button" disabled={started} aria-pressed={human === "white"} onClick={() => setHuman("white")}>White</button><button type="button" disabled={started} aria-pressed={human === "black"} onClick={() => setHuman("black")}>Black</button></div>
           <label htmlFor="bot-strength">Difficulty</label><select id="bot-strength" disabled={started} value={strength} onChange={(event) => setStrength(event.currentTarget.value as BotStrength)}><option value="beginner">Beginner</option><option value="casual">Casual</option><option value="challenging">Challenging</option><option value="expert">Expert</option></select>
+          <p className="difficulty-hint" aria-live="polite">{STRENGTH_HINT[strength]}</p>
           <label htmlFor="catalogue-version">Piece catalogue</label><select id="catalogue-version" disabled={started} value={catalogueVersion} onChange={(event) => setCatalogueVersion(event.currentTarget.value as SupportedCatalogueVersion)}><option value="catalogue-v2">Latest · v2 (eight specials)</option><option value="catalogue-v1">Original · v1 (seven specials)</option></select>
           <label htmlFor="game-seed">Setup seed</label><input id="game-seed" inputMode="numeric" value={seed} onChange={(e) => { const n = Number(e.currentTarget.value); if (Number.isInteger(n) && n >= 0 && n <= 0xffff_ffff) setSeed(n); }} />
-          <button className="primary-action" type="button" onClick={() => startGame(human, seed)}>Start / restart game</button>
+          <button className="primary-action" type="button" onClick={() => startGame(human, seed)}>{started ? "Restart game" : "Start game"}</button>
           {started && <button className="settings-action" type="button" onClick={changeSettings}>Change game settings</button>}
           <div className="game-actions"><button type="button" disabled={!started || thinking || game.history.length <= 1} onClick={() => { setGame(undoHumanDecision(game, human)); setSelected(undefined); }}>Undo turn</button><button type="button" onClick={() => setSeed((value) => (value + 1) >>> 0)}>Next seed</button></div>
         </section>

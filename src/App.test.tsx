@@ -17,8 +17,10 @@ describe("Chess Decima landing page", () => {
   it("explains the shared special pieces and checkmate goal below the hero", () => {
     const html = renderToStaticMarkup(createElement(App));
     expect(html).toContain("id=\"how-it-works\"");
-    expect(html).toContain("Two shared specials");
-    expect(html).toContain("Checkmate wins");
+    expect(html).toContain("Choose a piece");
+    expect(html).toContain("Make a move");
+    expect(html).toContain("Win by checkmate");
+    expect(html).toContain("TRY A MOVE");
     expect(html).toContain("Browse all eight");
   });
 });

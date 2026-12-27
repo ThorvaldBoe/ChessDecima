@@ -50,6 +50,9 @@ describe("local opponent search", () => {
     const markup = renderToStaticMarkup(createElement(GameScreen));
     expect(markup).toContain("id=\"bot-strength\"");
     expect(markup).toContain("for=\"bot-strength\">Difficulty</label>");
+    expect(markup).toContain("Looks one move ahead.");
+    expect(markup).toContain("Start game");
+    expect(markup).toContain("Larger touch board");
     for (const label of ["Beginner", "Casual", "Challenging", "Expert"]) expect(markup).toContain(`>${label}</option>`);
     expect(markup).not.toContain("two-ply search");
   });
