@@ -6,17 +6,17 @@ One change at a time. Each item below is a candidate change, not a promise or an
 |---|---|
 | bootstrap-decima | Complete: scaffold TS/React/Vite, engine-independent types, deterministic symmetric 10×10 setup, initial metadata catalogue, static read-only preview. Seed vectors, mirrored counts, subpath build checks. No moves. |
 | implement-piece-movement | Complete: orthodox non-pawn quiet/capture primitives and initial special pool with fixtures for edges, blockers and conditional captures. Catalogue visuals and information pages are included. No gameplay claim without king rules. |
-| implement-legal-play | Complete: pure versioned legal engine with alternating turns, capture-based attacks, king-safety filtering, pawns, extended en passant, promotion, long castling, undoable history, repetition and draw outcomes. The browser remains read-only. |
-| playable-browser-board | Next: interactive board, legal move hints, selection, orientation, piece guide, outcome, move history, restart/undo and promotion; controller integration and mobile/keyboard tests. No human-human mode required. Use local development harness for tests. |
-| local-bot-opponent | Local worker, beginner random and search, strength presets, side selection, safe fallback, cancellation and stale responses. Play complete games against bot with no external calls. |
+| implement-legal-play | Complete: pure versioned legal engine with alternating turns, capture-based attacks, king-safety filtering, pawns, extended en passant, promotion, long castling, undoable history, repetition and draw outcomes. |
+| playable-browser-board | Complete (PR #6): accessible responsive interactive board, engine-legal hints, orientation, promotion, outcome, move history, restart and turn-level undo. Includes a deterministic local worker baseline so MVP remains single-player. |
+| local-bot-opponent | Next: adjustable strength presets and bounded worker search, with legal fallback, stale-response handling and complete games against the computer. The current worker provides deterministic baseline replies; this change improves strength and controls. |
 | share-and-save | Versioned local persistence/recovery and seed-share URL, optional UTC deterministic daily setup if approved. Round-trip tests. |
-| deploy-pages | The bootstrap change upgrades the Pages workflow to publish the production Vite build; verify subpath behavior. Worker smoke belongs with the later bot milestone. |
+| deploy-pages | Complete: Pages publishes the production Vite build on main. Verify the worker and app under the project subpath in each relevant feature. |
 | expand-catalogue | Implement additional candidates with new primitives and test-gated eligibility, optional custom/draft and placement modes as separate changes. |
 | simulation-lab | Node self-play, seed/color-paired metrics and experimental variant comparison. No UI/backend required. |
 
 ## Playable MVP definition
 
-The owner can open a single URL in a modern browser, start a 10×10 game with the same two randomly drawn special types on both sides, choose white or black and a useful bot strength, consult accurate movement rules, complete checkmate or draw, restart/undo and share a setup. The engine prevents illegal moves and game-state corruption. All compute is local, UI remains responsive, and the game works under a GitHub Pages subpath. Local saving is proposed MVP convenience. No backend, human multiplayer, accounts, rankings, dedicated database, native apps, monetization or engine rating service.
+The owner can open a single URL in a modern browser, start a 10×10 game with the same two randomly drawn special types on both sides, choose white or black and a useful bot strength, consult accurate movement rules, complete checkmate or draw, restart/undo and share a setup. The board and baseline local opponent are implemented. Adjustable bot strength and search, saving and sharing remain. The engine prevents illegal moves and game-state corruption. All compute is local, UI remains responsive, and the game works under a GitHub Pages subpath. No backend, human multiplayer, accounts, rankings, dedicated database, native apps, monetization or engine rating service.
 
 ## Release gate
 
