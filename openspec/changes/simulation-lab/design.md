@@ -9,7 +9,7 @@ The TypeScript simulation module stays outside React and browser workers. For ea
 The simulation runner is synchronous and sequential for reproducibility and implementation simplicity. The Node CLI starts Vite in middleware mode and uses `ssrLoadModule` to import the project's TypeScript modules. It reads the named config file and writes only the requested JSON or CSV report to stdout; no output file or network access is needed.
 
 ## Results
-Preserve source order: variants in config order, seeds in config order, and A-white then A-black. Provide per-game seed, variant, color assignment, plies and terminal/capped result. Aggregate each participant's wins, draws, losses, points, average plies and results split by White/Black. CSV contains one row per participant and variant; JSON includes config identity and individual games. Capped games count separately and award no points.
+Preserve source order: variants in config order, seeds in config order, and A-white then A-black. Provide per-game seed, variant, color assignment, plies and terminal/capped result. Aggregate each participant's wins, draws, losses, points, average plies and results split by White/Black. Include the catalogue version and normalized ruleset options on each variant summary. CSV contains one row per participant and variant; JSON includes config identity and individual games. Capped games count separately and award no points.
 
 ## Limits and tradeoffs
 The CLI makes controlled small experiments easy but a sequence of games is CPU-bound. Keep it sequential, document the cap, and avoid claims about statistical confidence or competitive rating. The existing bot evaluator and engine remain the only gameplay implementations.
