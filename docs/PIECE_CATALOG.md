@@ -38,6 +38,8 @@ The Sentinel leaps exactly two squares in any of the eight directions, following
 
 All eight v2 specials have original illustrations and catalogue overview/detail pages. Orthodox and special pieces share an original SVG illustration system on the preview board, live board and catalogue. Their shared movement primitives feed the pure legal-play engine, which filters king-unsafe moves. Each side receives the same selected pair.
 
+The orthodox knight is drawn as a Staunton-inspired horse bust in side profile, seated on the same pedestal as the other pieces.
+
 ## Data-driven model guidance
 
 Support move/capture modes separately, ray direction, exact or max distance, leap offsets, blocking policy and screen policy. Expand orientations deterministically and deduplicate destinations. Piece definition also contains stable ID, display name, light/dark assets or labels, player-facing instruction, evaluation estimate, catalogue eligibility/version. Do not introduce a DSL interpreter or dynamic executable definitions; use typed validated data and a small set of primitives.

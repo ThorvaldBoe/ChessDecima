@@ -1,9 +1,9 @@
 ## 1. Artwork
-- [ ] 1.1 Replace the shared knight geometry with the classical horse bust.
-- [ ] 1.2 Update the illustration assertions for both knight palettes and the shared base.
-- [ ] 1.3 Inspect the rendered piece at mobile and desktop board sizes.
+- [x] 1.1 Replace the shared knight geometry with the classical horse bust.
+- [x] 1.2 Update the illustration assertions for both knight palettes and the shared base.
+- [x] 1.3 Inspect both palettes on light and dark squares at representative 34 px and 62 px board square sizes.
 
 ## 2. Verification and delivery
-- [ ] 2.1 Run tests, typecheck, build and strict OpenSpec validation.
+- [x] 2.1 Run tests, typecheck, build and strict OpenSpec validation.
 - [ ] 2.2 Review the diff and merge after CI passes.
-- [ ] 2.3 Archive the completed change on main and verify the Pages deployment.
+- [ ] 2.3 Archive the completed change on main.
