@@ -107,7 +107,7 @@ describe("setup seed links", () => {
   });
 
   it("keeps the Pages project path in the shared link", () => {
-    expect(createSeedShareUrl("https://example.github.io/ChessDecima/#/play", 42)).toBe("https://example.github.io/ChessDecima/#/play?seed=42&catalogue=catalogue-v2");
-    expect(createSeedShareUrl("https://example.github.io/ChessDecima/#/play", 42, "catalogue-v1")).toBe("https://example.github.io/ChessDecima/#/play?seed=42&catalogue=catalogue-v1");
+    expect(createSeedShareUrl("https://example.github.io/TenfoldChess/#/play", 42)).toBe("https://example.github.io/TenfoldChess/#/play?seed=42&catalogue=catalogue-v2");
+    expect(createSeedShareUrl("https://example.github.io/TenfoldChess/#/play", 42, "catalogue-v1")).toBe("https://example.github.io/TenfoldChess/#/play?seed=42&catalogue=catalogue-v1");
   });
 });

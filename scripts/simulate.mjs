@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { createServer } from "vite";
 
-const HELP = `Chess Decima offline self-play\n\nUsage: npm run simulate -- --config <file.json> [--format json|csv]\n\nThe config selects seeds, bot strengths, a ply cap and catalogue/ruleset variants.\nResults are written to stdout; capped games are not counted as draws.\n`;
+const HELP = `Tenfold Chess offline self-play\n\nUsage: npm run simulate -- --config <file.json> [--format json|csv]\n\nThe config selects seeds, bot strengths, a ply cap and catalogue/ruleset variants.\nResults are written to stdout; capped games are not counted as draws.\n`;
 
 function argumentsOf(args) {
   const result = { config: undefined, format: "json" };

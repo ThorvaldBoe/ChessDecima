@@ -56,8 +56,8 @@ export function App() {
   }, [setup]);
   const activeSpecials = setup.activeSpecialTypes.map(findSpecialPiece);
 
-  if (route.kind === "catalogue") return <main className="page-shell"><header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/">SETUP PREVIEW</a></header><CatalogueIndex /></main>;
-  if (route.kind === "piece" && route.id) return <main className="page-shell"><header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/pieces">ALL PIECES</a></header><PieceDetail id={route.id} /></main>;
+  if (route.kind === "catalogue") return <main className="page-shell"><header className="masthead"><a className="wordmark" href="#/">TENFOLD <span>CHESS</span></a><a className="masthead-note nav-link" href="#/">SETUP PREVIEW</a></header><CatalogueIndex /></main>;
+  if (route.kind === "piece" && route.id) return <main className="page-shell"><header className="masthead"><a className="wordmark" href="#/">TENFOLD <span>CHESS</span></a><a className="masthead-note nav-link" href="#/pieces">ALL PIECES</a></header><PieceDetail id={route.id} /></main>;
   if (typeof window !== "undefined" && (window.location.hash === "#/play" || window.location.hash.startsWith("#/play?"))) {
     const sharedSeed = parseSharedSeed(window.location.hash);
     return <GameScreen key={sharedSeed.kind === "valid" ? `seed-${sharedSeed.seed}-${sharedSeed.catalogueVersion}` : sharedSeed.kind} initialSeed={sharedSeed.kind === "valid" ? sharedSeed.seed : undefined} initialCatalogueVersion={sharedSeed.kind === "valid" ? sharedSeed.catalogueVersion : undefined} preferSharedSetup={sharedSeed.kind !== "absent"} invalidSharedSeed={sharedSeed.kind === "invalid"} />;
@@ -87,7 +87,7 @@ export function App() {
   return (
     <main className="page-shell landing-page">
       <header className="masthead">
-        <a className="wordmark" href="#/" aria-label="Chess Decima home">CHESS <span>DECIMA</span></a>
+        <a className="wordmark" href="#/" aria-label="Tenfold Chess home">TENFOLD <span>CHESS</span></a>
         <nav className="site-nav" aria-label="Main navigation">
           <a href="#how-it-works">How it works</a>
           <a href="#/pieces">The pieces</a>
@@ -102,7 +102,7 @@ export function App() {
           <p className="hero-lede">Ten files, ten ranks, and two new pieces shared by both sides. The goal is still checkmate. The opening is never quite the same.</p>
           <a className="hero-cta" href={playHref}>Play now <span aria-hidden="true">→</span></a>
           <p className="hero-note">Play against a local computer opponent. No account needed.</p>
-          <div className="hero-facts" aria-label="Chess Decima at a glance">
+          <div className="hero-facts" aria-label="Tenfold Chess at a glance">
             <span><strong>10 × 10</strong><small>board</small></span>
             <span><strong>2 shared</strong><small>special pieces</small></span>
             <span><strong>Checkmate</strong><small>still the goal</small></span>
@@ -157,15 +157,15 @@ export function App() {
       </section>
 
       <footer className="page-footer">
-        <span>Chess Decima · Setup {setup.catalogueVersion} · Seed {seed}</span>
-        <span><a href="#/pieces">Piece catalogue</a> · <a href="https://github.com/ThorvaldBoe/ChessDecima">GitHub project</a></span>
+        <span>Tenfold Chess · Setup {setup.catalogueVersion} · Seed {seed}</span>
+        <span><a href="#/pieces">Piece catalogue</a> · <a href="https://github.com/ThorvaldBoe/TenfoldChess">GitHub project</a></span>
       </footer>
     </main>
   );
 }
 
 function SetupBoard({ seed, piecesBySquare }: { readonly seed: number; readonly piecesBySquare: ReadonlyMap<string, PiecePlacement> }) {
-  return <div className="preview-board" aria-label={`Chess Decima setup preview for seed ${seed}`}>
+  return <div className="preview-board" aria-label={`Tenfold Chess setup preview for seed ${seed}`}>
     <div className="preview-files" aria-hidden="true">{BOARD_FILES.map((file) => <span key={file}>{file}</span>)}</div>
     <div className="preview-board-body">
       <div className="preview-ranks" aria-hidden="true">{Array.from({ length: 10 }, (_, row) => <span key={row}>{10 - row}</span>)}</div>

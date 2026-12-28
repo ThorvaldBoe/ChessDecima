@@ -15,7 +15,7 @@ Status: setup-preview, movement and pure legal-play engine milestones complete (
 2. Inspect the installed Node/OpenSpec versions and CLI help. If initialization is needed, initialize for Codex without overwriting the supplied change; validate the draft with the actual CLI.
 3. Resolve bootstrap choices from the handoff: proposed stack, ten pawns, seven-piece eligible catalogue, fixed d/g slots, ordered distinct selection, seed domain/algorithm, and preview presentation. Record the selected assumptions in the design and keep gameplay rule questions for later changes.
 4. Amend and validate the proposal, design, specs and tasks, then commit the proposal stage. Continue into implementation without waiting for routine owner approval.
-5. Establish the MIT license and verify the Pages holding page at `https://thorvaldboe.github.io/ChessDecima/`. Completed in the license-pages-foundation change.
+5. Establish the MIT license and verify the Pages holding page at `https://thorvaldboe.github.io/TenfoldChess/`. Completed in the license-pages-foundation change.
 
 ## Stage 1 — `bootstrap-decima` (complete)
 
@@ -26,7 +26,7 @@ Deliver a static React + strict TypeScript + Vite app, Vitest setup, pure determ
 - Construct mirrored armies and verify counts, corresponding files and empty squares.
 - Render coordinates, color-distinguishable pieces, the two special-piece descriptions and a clear preview-only status.
 - Support valid seed entry and new-seed generation; invalid input must preserve the current preview.
-- Configure static output for both root and `/ChessDecima/` paths.
+- Configure static output for both root and `/TenfoldChess/` paths.
 - Verify documented dev, typecheck, unit-test and production-build commands, including a served subpath smoke check. Reconcile OpenSpec tasks and scenarios with evidence.
 
 ## Stage 2 — movement primitives

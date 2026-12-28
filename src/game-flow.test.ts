@@ -48,7 +48,7 @@ describe("baseline browser game flow", () => {
   it("renders one accessible control for every board square", () => {
     const markup = renderToStaticMarkup(createElement(GameScreen));
     expect(markup.match(/role="gridcell"/g)).toHaveLength(100);
-    expect(markup).toContain("aria-label=\"Chess Decima game board\"");
+    expect(markup).toContain("aria-label=\"Tenfold Chess game board\"");
     expect(markup).toContain("Choose a game mode to begin");
   });
 });

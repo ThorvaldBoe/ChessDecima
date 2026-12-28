@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { App } from "./App";
 
-describe("Chess Decima landing page", () => {
+describe("Tenfold Chess landing page", () => {
   it("shows a square 100-cell setup preview and prominent play actions", () => {
     const html = renderToStaticMarkup(createElement(App));
     expect((html.match(/class="preview-square/g) ?? [])).toHaveLength(100);
@@ -14,6 +14,8 @@ describe("Chess Decima landing page", () => {
     expect(html).toContain("href=\"#/play?seed=42&amp;catalogue=catalogue-v2\"");
     expect(html).toContain('class="apply-button" type="submit" disabled="">Show</button>');
     expect(html).toContain('class="landing-hero"');
+    expect(html).toContain("aria-label=\"Tenfold Chess home\"");
+    expect(html).not.toContain("Chess Decima");
   });
 
   it("renders the black setup army with the dark piece palette", () => {

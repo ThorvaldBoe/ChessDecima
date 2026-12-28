@@ -24,6 +24,10 @@ The project SHALL use the `TenfoldChess` GitHub repository name and publish GitH
 - **WHEN** a visitor opens the project GitHub Pages URL under `/TenfoldChess/`
 - **THEN** the application loads its assets and renders the Tenfold Chess landing page.
 
+#### Scenario: Repository has the new name
+- **WHEN** a visitor views the project's GitHub repository
+- **THEN** its repository name is `TenfoldChess`.
+
 ### Requirement: Preserve local game data contracts
 The branding change SHALL preserve versioned ruleset IDs, setup/catalogue identifiers and the local saved-game storage key.
 
