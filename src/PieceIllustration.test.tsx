@@ -38,17 +38,18 @@ describe("original 2D piece illustrations", () => {
     expect(jester).not.toBe(queen);
   });
 
-  it("uses classic pawn, rook and horse-head knight silhouettes", () => {
+  it("uses classic pawn, symmetrical rook and upright horse-head knight silhouettes", () => {
     const pawn = renderToStaticMarkup(createElement(PieceIllustration, { type: "pawn", color: "white" }));
     const rook = renderToStaticMarkup(createElement(PieceIllustration, { type: "rook", color: "white" }));
     const knight = renderToStaticMarkup(createElement(PieceIllustration, { type: "knight", color: "white" }));
     expect(pawn).toContain('cx="32" cy="16" r="6.5"');
     expect(pawn).toContain("M28 24h8l2 4v5l7 14");
-    expect(rook).toContain("M15 11h10v8h5v-8h7v8h5v-8h10v16");
-    expect(knight).toContain("M14 52l4-9c2-5 6-8 12-11");
-    expect(knight).toContain('class="piece-art-nostril" d="M57 31h1"');
+    expect(rook).toContain("M14 11h10v8h5v-8h6v8h5v-8h10v16l-5 5v20H19V32l-5-5V11Z");
+    expect(knight).toContain("M14 52l5-9c3-5 8-8 16-11");
+    expect(knight).toContain("m39 21-6 2 6 4-5 2 6 4-5 3");
+    expect(knight).toContain('class="piece-art-nostril" d="M58 31h1"');
     expect((knight.match(/piece-art-eye/g) ?? [])).toHaveLength(1);
-    expect(knight).toContain('class="piece-art-eye" cx="49" cy="27"');
+    expect(knight).toContain('class="piece-art-eye" cx="53" cy="27"');
   });
 
   it("keeps every special in the same base, palette and outline system", () => {

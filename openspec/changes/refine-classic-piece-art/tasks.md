@@ -3,9 +3,9 @@
 - [x] 1.2 Specify Staunton profile and symmetry cues without copying a particular asset.
 
 ## Implementation
-- [ ] 2.1 Redraw the knight with an upright profile, clear muzzle, ears, mane, jaw and eye.
-- [ ] 2.2 Redraw the rook with centered, mirrored crenellations and body.
-- [ ] 2.3 Add focused SVG regression checks for both silhouettes.
+- [x] 2.1 Redraw the knight with an upright profile, clear muzzle, ears, mane, jaw and eye.
+- [x] 2.2 Redraw the rook with centered, mirrored crenellations and body.
+- [x] 2.3 Add focused SVG regression checks for both silhouettes.
 - [ ] 2.4 Run tests, typecheck, build, strict OpenSpec validation and visual review.
 
 ## Delivery
