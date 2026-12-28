@@ -3,6 +3,9 @@
 ## Why
 The published game board renders black pieces with the same pale fill as white pieces. The two armies are difficult to tell apart visually, especially on a phone.
 
+## What Changes
+Set each piece SVG's four palette variables from its color prop, and cover both palettes plus the rendered black setup army with regression tests. Existing color classes remain available for board and coordinate styling.
+
 ## Scope
 Make the SVG illustration's color explicit for both piece colors so every surface that renders a piece shows a dark filled black piece with light details, and a pale filled white piece with dark details. Add regression coverage for the rendered palette values and board color props.
 
