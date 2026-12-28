@@ -189,8 +189,8 @@ export function GameScreen(props: GameScreenProps = {}) {
   if (outcome.kind === "ongoing" && outcome.inCheck) status += " · Check";
 
   return <main className="page-shell game-shell">
-    <header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/pieces">PIECE CATALOGUE</a></header>
-    <section className="game-intro"><p className="eyebrow">TEN FILES. TEN RANKS.</p><h1>Play Chess Decima</h1><p className="intro-copy">Choose a local computer opponent or play together on one device. Both sides share the same randomly selected special pieces.</p>{startup.notice && <p className="field-help" role="status">{startup.notice}</p>}</section>
+    <header className="masthead"><a className="wordmark" href="#/">TENFOLD <span>CHESS</span></a><a className="masthead-note nav-link" href="#/pieces">PIECE CATALOGUE</a></header>
+    <section className="game-intro"><p className="eyebrow">TEN FILES. TEN RANKS.</p><h1>Play Tenfold Chess</h1><p className="intro-copy">Choose a local computer opponent or play together on one device. Both sides share the same randomly selected special pieces.</p>{startup.notice && <p className="field-help" role="status">{startup.notice}</p>}</section>
     <div className="game-layout">
       <section className="control-card game-setup-card" aria-labelledby="setup-title"><p className="eyebrow">NEW GAME</p><h2 id="setup-title">{started ? (gameMode === "computer" ? "Computer game" : "Pass and play") : "Choose how to play"}</h2>
         <label htmlFor="game-mode">Game mode</label><select id="game-mode" disabled={started} value={gameMode} onChange={(event) => setGameMode(event.currentTarget.value as GameMode)}><option value="computer">Play against computer</option><option value="pass-and-play">Pass and play</option></select>
@@ -209,7 +209,7 @@ export function GameScreen(props: GameScreenProps = {}) {
       </section>
       <section className="board-panel game-board-panel" aria-labelledby="game-board-title">
         <div className="panel-heading game-board-heading"><div><p className="eyebrow">SEED {seed}</p><h2 id="game-board-title">Game board</h2></div></div>
-        <div className={`board-frame game-board-frame${largeBoard ? " is-expanded" : ""}`}><div className="play-board" role="grid" aria-label="Chess Decima game board" aria-rowcount={10} aria-colcount={10}>
+        <div className={`board-frame game-board-frame${largeBoard ? " is-expanded" : ""}`}><div className="play-board" role="grid" aria-label="Tenfold Chess game board" aria-rowcount={10} aria-colcount={10}>
           {orderedSquares.map((square, index) => {
             const name = squareName(square), piece = bySquare.get(name), isSelected = selected && squareName(selected) === name;
             const targets = selectedMoves.filter((move) => squareName(move.to) === name);

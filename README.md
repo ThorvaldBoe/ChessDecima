@@ -1,8 +1,8 @@
-# Chess Decima
+# Tenfold Chess
 
 *Every game begins differently.*
 
-Chess Decima is an original chess variant on a 10 × 10 board. Both sides have ten pawns, the familiar chess back-rank pieces, and the same two selected special piece types.
+Tenfold Chess is an original chess variant on a 10 × 10 board. Both sides have ten pawns, the familiar chess back-rank pieces, and the same two selected special piece types.
 
 ## Current build
 
@@ -40,7 +40,7 @@ npm run typecheck
 npm run build
 ```
 
-The production app is written to `dist/` with the `/ChessDecima/` base path. GitHub Actions deploys that artifact to [GitHub Pages](https://thorvaldboe.github.io/ChessDecima/) from `main`.
+The production app is written to `dist/` with the `/TenfoldChess/` base path. GitHub Actions deploys that artifact to [GitHub Pages](https://thorvaldboe.github.io/TenfoldChess/) from `main`.
 
 ## Project direction
 

@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  Chess Decima is a greenfield 10x10 chess variant. Each army retains all
+  Tenfold Chess is an original 10x10 chess variant. Each army retains all
   orthodox back-rank pieces and receives the same two randomly selected
   special types. Deterministic gameplay after setup; checkmate objective.
   Browser-only single-player versus a locally running adjustable bot.

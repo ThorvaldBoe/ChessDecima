@@ -1,6 +1,6 @@
 # Initial Codex prompt
 
-We are building Chess Decima, an original expanded chess variant. Read AGENTS.md, README.md, all files under docs/, and openspec/config.yaml. Inspect the repository and the supplied draft OpenSpec change at openspec/changes/bootstrap-decima.
+We are building Tenfold Chess, an original expanded chess variant. Read AGENTS.md, README.md, all files under docs/, and openspec/config.yaml. Inspect the repository and the supplied draft OpenSpec change at openspec/changes/bootstrap-decima.
 
 Use the installed OpenSpec workflow. First verify its initialization and validate the draft against the actual CLI. If it is not initialized, initialize it for Codex without overwriting the supplied change. Follow AGENTS.md's autonomous method: make a proposal commit, implement in a separate commit, verify, open and merge a pull request, then archive without routine approval pauses.
 

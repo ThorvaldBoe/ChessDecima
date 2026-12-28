@@ -9,7 +9,7 @@ Status: setup, catalogue, legal-play engine, interactive board, four local bot p
 - Add two random special pieces to each back rank, drawn from a catalogue. Both sides get the same two types in corresponding positions, so neither gets a different starting army.
 - Preserve chess as the recognizable foundation; checkmate is the intended objective; randomness changes setup, not the game's move rules.
 - Client-only browser game, human versus adjustable-strength bot. No human multiplayer, backend, or accounts; GitHub Pages as initial host.
-- OpenSpec for development. Working title Chess Decima.
+- OpenSpec for development. Product name: Tenfold Chess.
 
 ## Implemented setup contract
 
