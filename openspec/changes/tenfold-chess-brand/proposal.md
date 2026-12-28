@@ -7,13 +7,13 @@ The owner selected Tenfold Chess as the product name after discovering name coll
 - Replace Chess Decima with Tenfold Chess in current visitor-facing application text, page metadata, README and current project documentation.
 - Update OpenSpec project context and add an implemented product-identity requirement.
 - Rename the npm package metadata to `tenfold-chess`.
-- Update the GitHub repository description to identify Tenfold Chess.
+- Rename the GitHub repository to `TenfoldChess`, update its description, and move GitHub Pages to the new repository path.
 
 ## Product impact
 This is a branding change only. Game rules, setup generation, piece artwork, bot behavior and game data formats do not change.
 
 ## Compatibility assumptions
-Keep the GitHub repository slug and GitHub Pages URL `/ChessDecima/` stable in this change. Keep versioned engine IDs such as `decima-v0`, existing seed links, and the local save storage key stable to avoid breaking stored games or shared links. The repository folder name is also unchanged.
+The owner confirmed there are no external links to preserve, so rename the GitHub repository to `TenfoldChess` and publish at `/TenfoldChess/`. Keep versioned engine IDs such as `decima-v0` and the local save storage key stable because they are internal data contracts; preserving them avoids invalidating saved browser games. The local checkout folder name is unchanged.
 
 ## Risks and trade-offs
-The old repository slug remains visible in URLs and technical identifiers. This avoids URL and data migration risk while the displayed product identity changes. A future repository/path migration can be handled separately if desired.
+The new repository slug changes the public Pages URL. Old external links will not be maintained, per the owner's direction. Existing locally saved games remain readable through their stable internal storage and ruleset identifiers.

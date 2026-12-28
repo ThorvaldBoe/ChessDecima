@@ -17,13 +17,16 @@ The application and current project materials SHALL identify the product as **Te
 - **THEN** the current product name is Tenfold Chess
 - **AND** versioned compatibility identifiers may retain their existing names.
 
-### Requirement: Preserve existing compatibility identifiers during rebrand
-The branding change SHALL preserve the existing repository path, versioned ruleset IDs, saved-game storage key and seed-link formats.
+### Requirement: Update project hosting identity
+The project SHALL use the `TenfoldChess` GitHub repository name and publish GitHub Pages at the matching project path.
+
+#### Scenario: Tenfold Chess Pages URL opens
+- **WHEN** a visitor opens the project GitHub Pages URL under `/TenfoldChess/`
+- **THEN** the application loads its assets and renders the Tenfold Chess landing page.
+
+### Requirement: Preserve local game data contracts
+The branding change SHALL preserve versioned ruleset IDs, setup/catalogue identifiers and the local saved-game storage key.
 
 #### Scenario: Existing saved game is reopened
 - **WHEN** a browser contains a game saved before the branding change
 - **THEN** the application can continue to locate and validate it using the existing storage key and format.
-
-#### Scenario: Existing seed link is opened
-- **WHEN** a visitor opens a previously shared Chess Decima Pages seed link
-- **THEN** the existing repository path and seed-link parameters remain supported.

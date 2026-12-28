@@ -6,12 +6,12 @@ Use the exact brand spelling **Tenfold Chess** in user-facing headings, navigati
 Update `openspec/config.yaml` to describe Tenfold Chess as the current product. Add a `product-identity` main spec so future work can distinguish the public name from compatibility identifiers.
 
 ## Compatibility boundary
-Do not rename the GitHub repository or change its Pages base path in this change. Preserve `/ChessDecima/` links, `decima-v0` ruleset identity, setup/catalogue identifiers, and `chess-decima.saved-game.v1`. These are operational or versioned identifiers; changing them would require redirects or migration logic unrelated to the public brand.
+Rename the GitHub repository to `TenfoldChess` and change the Vite/Pages base path to `/TenfoldChess/`. No old public links are required. Preserve the `decima-v0` ruleset identity, setup/catalogue identifiers, and `chess-decima.saved-game.v1` storage key because they are embedded in existing locally saved games and do not appear as the public product identity.
 
 ## Alternatives
-- Rename the GitHub repository and Pages path now: deferred because it changes published URLs and requires deployment/domain coordination.
+- Keep the repository slug and Pages path: rejected because the owner requested a full rename and confirmed old external links do not need to be preserved.
 - Rename all internal `decima` identifiers: rejected because ruleset and storage names are part of compatibility contracts.
 - Add a new logo or artwork: deferred; the current wordmark can carry the new name without changing the visual identity in this branding-only change.
 
 ## Validation
-Search active files for old public-facing copy, inspect rendered markup tests, run the full test suite, typecheck and production build, and validate the OpenSpec change strictly before and after implementation.
+Search active files for old public-facing copy and stale Pages paths, inspect rendered markup tests, run the full test suite, typecheck and production build, verify the generated artifact uses `/TenfoldChess/`, and validate the OpenSpec change strictly before and after implementation. After the repository rename, verify the live Pages deployment at the new URL.
