@@ -4,9 +4,17 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { GameScreen } from "./GameScreen";
 import { applyLegalMove, createGame, legalMoves, moveHistory } from "./engine/game";
 import { createSetup } from "./engine/setup";
-import { applyBaselineReply, chooseBaselineMove, formatMove, isCurrentBotReply, undoHumanDecision } from "./game-flow";
+import { applyBaselineReply, chooseBaselineMove, formatMove, isCurrentBotReply, isDirectPlayerTurn, shouldRequestBotReply, undoHumanDecision } from "./game-flow";
 
 describe("baseline browser game flow", () => {
+  it("allows the side to move in pass-and-play and only asks for bot replies in computer mode", () => {
+    expect(isDirectPlayerTurn("pass-and-play", "white", "black")).toBe(true);
+    expect(isDirectPlayerTurn("computer", "white", "black")).toBe(false);
+    expect(isDirectPlayerTurn("computer", "black", "black")).toBe(true);
+    expect(shouldRequestBotReply("pass-and-play", true)).toBe(false);
+    expect(shouldRequestBotReply("computer", true)).toBe(true);
+    expect(shouldRequestBotReply("computer", false)).toBe(false);
+  });
   it("chooses a deterministic legal move", () => {
     const game = createGame(createSetup(42));
     expect(chooseBaselineMove(game)).toEqual(chooseBaselineMove(game));
@@ -41,6 +49,6 @@ describe("baseline browser game flow", () => {
     const markup = renderToStaticMarkup(createElement(GameScreen));
     expect(markup.match(/role="gridcell"/g)).toHaveLength(100);
     expect(markup).toContain("aria-label=\"Chess Decima game board\"");
-    expect(markup).toContain("Choose a side to begin");
+    expect(markup).toContain("Choose a game mode to begin");
   });
 });

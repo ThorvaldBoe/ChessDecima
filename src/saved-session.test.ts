@@ -33,6 +33,21 @@ describe("versioned saved games", () => {
     expect(moveHistory(restored.game)).toEqual(moveHistory(game));
     expect(restored.humanColor).toBe("black");
     expect(restored.botStrength).toBe("challenging");
+    expect(restored.gameMode).toBe("computer");
+  });
+
+  it("round trips pass-and-play and restores saves without a mode as computer games", () => {
+    const game = createGame(createSetup(42));
+    const hotseat = parseSavedSession(serializeSavedSession(game, "white", "casual", "pass-and-play"));
+    expect(hotseat.gameMode).toBe("pass-and-play");
+    const legacy = JSON.parse(serializeSavedSession(game, "black", "expert")) as Record<string, unknown>;
+    delete legacy.gameMode;
+    expect(parseSavedSession(JSON.stringify(legacy))).toMatchObject({ gameMode: "computer", humanColor: "black", botStrength: "expert" });
+  });
+
+  it("rejects an unknown saved game mode", () => {
+    const saved = JSON.parse(serializeSavedSession(createGame(createSetup(42)), "white", "casual")) as Record<string, unknown>;
+    expect(() => parseSavedSession(JSON.stringify({ ...saved, gameMode: "online" }))).toThrow("invalid game mode");
   });
 
   it("replays and preserves a terminal draw", () => {

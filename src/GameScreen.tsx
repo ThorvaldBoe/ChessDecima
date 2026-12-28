@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { PieceIllustration } from "./PieceIllustration";
 import { SPECIAL_CATALOGUE } from "./engine/catalogue";
-import { applyLegalMove, createGame, currentPosition, getGameOutcome, legalMoves, moveHistory } from "./engine/game";
+import { applyLegalMove, createGame, currentPosition, getGameOutcome, legalMoves, moveHistory, undoLastMove } from "./engine/game";
 import type { GameMove, GameState } from "./engine/game-model";
 import { BOARD_FILES, createSetup, squareName, type Color, type PiecePlacement, type PieceType, type Square } from "./engine/setup";
-import { formatMove, isCurrentBotReply, undoHumanDecision } from "./game-flow";
+import { formatMove, isCurrentBotReply, isDirectPlayerTurn, shouldRequestBotReply, undoHumanDecision } from "./game-flow";
 import type { BotStrength } from "./bot-search";
 import { CATALOGUE_VERSION, type SupportedCatalogueVersion } from "./engine/catalogue";
 import { createSeedShareUrl } from "./game-links";
-import { readStoredSession, writeStoredSession, type SavedSession } from "./saved-session";
+import { readStoredSession, writeStoredSession, type GameMode, type SavedSession } from "./saved-session";
 import { createRandomSeed } from "./random-seed";
 const LABEL: Partial<Record<PieceType, string>> = { pawn: "P", rook: "R", knight: "N", bishop: "B", queen: "Q", king: "K" };
 const STRENGTH_HINT: Readonly<Record<BotStrength, string>> = {
@@ -40,6 +40,7 @@ export function GameScreen(props: GameScreenProps = {}) {
   const [seed, setSeed] = useState(startup.session?.game.setup.seed ?? startup.seed);
   const catalogueVersion = startup.catalogueVersion;
   const [human, setHuman] = useState<Color>(startup.session?.humanColor ?? "white");
+  const [gameMode, setGameMode] = useState<GameMode>(startup.session?.gameMode ?? "computer");
   const [strength, setStrength] = useState<BotStrength>(startup.session?.botStrength ?? "casual");
   const [started, setStarted] = useState(Boolean(startup.session));
   const [largeBoard, setLargeBoard] = useState(false);
@@ -56,7 +57,7 @@ export function GameScreen(props: GameScreenProps = {}) {
   const squareRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const position = currentPosition(game);
   const outcome = getGameOutcome(game);
-  const allowed = started && !thinking && outcome.kind === "ongoing" && position.sideToMove === human;
+  const allowed = started && !thinking && outcome.kind === "ongoing" && isDirectPlayerTurn(gameMode, human, position.sideToMove);
   const moves = useMemo(() => legalMoves(game), [game]);
   const selectedMoves = selected ? moves.filter((move) => squareName(move.from) === squareName(selected)) : [];
   const bySquare = useMemo(() => new Map(position.pieces.map((piece) => [squareName(piece.square), piece])), [position]);
@@ -65,12 +66,12 @@ export function GameScreen(props: GameScreenProps = {}) {
 
   useEffect(() => {
     if (!started || typeof window === "undefined") return;
-    try { setWorkerError(writeStoredSession(window.localStorage, game, human, strength) ?? ""); }
+    try { setWorkerError(writeStoredSession(window.localStorage, game, human, strength, gameMode) ?? ""); }
     catch { setWorkerError("This game is still playable, but browser storage could not save it."); }
-  }, [game, human, strength, started]);
+  }, [game, human, strength, gameMode, started]);
 
   useEffect(() => {
-    if (!startup.session || position.sideToMove === human || outcome.kind !== "ongoing") return;
+    if (!startup.session || startup.session.gameMode === "pass-and-play" || position.sideToMove === human || outcome.kind !== "ongoing") return;
     const worker = new Worker(new URL("./baseline-bot.worker.ts", import.meta.url), { type: "module" });
     workerRef.current = worker;
     requestReply(game, strength);
@@ -92,12 +93,13 @@ export function GameScreen(props: GameScreenProps = {}) {
     }
   }
 
-  function startGame(color = human, nextSeed = seed) {
+  function startGame(color = human, nextSeed = seed, mode = gameMode) {
     workerRef.current?.terminate();
-    workerRef.current = new Worker(new URL("./baseline-bot.worker.ts", import.meta.url), { type: "module" });
+    workerRef.current = mode === "computer" ? new Worker(new URL("./baseline-bot.worker.ts", import.meta.url), { type: "module" }) : null;
     requestRef.current += 1;
     revisionRef.current += 1;
     setHuman(color);
+    setGameMode(mode);
     setSeed(nextSeed);
     setSelected(undefined);
     setPromotion(undefined);
@@ -106,7 +108,7 @@ export function GameScreen(props: GameScreenProps = {}) {
     setStarted(true);
     const initial = createGame(createSetup(nextSeed, { catalogueVersion }));
     setGame(initial);
-    if (color === "black") requestReply(initial, strength);
+    if (shouldRequestBotReply(mode, color === "black")) requestReply(initial, strength);
   }
 
   function changeSettings() {
@@ -144,7 +146,7 @@ export function GameScreen(props: GameScreenProps = {}) {
     setGame(next);
     setSelected(undefined);
     setPromotion(undefined);
-    if (getGameOutcome(next).kind === "ongoing") requestReply(next, strength);
+    if (shouldRequestBotReply(gameMode, getGameOutcome(next).kind === "ongoing")) requestReply(next, strength);
   }
 
   function activate(square: Square) {
@@ -156,7 +158,7 @@ export function GameScreen(props: GameScreenProps = {}) {
       if (candidates.length > 1 && candidates.every((move) => move.promotion)) { setPromotion(candidates); return; }
       if (candidates.length === 1) { commit(candidates[0]!); return; }
     }
-    if (piece?.color === human) setSelected(square);
+    if (piece?.color === (gameMode === "pass-and-play" ? position.sideToMove : human)) setSelected(square);
     else setSelected(undefined);
   }
 
@@ -172,36 +174,38 @@ export function GameScreen(props: GameScreenProps = {}) {
       squareRefs.current[next]?.focus();
     } else if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      activate(squareAt(index, human === "white"));
+      activate(squareAt(index, gameMode === "pass-and-play" || human === "white"));
     }
   }
 
-  const orderedSquares = Array.from({ length: 100 }, (_, index) => squareAt(index, human === "white"));
+  const orderedSquares = Array.from({ length: 100 }, (_, index) => squareAt(index, gameMode === "pass-and-play" || human === "white"));
   const lastMove = game.history.at(-1)?.move;
   const checkedKing = outcome.kind === "ongoing" && outcome.inCheck ? position.pieces.find((piece) => piece.type === "king" && piece.color === position.sideToMove) : undefined;
   const history = moveHistory(game);
 
-  let status = started ? (thinking ? "Opponent is thinking…" : position.sideToMove === human ? "Your move" : "Opponent to move") : "Choose a side to begin";
+  let status = started ? (gameMode === "pass-and-play" ? `${cap(position.sideToMove)} to move` : thinking ? "Opponent is thinking…" : position.sideToMove === human ? "Your move" : "Opponent to move") : "Choose a game mode to begin";
   if (outcome.kind === "checkmate") status = `${cap(outcome.winner)} wins by checkmate`;
   if (outcome.kind === "draw") status = outcome.reason === "stalemate" ? "Draw by stalemate" : `Draw: ${outcome.reason.replaceAll("-", " ")}`;
   if (outcome.kind === "ongoing" && outcome.inCheck) status += " · Check";
 
   return <main className="page-shell game-shell">
     <header className="masthead"><a className="wordmark" href="#/">CHESS <span>DECIMA</span></a><a className="masthead-note nav-link" href="#/pieces">PIECE CATALOGUE</a></header>
-    <section className="game-intro"><p className="eyebrow">TEN FILES. TEN RANKS.</p><h1>Play Chess Decima</h1><p className="intro-copy">A local computer opponent with four difficulty levels. Both sides share the same randomly selected special pieces.</p>{startup.notice && <p className="field-help" role="status">{startup.notice}</p>}</section>
+    <section className="game-intro"><p className="eyebrow">TEN FILES. TEN RANKS.</p><h1>Play Chess Decima</h1><p className="intro-copy">Choose a local computer opponent or play together on one device. Both sides share the same randomly selected special pieces.</p>{startup.notice && <p className="field-help" role="status">{startup.notice}</p>}</section>
     <div className="game-layout">
-      <section className="control-card game-setup-card" aria-labelledby="setup-title"><p className="eyebrow">NEW GAME</p><h2 id="setup-title">Choose your side</h2>
-        <div className="color-choice"><button type="button" disabled={started} aria-pressed={human === "white"} onClick={() => setHuman("white")}>White</button><button type="button" disabled={started} aria-pressed={human === "black"} onClick={() => setHuman("black")}>Black</button></div>
+      <section className="control-card game-setup-card" aria-labelledby="setup-title"><p className="eyebrow">NEW GAME</p><h2 id="setup-title">{started ? (gameMode === "computer" ? "Computer game" : "Pass and play") : "Choose how to play"}</h2>
+        <label htmlFor="game-mode">Game mode</label><select id="game-mode" disabled={started} value={gameMode} onChange={(event) => setGameMode(event.currentTarget.value as GameMode)}><option value="computer">Play against computer</option><option value="pass-and-play">Pass and play</option></select>
+        {gameMode === "computer" && <><label htmlFor="human-side">Your side</label><div className="color-choice"><button id="human-side" type="button" disabled={started} aria-pressed={human === "white"} onClick={() => setHuman("white")}>White</button><button type="button" disabled={started} aria-pressed={human === "black"} onClick={() => setHuman("black")}>Black</button></div>
         <label htmlFor="bot-strength">Difficulty</label><select id="bot-strength" disabled={started} value={strength} onChange={(event) => setStrength(event.currentTarget.value as BotStrength)}><option value="beginner">Beginner</option><option value="casual">Casual</option><option value="challenging">Challenging</option><option value="expert">Expert</option></select>
-        <p className="difficulty-hint" aria-live="polite">{STRENGTH_HINT[strength]}</p>
-        <button className="primary-action" type="button" onClick={() => startGame(human, seed)}>{started ? "Restart game" : "Start game"}</button>
+        <p className="difficulty-hint" aria-live="polite">{STRENGTH_HINT[strength]}</p></>}
+        {gameMode === "pass-and-play" && <p className="field-help">Two players share this device. White moves first.</p>}
+        <button className="primary-action" type="button" onClick={() => startGame(human, seed, gameMode)}>{started ? "Restart game" : "Start game"}</button>
         {started && <button className="settings-action" type="button" onClick={changeSettings}>Change game settings</button>}
-        {started && <div className="game-actions"><button type="button" disabled={thinking || game.history.length <= 1} onClick={() => { setGame(undoHumanDecision(game, human)); setSelected(undefined); }}>Undo turn</button></div>}
+        {started && <div className="game-actions"><button type="button" disabled={thinking || game.history.length <= 1} onClick={() => { setGame(gameMode === "pass-and-play" ? undoLastMove(game) : undoHumanDecision(game, human)); setSelected(undefined); }}>Undo {gameMode === "pass-and-play" ? "move" : "turn"}</button></div>}
         <details className="setup-options"><summary>Setup seed</summary><div className="setup-options-fields">
           <label htmlFor="game-seed">Setup seed</label><input id="game-seed" inputMode="numeric" value={seed} onChange={(e) => { const n = Number(e.currentTarget.value); if (Number.isInteger(n) && n >= 0 && n <= 0xffff_ffff) setSeed(n); }} />
           <button className="random-seed-button" type="button" onClick={() => setSeed(createRandomSeed())}>Generate random seed</button>
         </div></details>
-        <p className="turn-guidance" aria-live="polite"><strong>{status}</strong><span>{!started ? "Choose your side and settings, then start the game." : outcome.kind !== "ongoing" ? "Start a new game or review the moves." : thinking ? "Wait for the opponent's reply." : position.sideToMove === human ? "Select one of your pieces to see its legal moves." : "The opponent is to move."}</span></p>
+        <p className="turn-guidance" aria-live="polite"><strong>{status}</strong><span>{!started ? "Choose a mode and start the game." : outcome.kind !== "ongoing" ? "Start a new game or review the moves." : thinking ? "Wait for the opponent's reply." : gameMode === "pass-and-play" ? `Pass the device to ${cap(position.sideToMove)}, then select a piece.` : position.sideToMove === human ? "Select one of your pieces to see its legal moves." : "The opponent is to move."}</span></p>
       </section>
       <section className="board-panel game-board-panel" aria-labelledby="game-board-title">
         <div className="panel-heading game-board-heading"><div><p className="eyebrow">SEED {seed}</p><h2 id="game-board-title">Game board</h2></div></div>
@@ -224,7 +228,7 @@ export function GameScreen(props: GameScreenProps = {}) {
         </div></div>
         <button className="board-size-toggle" type="button" aria-pressed={largeBoard} onClick={() => setLargeBoard((value) => !value)}>{largeBoard ? "Fit board to screen" : "Larger touch board"}</button>
         {largeBoard && <p className="board-scroll-help" role="status">Swipe sideways inside the board to see every file.</p>}
-        <p className="board-caption">{human === "white" ? "White" : "Black"} at the bottom · Select a piece to see legal moves</p>
+        <p className="board-caption">{gameMode === "pass-and-play" ? "White at the bottom" : `${human === "white" ? "White" : "Black"} at the bottom`} · Select a piece to see legal moves</p>
       </section>
       <aside className="game-controls">
         <section className="control-card move-history-card"><p className="eyebrow">MOVE HISTORY</p><h2>Moves</h2>{history.length === 0 ? <p className="move-list-empty">Start the game to see your moves here.</p> : <ol className="move-list" aria-label="Move history">{history.map((move, index) => <li key={`${index}-${formatMove(move)}`}><span>{Math.floor(index / 2) + 1}{index % 2 ? "…" : "."}</span>{formatMove(move)}</li>)}</ol>}{workerError && <p role="alert" className="form-error">{workerError}</p>}</section>
@@ -232,7 +236,7 @@ export function GameScreen(props: GameScreenProps = {}) {
       </aside>
     </div>
     {promotion && <div className="dialog-backdrop"><section role="dialog" aria-modal="true" aria-labelledby="promotion-title" className="promotion-dialog"><h2 id="promotion-title">Promote pawn</h2><p>Choose the piece for your promotion.</p><div className="promotion-choices">{promotion.map((move) => <button key={move.promotion} type="button" onClick={() => commit(move)}>{move.promotion && pieceLabel(move.promotion)}</button>)}</div><button type="button" onClick={() => setPromotion(undefined)}>Cancel</button></section></div>}
-    <footer className="page-footer"><span>Human vs local opponent · Auto-saved on this device</span><span><a href="#/">Setup preview</a> · <a href="#/pieces">Piece catalogue</a></span></footer>
+    <footer className="page-footer"><span>{gameMode === "pass-and-play" ? "Pass and play" : "Human vs local opponent"} · Auto-saved on this device</span><span><a href="#/">Setup preview</a> · <a href="#/pieces">Piece catalogue</a></span></footer>
   </main>;
 }
 

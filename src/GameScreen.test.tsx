@@ -8,10 +8,12 @@ describe("game screen setup and turn cues", () => {
     const html = renderToStaticMarkup(createElement(GameScreen));
     expect(html.indexOf("game-setup-card")).toBeLessThan(html.indexOf("game-board-panel"));
     expect(html.indexOf("game-board-panel")).toBeLessThan(html.indexOf("game-controls"));
-    expect(html).toContain("Choose your side and settings, then start the game.");
+    expect(html).toContain("Choose a mode and start the game.");
     expect(html).toContain("Start the game to see your moves here.");
     expect(html).toContain("<summary>Setup seed</summary>");
     expect(html).toContain('id="bot-strength"');
+    expect(html).toContain('id="game-mode"');
+    expect(html).toContain("Pass and play");
     expect(html).toContain('id="game-seed"');
     expect(html).toContain("Generate random seed");
     expect(html).not.toContain("Next seed");
