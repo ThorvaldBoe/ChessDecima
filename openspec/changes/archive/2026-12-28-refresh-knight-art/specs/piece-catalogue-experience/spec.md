@@ -10,6 +10,11 @@ The app SHALL provide an overview and detail view for every current special piec
 - **AND** the neck flows into the shared base without a strong diagonal lean
 - **AND** the artwork retains the existing flat vector treatment
 
+#### Scenario: Recognize a symmetrical rook
+- **GIVEN** the rook is displayed at board size in either color
+- **WHEN** a player sees its illustration
+- **THEN** its tower body is centered and its left and right crenellations visibly mirror each other
+
 #### Scenario: Preserve the shared illustration style
 - **GIVEN** the refreshed knight is rendered in either color or application surface
 - **WHEN** it appears beside other orthodox or special pieces
