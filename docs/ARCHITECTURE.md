@@ -41,6 +41,7 @@ Run all expensive search in a dedicated Web Worker. Version worker message input
 - Original board visual style, responsive touch and keyboard; accessible square coordinates, legal destinations, selected square, last move, check indicator; side-to-move and terminal result. Different visual identities for special pieces of each color and an always-available movement/capture guide.
 - Click/tap source then destination (drag optional), promotion choice dialog, move list, undo to the human's previous decision, restart. Black opening move and bot-pending input lock are implemented. Games are not persisted yet.
 - The active game and selected side/preset auto-save in one versioned local-storage slot. Restore validates setup and rules, then replays every move through the legal engine; invalid data or unavailable storage leaves the app usable with a status message. Seed links use `#/play?seed=...&catalogue=...` and start a fresh game. No account or server. Daily UTC challenge remains optional future work.
+- The landing page visitor counter records one `/TenfoldChess/` visit per app load through Page Views API, then displays that path's aggregate count. The API deduplicates visitors for 30 minutes. If its tracking or count request fails, the footer reports the count as unavailable and the chess app continues to work.
 - Keep rendering fast on smaller screens; no remote font/image dependency required; original SVG or other clearly licensed assets (actual file/art creation is a later decision).
 
 ## Static deployment

@@ -14,6 +14,7 @@ describe("Tenfold Chess landing page", () => {
     expect(html).toContain("href=\"#/play?seed=42&amp;catalogue=catalogue-v2\"");
     expect(html).toContain('class="apply-button" type="submit" disabled="">Show</button>');
     expect(html).toContain('class="landing-hero"');
+    expect(html).toContain('class="visitor-count" aria-live="polite">Visitors …</span>');
     expect(html).toContain("aria-label=\"Tenfold Chess home\"");
     expect(html).not.toContain("Chess Decima");
   });

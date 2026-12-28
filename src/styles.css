@@ -146,6 +146,8 @@ h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Playfair Display", Georg
 .landing-final-cta h2 { font-size: clamp(22px, 3vw, 31px); }
 .landing-final-cta .hero-cta { flex: 0 0 auto; margin-top: 0; }
 .page-footer { display: flex; justify-content: space-between; gap: 15px; padding: 20px 0 28px; color: #78837d; font: 10px var(--mono); }
+.page-footer-links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.visitor-count { color: #53685a; }
 .page-footer a, .rules-note a { color: #355744; }
 .page-footer a { text-underline-offset: 3px; }
 .nav-link { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }

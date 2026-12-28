@@ -5,6 +5,7 @@ import { GameScreen } from "./GameScreen";
 import { parseSharedSeed } from "./game-links";
 import { BOARD_FILES, createSetup, squareName, type OrthodoxPieceType, type PiecePlacement, type PieceType, type Square } from "./engine/setup";
 import { PieceIllustration } from "./PieceIllustration";
+import { trackVisitorAndReadCount } from "./page-views";
 import "./styles.css";
 
 const DEFAULT_SEED = 42;
@@ -39,6 +40,18 @@ function randomSeed(): number {
 }
 
 export function App() {
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
+  const [visitorCountUnavailable, setVisitorCountUnavailable] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void trackVisitorAndReadCount().then((count) => {
+      if (active) setVisitorCount(count);
+    }).catch(() => {
+      if (active) setVisitorCountUnavailable(true);
+    });
+    return () => { active = false; };
+  }, []);
+
   const [route, setRoute] = useState(() => resolveCatalogueRoute(typeof window === "undefined" ? "" : window.location.hash));
   useEffect(() => {
     const updateRoute = () => setRoute(resolveCatalogueRoute(window.location.hash));
@@ -158,7 +171,11 @@ export function App() {
 
       <footer className="page-footer">
         <span>Tenfold Chess · Setup {setup.catalogueVersion} · Seed {seed}</span>
-        <span><a href="#/pieces">Piece catalogue</a> · <a href="https://github.com/ThorvaldBoe/TenfoldChess">GitHub project</a></span>
+        <span className="page-footer-links">
+          <span className="visitor-count" aria-live="polite">{visitorCountUnavailable ? "Visitors unavailable" : visitorCount === null ? "Visitors …" : `Visitors ${visitorCount.toLocaleString()}`}</span>
+          <a href="#/pieces">Piece catalogue</a>
+          <a href="https://github.com/ThorvaldBoe/TenfoldChess">GitHub project</a>
+        </span>
       </footer>
     </main>
   );
