@@ -7,7 +7,19 @@ type OrthodoxPieceType = "pawn" | "rook" | "knight" | "bishop" | "queen" | "king
 const ORTHODOX_ART: Record<OrthodoxPieceType, ReactNode> = {
   pawn: <><circle className="piece-art-shape" cx="32" cy="16" r="6.5" /><path className="piece-art-shape" d="M28 24h8l2 4v5l7 14c1 2 0 4-3 4H22c-3 0-4-2-3-4l7-14v-5l2-4Z" /><path className="piece-art-detail" d="M26 29h12M24 39h16M22 46h20" /></>,
   rook: <><path className="piece-art-shape" d="M14 11h10v8h5v-8h6v8h5v-8h10v16l-5 5v20H19V32l-5-5V11Z" /><path className="piece-art-detail" d="M19 32h26M23 38h18M23 46h18" /></>,
-  knight: <><path className="piece-art-shape" d="M15 56c2-6 3-10 3-14-3-2-6-5-8-8-2-2-2-5 1-6l7-1c2-4 6-5 10-5 2-3 2-8 1-13 0-2 2-2 3 0l4 9c1-2 1-4 1-6 0-2 2-2 3 0l3 8c3 2 5 5 6 9 1 4-1 7-4 9-2 4-5 7-9 9-2 4 0 8 4 12l7 5-3 6H15l-3-5 3-6Z" /><path className="piece-art-detail" d="M12 33c3 3 6 5 10 6 4 1 8 0 12-3m-14-9c3-2 6-3 10-3m8-3c3 2 5 5 6 8m-7 5c2 2 5 3 8 3m-14 9c3 1 6 1 9 0m-15 8h26" /><path className="piece-art-nostril" d="M11 31h2" /><circle className="piece-art-eye" cx="20" cy="27" r="1.8" /></>,
+  knight: <>
+    <path
+      className="piece-art-shape"
+      d="M21 52
+         C22 46 26 42 31 37 C34 34 35 31 35 28
+         C32 32 29 34 24 35 L19 40 Q17 42 14 40 L10 37 Q8 35 10 32
+         L21 20 Q23 17 27 15 L27 8 Q31 9 34 15
+         C48 17 55 28 51 39 C49 45 46 49 43 52 Z"
+    />
+    <path className="piece-art-detail" d="M38 21 C45 25 48 33 44 41" />
+    <circle className="piece-art-eye" cx="27" cy="23" r="1.7" />
+    <path className="piece-art-nostril" d="M14 34l2-1" />
+  </>,
   bishop: <><path className="piece-art-shape" d="M32 9c-8 7-12 14-10 22l4 5-5 16h22l-5-16 4-5c2-8-2-15-10-22Z" /><path className="piece-art-detail" d="m36 15-9 12M25 34h14M23 44h18" /></>,
   queen: <><path className="piece-art-shape" d="m17 22 8 7 7-13 7 13 8-7-4 30H21l-4-30Z" /><circle className="piece-art-shape" cx="17" cy="18" r="3.5" /><circle className="piece-art-shape" cx="32" cy="12" r="3.5" /><circle className="piece-art-shape" cx="47" cy="18" r="3.5" /><path className="piece-art-detail" d="M22 41h20M25 48h14" /></>,
   king: <><path className="piece-art-shape" d="m19 29 7 5 6-10 6 10 7-5-3 23H22l-3-23Z" /><path className="piece-art-shape" d="M29 11h6v7h7v6h-7v6h-6v-6h-7v-6h7v-7Z" /><path className="piece-art-detail" d="M24 43h16" /></>,
