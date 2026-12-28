@@ -1,6 +1,15 @@
 import { applyLegalMove, currentPosition, legalMoves, undoLastMove } from "./engine/game";
 import type { GameMove, GameState } from "./engine/game-model";
 import { squareName, type Color } from "./engine/setup";
+import type { GameMode } from "./saved-session";
+
+export function isDirectPlayerTurn(mode: GameMode, human: Color, sideToMove: Color): boolean {
+  return mode === "pass-and-play" || human === sideToMove;
+}
+
+export function shouldRequestBotReply(mode: GameMode, gameOngoing: boolean): boolean {
+  return mode === "computer" && gameOngoing;
+}
 
 export function chooseBaselineMove(game: GameState): GameMove | undefined {
   const moves = legalMoves(game);

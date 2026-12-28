@@ -9,11 +9,13 @@ export const SAVE_SCHEMA_VERSION = 1 as const;
 export const SAVE_STORAGE_KEY = "chess-decima.saved-game.v1";
 export const MAX_SAVED_PLIES = 10_000;
 export const MAX_SAVED_CHARACTERS = 2_000_000;
+export type GameMode = "computer" | "pass-and-play";
 
 export interface SavedSession {
   readonly game: GameState;
   readonly humanColor: Color;
   readonly botStrength: BotStrength;
+  readonly gameMode: GameMode;
 }
 export interface BrowserStoragePort {
   getItem(key: string): string | null;
@@ -27,6 +29,7 @@ interface SaveEnvelope {
   readonly moves: readonly GameMove[];
   readonly humanColor: Color;
   readonly botStrength: BotStrength;
+  readonly gameMode?: GameMode;
 }
 
 export class SavedSessionError extends Error {
@@ -51,10 +54,10 @@ function isMove(value: unknown): value is GameMove {
   return value.special === undefined || value.special === "en-passant" || value.special === "castle-queen-side" || value.special === "castle-king-side";
 }
 
-export function serializeSavedSession(game: GameState, humanColor: Color, botStrength: BotStrength): string {
+export function serializeSavedSession(game: GameState, humanColor: Color, botStrength: BotStrength, gameMode: GameMode = "computer"): string {
   const moves = moveHistory(game);
   if (moves.length > MAX_SAVED_PLIES) throw new SavedSessionError("This game is too long to save in the browser.");
-  const envelope: SaveEnvelope = { schemaVersion: SAVE_SCHEMA_VERSION, setup: game.setup, ruleset: game.ruleset, moves, humanColor, botStrength };
+  const envelope: SaveEnvelope = { schemaVersion: SAVE_SCHEMA_VERSION, setup: game.setup, ruleset: game.ruleset, moves, humanColor, botStrength, gameMode };
   return JSON.stringify(envelope);
 }
 
@@ -66,6 +69,7 @@ export function parseSavedSession(serialized: string): SavedSession {
   if (!isRecord(value) || value.schemaVersion !== SAVE_SCHEMA_VERSION) throw new SavedSessionError("The saved game uses an unsupported format version.");
   if (value.humanColor !== "white" && value.humanColor !== "black") throw new SavedSessionError("The saved game has an invalid player color.");
   if (value.botStrength !== "beginner" && value.botStrength !== "casual" && value.botStrength !== "challenging" && value.botStrength !== "expert") throw new SavedSessionError("The saved game has an invalid opponent preset.");
+  if (value.gameMode !== undefined && value.gameMode !== "computer" && value.gameMode !== "pass-and-play") throw new SavedSessionError("The saved game has an invalid game mode.");
   if (!Array.isArray(value.moves) || value.moves.length > MAX_SAVED_PLIES || !value.moves.every(isMove)) throw new SavedSessionError("The saved game contains an invalid move list.");
   if (!isRecord(value.ruleset)) throw new SavedSessionError("The saved game has an invalid ruleset.");
 
@@ -78,7 +82,7 @@ export function parseSavedSession(serialized: string): SavedSession {
   } catch (error) {
     throw new SavedSessionError(error instanceof Error ? `The saved game could not be restored: ${error.message}` : "The saved game could not be restored.");
   }
-  return { game, humanColor: value.humanColor, botStrength: value.botStrength };
+  return { game, humanColor: value.humanColor, botStrength: value.botStrength, gameMode: value.gameMode ?? "computer" };
 }
 
 export function readStoredSession(storage: BrowserStoragePort): { readonly session?: SavedSession; readonly error?: string } {
@@ -90,7 +94,7 @@ export function readStoredSession(storage: BrowserStoragePort): { readonly sessi
   }
 }
 
-export function writeStoredSession(storage: BrowserStoragePort, game: GameState, humanColor: Color, botStrength: BotStrength): string | undefined {
-  try { storage.setItem(SAVE_STORAGE_KEY, serializeSavedSession(game, humanColor, botStrength)); return undefined; }
+export function writeStoredSession(storage: BrowserStoragePort, game: GameState, humanColor: Color, botStrength: BotStrength, gameMode: GameMode = "computer"): string | undefined {
+  try { storage.setItem(SAVE_STORAGE_KEY, serializeSavedSession(game, humanColor, botStrength, gameMode)); return undefined; }
   catch { return "This game is still playable, but browser storage could not save it."; }
 }
