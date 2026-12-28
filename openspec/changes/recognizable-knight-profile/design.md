@@ -1,14 +1,5 @@
-# Design: Equine head profile
+# Design: Staunton-inspired knight
 
-## Chosen approach
-Replace only the knight shape and detail paths in `ORTHODOX_ART`, keeping the 64×72 viewBox, class hooks, shared base and palette. Orient the horse facing left. Give it a sloped forehead, long tapering face and muzzle that ends level rather than curling upward. Define the lower jaw and cheek with one broad inner contour. Draw one dominant ear and a shorter far ear close behind it so they read as ears rather than a row of spikes. Shape the poll into a smooth swept mane that descends along the rear of the neck; avoid a spiky crest. Let the neck curve down and widen into the common base.
+Draw the knight directly in the existing 64 × 72 SVG coordinate system. Use one visible ear in side profile, a long forehead line sloping down to a squared muzzle, and a clear opening under the jaw. Continue the throat in an S-curve into the pedestal and sweep the mane over the back of the neck. Let the outline carry the design, with a small eye, nostril and one mane line inside it.
 
-Keep the existing flat fill and outline, and make face landmarks large enough to read on the setup board. Use one eye and one nostril in positions consistent with the left-facing profile.
-
-## Alternatives
-- Add eye, nostril or mane detail to the current silhouette: rejected because the overall outline is what currently reads as another animal.
-- Make the art photographic or three-dimensional: rejected because the requested realism is anatomical shape and the rest of the app uses flat SVG art.
-- Trace a photographed knight: rejected because this project needs an original illustration.
-
-## Validation
-Replace the focused silhouette assertions with landmarks for the tapered face, ear arrangement, swept mane and face details. Run all tests, typecheck, build and strict OpenSpec validation. Inspect the result at board size in both palettes before considering the visual task complete.
+Use the shared base, outline weight and palettes. The front of the neck meets the upper pedestal and stays within its width, so there is one aligned footing. Compare the piece beside the rook and bishop on light and dark squares at mobile and desktop sizes. A single visible ear simplifies the profile at small sizes.
