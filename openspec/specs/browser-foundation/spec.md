@@ -32,16 +32,12 @@ The app SHALL provide a scrollable product landing page with a prominent Play no
 - **THEN** a normal visible word space separates `chess.` and `A`.
 
 ### Requirement: Static subpath deployment compatibility
-The application SHALL build into static files with no required backend, accounts, external runtime APIs or secrets and SHALL load under a GitHub Pages-style repository path.
+The application SHALL build into static files with no required backend, accounts, external runtime APIs or secrets and SHALL load under the `/TenfoldChess/` GitHub Pages repository path.
 
 #### Scenario: Production preview under subpath
-- **GIVEN** the application has been built for a repository subpath
-- **WHEN** its static artifacts are served under /ChessDecima/
+- **GIVEN** the application has been built for the TenfoldChess repository subpath
+- **WHEN** its static artifacts are served under `/TenfoldChess/`
 - **THEN** the application renders and the seed controls work without missing scripts, styles or required external API calls.
-
-#### Scenario: Automated verification
-- **WHEN** the documented typecheck, unit test and production build commands run on the locked dependency set
-- **THEN** they succeed without needing a database or backend.
 
 ### Requirement: First-game visual primer
 The landing page SHALL explain the basic turn flow with concise instructions and a visual example of a legal move, while keeping a prominent path into play.

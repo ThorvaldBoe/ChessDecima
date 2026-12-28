@@ -11,12 +11,16 @@ The repository SHALL include the standard MIT License with a copyright notice na
 - **THEN** `LICENSE` contains the complete MIT terms and the project's copyright notice.
 
 ### Requirement: Static Pages holding page
-The repository SHALL provide a responsive, first-party static application that loads at the GitHub Pages project subpath without required runtime network dependencies.
+The repository SHALL provide a responsive, first-party static application that loads at the `/TenfoldChess/` GitHub Pages project subpath without required runtime network dependencies.
 
 #### Scenario: Project URL opens
-- **WHEN** a visitor opens `https://thorvaldboe.github.io/ChessDecima/`
-- **THEN** the page renders the in-development Chess Decima setup preview
+- **WHEN** a visitor opens `https://thorvaldboe.github.io/TenfoldChess/`
+- **THEN** the page renders the Tenfold Chess setup preview
 - **AND** the layout is readable on mobile and desktop without required external requests.
+
+#### Scenario: Repository subpath loads
+- **WHEN** a visitor opens `/TenfoldChess/` on the Pages host
+- **THEN** the application loads its JavaScript and styles from the repository subpath and renders the setup preview.
 
 ### Requirement: Main-branch Pages deployment
 The repository SHALL deploy the production Vite application as static files to GitHub Pages through the existing least-privilege Actions workflow on pushes to `main` and manual dispatch.

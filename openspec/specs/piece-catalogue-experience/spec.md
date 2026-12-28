@@ -35,10 +35,10 @@ Catalogue links and piece marks SHALL remain identifiable and operable with keyb
 - **THEN** the matching piece detail view opens and the piece remains identifiable by text and artwork.
 
 ### Requirement: Static route compatibility
-The catalogue SHALL use static-compatible navigation that works at the root and the GitHub Pages repository subpath without a server rewrite or external runtime service.
+The catalogue SHALL use static-compatible navigation that works at the root and the `/TenfoldChess/` GitHub Pages repository subpath without a server rewrite or external runtime service.
 
 #### Scenario: Load detail under Pages path
-- **GIVEN** the built app is served under `/ChessDecima/`
+- **GIVEN** the built app is served under `/TenfoldChess/`
 - **WHEN** a user opens or reloads a catalogue hash route
 - **THEN** the app bundle loads and resolves the matching detail view.
 
