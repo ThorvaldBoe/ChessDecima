@@ -5,5 +5,5 @@
 
 ## 2. Verification and delivery
 - [x] 2.1 Run tests, typecheck, build and strict OpenSpec validation.
-- [ ] 2.2 Review the diff and merge after CI passes.
-- [ ] 2.3 Archive the completed change on main.
+- [x] 2.2 Review the diff and merge after CI passes.
+- [x] 2.3 Archive the completed change on main.
