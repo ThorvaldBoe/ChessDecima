@@ -1,6 +1,6 @@
 ## MODIFIED Requirements
 
-### Requirement: Start a local game in a selected mode
+### Requirement: Start a human-versus-local-opponent game
 The app SHALL start a reproducible game in either computer mode or same-device pass-and-play mode. Computer mode SHALL remain the default and SHALL let the user choose White or Black against a local automated opponent. Pass-and-play SHALL allow the current player of either color to make a legal move on the same device and SHALL NOT request automated opponent moves.
 
 #### Scenario: Start computer mode as either color
