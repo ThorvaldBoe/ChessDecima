@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { PieceIllustration } from "./PieceIllustration";
-import { SPECIAL_CATALOGUE } from "./engine/catalogue";
+import { findSpecialPiece, SPECIAL_CATALOGUE } from "./engine/catalogue";
 import { applyLegalMove, createGame, currentPosition, getGameOutcome, legalMoves, moveHistory, undoLastMove } from "./engine/game";
 import type { GameMove, GameState } from "./engine/game-model";
 import { BOARD_FILES, createSetup, squareName, type Color, type PiecePlacement, type PieceType, type Square } from "./engine/setup";
@@ -182,6 +182,7 @@ export function GameScreen(props: GameScreenProps = {}) {
   const lastMove = game.history.at(-1)?.move;
   const checkedKing = outcome.kind === "ongoing" && outcome.inCheck ? position.pieces.find((piece) => piece.type === "king" && piece.color === position.sideToMove) : undefined;
   const history = moveHistory(game);
+  const activeSpecials = game.setup.activeSpecialTypes.map(findSpecialPiece);
 
   let status = started ? (gameMode === "pass-and-play" ? `${cap(position.sideToMove)} to move` : thinking ? "Opponent is thinking…" : position.sideToMove === human ? "Your move" : "Opponent to move") : "Choose a game mode to begin";
   if (outcome.kind === "checkmate") status = `${cap(outcome.winner)} wins by checkmate`;
@@ -232,6 +233,7 @@ export function GameScreen(props: GameScreenProps = {}) {
       </section>
       <aside className="game-controls">
         <section className="control-card move-history-card"><p className="eyebrow">MOVE HISTORY</p><h2>Moves</h2>{history.length === 0 ? <p className="move-list-empty">Start the game to see your moves here.</p> : <ol className="move-list" aria-label="Move history">{history.map((move, index) => <li key={`${index}-${formatMove(move)}`}><span>{Math.floor(index / 2) + 1}{index % 2 ? "…" : "."}</span>{formatMove(move)}</li>)}</ol>}{workerError && <p role="alert" className="form-error">{workerError}</p>}</section>
+        <section className="control-card game-specials-card" aria-labelledby="game-specials-title"><p className="eyebrow">SHARED BY BOTH SIDES</p><h2 id="game-specials-title">Your special pieces</h2><ul className="game-specials-list">{activeSpecials.map((piece) => <li className="game-special-item" key={piece.id}><span className="game-special-art" aria-hidden="true"><PieceIllustration type={piece.id} color="white" /></span><span className="game-special-copy"><strong>{piece.name}</strong><span>{piece.movementDescription}</span></span></li>)}</ul></section>
         <section className="control-card"><p className="eyebrow">SHARE SETUP</p><h2>Seed link</h2><label htmlFor="share-seed-link">Anyone with this link gets the same starting setup.</label><input id="share-seed-link" className="share-link-input" readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} /><button className="settings-action" type="button" onClick={copyShareUrl}>Copy setup link</button><p className="field-help" aria-live="polite">{shareStatus}</p></section>
       </aside>
     </div>
