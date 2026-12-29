@@ -9,5 +9,5 @@
 
 ## 3. Validation and delivery
 - [x] 3.1 Run focused tests, full tests, typecheck, build, and strict OpenSpec validation.
-- [ ] 3.2 Review, push, and merge the implementation after required checks pass.
-- [ ] 3.3 Verify GitHub Pages and archive the completed change.
+- [x] 3.2 Review, push, and merge the implementation after required checks pass.
+- [x] 3.3 Verify GitHub Pages and archive the completed change.
